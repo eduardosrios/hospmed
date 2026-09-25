@@ -74,6 +74,42 @@ a { text-decoration: none; }
 .site-drawer-nav { display: grid; gap: 18px; }
 .site-drawer-nav a { color: var(--hospmed-ink); font-family: "Poppins", sans-serif; font-size: 20px; font-weight: 600; }
 
+.body-section-01 { padding: 136px 24px 19px; background: #fff; }
+.body-section-01 .body-section-01-inner { max-width: 900px; margin: 0 auto; display: grid; gap: 32px; }
+.body-section-01 .body-section-01-feature { min-height: 414px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 13.3%; }
+.body-section-01 .body-section-01-feature-reverse .body-section-01-copy { grid-column: 2; grid-row: 1; }
+.body-section-01 .body-section-01-feature-reverse .body-section-01-visual { grid-column: 1; grid-row: 1; }
+.body-section-01 .body-section-01-copy { max-width: 500px; transform: translateY(33px); }
+.body-section-01 .body-section-01-copy > p { margin: 0 0 18px; color: #8c929d; font-size: 10px; font-weight: 700; letter-spacing: .6px; text-transform: uppercase; }
+.body-section-01 .body-section-01-copy h2 { margin: 0 0 20px; color: #2c3851; font-family: "Poppins", sans-serif; font-size: clamp(29px, 2.75vw, 42px); line-height: 1.16; letter-spacing: -2.1px; font-weight: 500; white-space: nowrap; }
+.body-section-01 .body-section-01-copy > span { display: block; max-width: 310px; color: #687286; font-size: 14px; line-height: 1.68; }
+.body-section-01 .body-section-01-visual { position: relative; width: min(100%, 310px); height: 414px; justify-self: end; }
+.body-section-01 .body-section-01-feature-reverse .body-section-01-visual { justify-self: start; }
+.body-section-01 .body-section-01-backdrop { position: absolute; z-index: 0; left: -19px; bottom: -19px; width: 100%; height: 100%; border-radius: 24px; background: #ffe17a; }
+.body-section-01 .body-section-01-visual img { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 24px; display: block; object-fit: cover; object-position: 51% 28%; background: #7eafd1; }
+.body-section-01 .body-section-01-feature:nth-child(2) .body-section-01-visual img { object-position: 48% 44%; }
+.body-section-01 .body-section-01-feature:nth-child(3) .body-section-01-visual img { object-position: 52% 30%; }
+
+.body-section-02 { overflow: hidden; padding: 76px 0 94px; background: #fff; }
+.body-section-02-heading { max-width: 1140px; margin: 0 auto 23px; padding: 0 48px; display: flex; align-items: center; justify-content: space-between; gap: 42px; }
+.body-section-02-heading h2 { margin: 0 0 16px; color: #090b10; font-family: "Poppins", sans-serif; font-size: clamp(29px, 2.85vw, 42px); font-weight: 600; line-height: 1.04; letter-spacing: -2.2px; }
+.body-section-02-heading p { max-width: 500px; margin: 0; color: #575b65; font-size: 13px; line-height: 1.42; }
+.body-section-02-controls { display: flex; gap: 10px; flex: 0 0 auto; }
+.section-02-control { width: 77px; height: 118px; border: 1px solid #e1e2e5; border-radius: 38px; background: #fff; color: #11151e; font-size: 21px; transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.section-02-control:hover, .section-02-control:focus-visible { border-color: #172f5d; background: #172f5d; color: #fff; outline: none; }
+.body-section-02-viewport { width: 100%; overflow: hidden; }
+.body-section-02-track { display: flex; gap: 12px; padding-left: max(48px, calc((100vw - 1140px) / 2 + 48px)); transition: transform .35s ease; will-change: transform; }
+.body-section-02-card { position: relative; flex: 0 0 clamp(236px, 21.5vw, 255px); height: 403px; overflow: hidden; border-radius: 10px; background: #d7e7f1; color: #fff; }
+.body-section-02-card::after { position: absolute; inset: 42% 0 0; content: ""; background: linear-gradient(180deg, rgba(17, 43, 82, 0) 0%, rgba(12, 57, 111, .95) 100%); pointer-events: none; }
+.body-section-02-card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; filter: saturate(.78) brightness(1.07); }
+.body-section-02-card:nth-child(2) img { object-position: 66% 30%; }
+.body-section-02-card:nth-child(3) img { object-position: 35% 49%; }
+.body-section-02-card:nth-child(4) img { object-position: 81% 38%; }
+.body-section-02-card:nth-child(5) img { object-position: 23% 32%; }
+.body-section-02-card div { position: absolute; z-index: 1; right: 17px; bottom: 15px; left: 17px; }
+.body-section-02-card h3 { margin: 0 0 3px; font-family: "Poppins", sans-serif; font-size: 14px; font-weight: 600; letter-spacing: -.65px; }
+.body-section-02-card p { margin: 0; font-size: 10px; line-height: 1.32; }
+
 @media (max-width: 767.98px) {
   .hero-primary-topbar { height: 58px; }
   .hero-primary-header-inner { padding: 0 20px; }
@@ -96,6 +132,23 @@ a { text-decoration: none; }
   .hero-section-2 .hero-section-2-proof { margin-top: 43px; }
   .hero-section-2 .hero-section-2-portrait { height: 470px; }
   .hero-section-2 .hero-section-2-portrait-note { right: 16px; bottom: 16px; }
+  .body-section-01 { padding: 72px 28px 76px; }
+  .body-section-01 .body-section-01-inner { gap: 78px; }
+  .body-section-01 .body-section-01-feature, .body-section-01 .body-section-01-feature-reverse { min-height: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 33px; }
+  .body-section-01 .body-section-01-feature-reverse .body-section-01-copy { order: 0; }
+  .body-section-01 .body-section-01-feature-reverse .body-section-01-visual { order: 1; }
+  .body-section-01 .body-section-01-copy { transform: none; }
+  .body-section-01 .body-section-01-visual { width: calc(100% - 18px); height: 340px; align-self: flex-end; }
+  .body-section-01 .body-section-01-feature-reverse .body-section-01-visual { align-self: flex-start; }
+  .body-section-01 .body-section-01-copy h2 { font-size: 37px; white-space: normal; }
+  .body-section-02 { padding: 68px 0 72px; }
+  .body-section-02-heading { align-items: flex-end; margin-bottom: 30px; padding: 0 28px; gap: 20px; }
+  .body-section-02-heading h2 { font-size: 32px; letter-spacing: -1.8px; }
+  .body-section-02-heading p { font-size: 12px; }
+  .body-section-02-controls { gap: 7px; }
+  .section-02-control { width: 47px; height: 67px; border-radius: 24px; font-size: 15px; }
+  .body-section-02-track { gap: 11px; padding-left: 28px; }
+  .body-section-02-card { flex-basis: 252px; height: 372px; }
 }
 
 @media (min-width: 768px) and (max-width: 991.98px) {
