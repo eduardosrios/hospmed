@@ -735,3 +735,13 @@ main .body-section-164.reference-revised > :where(.section-container) > :where(.
 }
 @media (max-width: 767.98px) {main .body-section-164.reference-revised .bootstrap-row-2786 > :where(.bootstrap-cell) > p { margin-bottom: 30px; font-size: 23px !important; line-height: 1.1 !important; }
 }
+
+/* Each Bootstrap column owns one general content wrapper. */
+.column-inner { min-width: 0; }
+.column-shell { pointer-events: none; }
+.bootstrap-cell > .column-inner { height: 100%; }
+
+/* Keep the existing nested rows aligned through their content wrapper. */
+:where(.row) > .column-inner.row { box-sizing: content-box; }
+:where(.body-section-03-main-card, .body-section-03-side-card) > .column-inner { height: 100%; }
+:where(.bootstrap-col-254, .bootstrap-col-257) > .column-inner { display: flex; align-items: inherit; justify-content: inherit; gap: inherit; width: 100%; }
