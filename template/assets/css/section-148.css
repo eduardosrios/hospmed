@@ -77,12 +77,17 @@
   right: 28px;
   bottom: 25px;
   left: 28px;
+  padding: 0;
+  border-radius: 4px;
+  background: #fff;
+}
+.body-section-148 .location-carousel-caption {
+  padding-block: calc(var(--bs-gutter-x) * .5);
+}
+.body-section-148 .location-carousel-caption-text {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 15px 62px 16px 13px;
-  border-radius: 4px;
-  background: #fff;
 }
 .body-section-148 .location-carousel-card strong {
   font-size: 20px;
@@ -98,12 +103,8 @@
   color: #2161db;
 }
 .body-section-148 .location-carousel-card button {
-  position: absolute;
-  top: 50%;
-  right: 13px;
   width: 42px;
   height: 42px;
-  transform: translateY(-50%);
 }
 @media (prefers-reduced-motion: reduce) {
   .body-section-148 .location-carousel-track { transition: none; }
