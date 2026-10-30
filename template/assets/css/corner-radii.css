@@ -1,0 +1,28 @@
+/* Shared Bootstrap corners; circular components keep their explicit 50% radius. */
+:root {
+  --bs-border-radius: 4px;
+  --bs-border-radius-sm: 4px;
+  --bs-border-radius-lg: 4px;
+  --bs-border-radius-xl: 4px;
+  --bs-border-radius-xxl: 4px;
+  --bs-border-radius-2xl: 4px;
+  --bs-border-radius-pill: 4px;
+}
+
+/* These percentage-based corners belong to rectangular components. */
+.body-section-141-dots button,
+.body-section-95.reference-revised .body-section-95-social a,
+.body-section-95-track .body-section-95-social i,
+.body-section-164.reference-revised li,
+.footer-section-2 button,
+.btn-close {
+  border-radius: 4px;
+}
+
+.body-section-95-track .body-section-95-social i.fa-phone {
+  border-radius: 50%;
+}
+
+@media (min-width: 576px) {
+  .body-section-89-nav button { border-radius: 4px; }
+}
