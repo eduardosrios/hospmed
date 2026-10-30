@@ -753,3 +753,15 @@ main .body-section-164.reference-revised > :where(.section-container) > :where(.
 @media (min-width: 1200px) {
   .hero-primary-main.g-4 { padding-bottom: 144px; }
 }
+
+/* Department cards grow with their readable text instead of clipping it. */
+.body-section-173 .bootstrap-row-2734 > .bootstrap-cell > .column-inner > a {
+  height: 100%;
+  min-height: 80px;
+}
+.body-section-173 .bootstrap-row-2734 span { overflow-wrap: anywhere; }
+.body-section-173 .bootstrap-row-2734 b {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
