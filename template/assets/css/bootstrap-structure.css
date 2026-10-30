@@ -745,3 +745,11 @@ main .body-section-164.reference-revised > :where(.section-container) > :where(.
 :where(.row) > .column-inner.row { box-sizing: content-box; }
 :where(.body-section-03-main-card, .body-section-03-side-card) > .column-inner { height: 100%; }
 :where(.bootstrap-col-254, .bootstrap-col-257) > .column-inner { display: flex; align-items: inherit; justify-content: inherit; gap: inherit; width: 100%; }
+
+/* Leave room for the overlapping proof panel after native vertical gutters. */
+@media (min-width: 992px) {
+  .hero-primary-main.g-4 { height: auto; min-height: 590px; padding-bottom: 200px; }
+}
+@media (min-width: 1200px) {
+  .hero-primary-main.g-4 { padding-bottom: 144px; }
+}
