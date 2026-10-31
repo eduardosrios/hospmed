@@ -1,5 +1,5 @@
 /* Bootstrap wrappers and component rows; outer sections retain their paint. */
-@media (max-width: 575px) { }.body-section-137 > :where(.section-container) > :where(.row) > :where(.section-content) > div { font-size: clamp(39px, 4.4vw, 84px); line-height: 1; letter-spacing: -0.06em; white-space: nowrap; }
+@media (max-width: 575px) { }.body-section-137 > :where(.section-container) > :where(.row) > :where(.section-content) > div { font-size: clamp(39px, 4.4vw, 84px); line-height: 1; letter-spacing: 0.02em; white-space: nowrap; }
 @media (max-width: 575px) {.body-section-137 > :where(.section-container) > :where(.row) > :where(.section-content) > div { padding-left: 30px; font-size: 31px; } }.body-section-148 > :where(.section-container) > :where(.row) > :where(.section-content) > div { transform: translateX(-139px); transition: transform 0.25s; }.body-section-148 > :where(.section-container) > :where(.row) > :where(.section-content) > div > :where(.bootstrap-cell) > img { width: 225px; height: 333px; object-fit: cover; border-radius: 4px; }
 @media (max-width: 650px) { .body-section-148 > :where(.section-container) > :where(.row) > :where(.section-content) > div { transform: translateX(-110px); } }
 .body-section-152 > :where(.section-container) > :where(.row) > :where(.section-content) > img { display: block; width: 100%; height: 489px; object-fit: cover; object-position: center 44%; }
@@ -27,7 +27,7 @@
 @media (max-width: 700px) { .hero-primary > :where(.section-container) > :where(.row) > :where(.section-content) > .reference-controls .reference-control { width: 40px !important; height: 40px !important; min-width: 40px !important; min-height: 40px !important; font-size: 12px !important; } }
 @media (max-width: 600px) { main .body-section-164.has-reference-controls > :where(.section-container) > :where(.row) > :where(.section-content) > .reference-controls { top: calc(100% + 8px); grid-template-columns: repeat(3, 44px) !important; } }
 @media (max-width: 400px) { main .body-section-180.has-reference-controls > :where(.section-container) > :where(.row) > :where(.section-content) > .reference-controls { top: calc(100% + 8px); grid-template-columns: repeat(3, 44px) !important; } }
-main .body-section-164.reference-revised > :where(.section-container) > :where(.row) > :where(.section-content) > p { font-size: 28px !important; margin-bottom: 50px; }.body-section-137.reference-revised > :where(.section-container) > :where(.row) > :where(.section-content) > div { font-size: 74px; transform: translateX(-115px); letter-spacing: -3px; }
+main .body-section-164.reference-revised > :where(.section-container) > :where(.row) > :where(.section-content) > p { font-size: 28px !important; margin-bottom: 50px; }.body-section-137.reference-revised > :where(.section-container) > :where(.row) > :where(.section-content) > div { font-size: 74px; transform: translateX(-115px); letter-spacing: 0.02em; }
 .body-section-152.reference-revised > :where(.section-container) > :where(.row) > :where(.section-content) > img { height: 504px; }
 @media (max-width: 767.98px) { main .body-section-164.reference-revised > :where(.section-container) > :where(.row) > :where(.section-content) > p { text-align: center; margin-bottom: 30px; font-size: 23px !important; } }
 @media (max-width: 767.98px) { }
@@ -486,13 +486,13 @@ main .body-section-164.reference-revised > :where(.section-container) > :where(.
 @media (min-width: 700px) { }
 @media (max-width: 767.98px) { }.bootstrap-row-2132 { margin-top: 0 !important; margin-bottom: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; min-height: 0 !important; height: auto !important; }
 @media (max-width: 767.98px) { }
-@media (max-width: 767.98px) { }.body-section-80 > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > div > i { font-size: 112px; font-weight: 400; }.body-section-80 > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > a { min-height: 126px; padding: 0px 39px; border-radius: 4px; background: rgb(255, 255, 255); color: rgb(35, 105, 220); font-size: 39px; letter-spacing: -1.8px; white-space: nowrap; }.body-section-80 > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > a i { font-size: 35px; }.body-section-80 > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > a:focus-visible { outline: rgb(255, 255, 255) solid 4px; outline-offset: 5px; }
+@media (max-width: 767.98px) { }.body-section-80 > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > div > i { font-size: 112px; font-weight: 400; }.body-section-80 > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > a { min-height: 126px; padding: 0px 39px; border-radius: 4px; background: rgb(255, 255, 255); color: rgb(35, 105, 220); font-size: 39px; letter-spacing: 0.02em; white-space: nowrap; }.body-section-80 > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > a i { font-size: 35px; }.body-section-80 > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > a:focus-visible { outline: rgb(255, 255, 255) solid 4px; outline-offset: 5px; }
 @media (max-width: 1399.98px) { }
 @media (max-width: 1399.98px) {.body-section-80 > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > div > i { font-size: 75px; } }
 @media (max-width: 1399.98px) {.body-section-80 > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > a { min-height: 88px; padding: 0px 26px; border-radius: 4px; font-size: 25px; } }
 @media (max-width: 767.98px) { }
 @media (max-width: 767.98px) {.body-section-80 > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > div > i { font-size: 48px; } }
-@media (max-width: 767.98px) {.body-section-80 > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > a { min-height: 64px; padding: 0px 20px; border-radius: 4px; font-size: 18px; } }.body-section-80.reference-revised > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > div > i { font-size: 57px; }.body-section-80.reference-revised > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > a { min-height: 65px; padding: 0px 21px; border-radius: 4px; font-size: 20px; letter-spacing: -0.6px; }.body-section-80.reference-revised > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > a i { font-size: 18px; }
+@media (max-width: 767.98px) {.body-section-80 > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > a { min-height: 64px; padding: 0px 20px; border-radius: 4px; font-size: 18px; } }.body-section-80.reference-revised > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > div > i { font-size: 57px; }.body-section-80.reference-revised > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > a { min-height: 65px; padding: 0px 21px; border-radius: 4px; font-size: 20px; letter-spacing: 0.02em; }.body-section-80.reference-revised > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > a i { font-size: 18px; }
 @media (max-width: 1100px) {.body-section-80.reference-revised > :where(.section-container) > :where(.row) > :where(.section-content) > :where(.bootstrap-row-2132) > :where(.bootstrap-cell) > a { font-size: 16px; } }
 @media (max-width: 1100px) { }
 @media (max-width: 767.98px) { }
@@ -764,4 +764,23 @@ main .body-section-164.reference-revised > :where(.section-container) > :where(.
   white-space: normal;
   overflow: visible;
   text-overflow: clip;
+}
+
+/* Natural text widths remain inside their available content area. */
+.body-section-159.reference-revised .body-section-159-display strong {
+  white-space: normal;
+}
+.body-section-159.reference-revised .body-section-159-services a {
+  white-space: normal;
+}
+@media (min-width: 992px) {
+  .body-section-152.reference-revised .body-section-152-top {
+    height: auto;
+    min-height: 357px;
+    padding-right: calc(40.4% + var(--bs-gutter-x));
+  }
+  .body-section-152.reference-revised h2 {
+    max-width: none;
+    font-size: clamp(40px, 3.4vw, 49px);
+  }
 }
