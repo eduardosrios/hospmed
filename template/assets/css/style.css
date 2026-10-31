@@ -12,6 +12,16 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; color: var(--hospmed-ink); background: #fff; font-family: "Manrope", sans-serif; }
+/* Keep text rhythm consistent across section variants and font shorthands.
+   Layered important rules take precedence over legacy unlayered overrides. */
+@layer text-rhythm {
+  :where(body, body *):not(:where([class^="fa-"], [class*=" fa-"], .medical-symbol, [class*="material-symbols"])) {
+    line-height: 1.8 !important;
+  }
+  :where(h1, h1 *) { line-height: 1.1 !important; }
+  :where(h2, h2 *) { line-height: 1.2 !important; }
+  :where(h3, h3 *) { line-height: 1.3 !important; }
+}
 /* Resolve text tracking against each element's own font size. */
 :where(body, body *):not(:where([class^="fa-"], [class*=" fa-"], .medical-symbol, [class*="material-symbols"], .hero-primary-rating, .body-section-178-stats i)) {
   letter-spacing: 0.02em;

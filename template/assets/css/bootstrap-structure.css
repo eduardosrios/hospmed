@@ -784,3 +784,12 @@ main .body-section-164.reference-revised > :where(.section-container) > :where(.
     font-size: clamp(40px, 3.4vw, 49px);
   }
 }
+
+/* Search labels need room for the shared text line height. */
+.body-section-187.reference-revised {
+  height: auto;
+}
+.body-section-187.reference-revised form {
+  height: auto;
+  min-height: 118px;
+}
