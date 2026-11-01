@@ -1,0 +1,223 @@
+/* Shared text scale: Bootstrap lg desktop, md tablet, and smaller phones. */
+:root {
+  --text-h1: 40px;
+  --text-h2: 34px;
+  --text-h3: 30px;
+  --text-h4: 26px;
+  --text-h5: 22px;
+  --text-h6: 18px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-h1: 52px;
+    --text-h2: 42px;
+    --text-h3: 36px;
+    --text-h4: 28px;
+    --text-h5: 22px;
+    --text-h6: 20px;
+  }
+}
+
+@media (min-width: 992px) {
+  :root {
+    --text-h1: 64px;
+    --text-h2: 48px;
+    --text-h3: 40px;
+    --text-h4: 32px;
+    --text-h5: 24px;
+    --text-h6: 20px;
+  }
+}
+
+/* Join the existing policy layer so legacy font shorthands cannot undo it.
+   Icon fonts retain their own metrics; all other text follows its heading. */
+@layer text-rhythm {
+  :where(body, body *):not(:where([class^="fa-"], [class*=" fa-"], .medical-symbol, [class*="material-symbols"])) {
+    font-size: 16px !important;
+    line-height: 1.8 !important;
+  }
+
+  :where(h1, h1 *):not(:where([class^="fa-"], [class*=" fa-"], .medical-symbol, [class*="material-symbols"])) {
+    font-size: var(--text-h1) !important;
+    line-height: 1.1 !important;
+  }
+
+  :where(h2, h2 *):not(:where([class^="fa-"], [class*=" fa-"], .medical-symbol, [class*="material-symbols"])) {
+    font-size: var(--text-h2) !important;
+    line-height: 1.2 !important;
+  }
+
+  :where(h3, h3 *):not(:where([class^="fa-"], [class*=" fa-"], .medical-symbol, [class*="material-symbols"])) {
+    font-size: var(--text-h3) !important;
+    line-height: 1.3 !important;
+  }
+
+  :where(h4, h4 *):not(:where([class^="fa-"], [class*=" fa-"], .medical-symbol, [class*="material-symbols"])) {
+    font-size: var(--text-h4) !important;
+  }
+
+  :where(h5, h5 *):not(:where([class^="fa-"], [class*=" fa-"], .medical-symbol, [class*="material-symbols"])) {
+    font-size: var(--text-h5) !important;
+  }
+
+  :where(h6, h6 *):not(:where([class^="fa-"], [class*=" fa-"], .medical-symbol, [class*="material-symbols"])) {
+    font-size: var(--text-h6) !important;
+  }
+
+  :where(input, textarea, select, button, .btn, .reference-control, .reference-control *),
+  .body-section-171-cards h3 b,
+  :where(input, textarea)::placeholder {
+    font-size: 16px !important;
+    line-height: 1.8 !important;
+  }
+}
+
+/* Long titles wrap inside their existing columns instead of crossing cards. */
+:is(h1, h2, h3, h4, h5, h6) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.body-section-100.reference-revised .body-section-100-gallery h3 {
+  flex-shrink: 1;
+}
+
+.body-section-100.reference-revised .body-section-100-gallery article > div {
+  display: block;
+}
+
+.body-section-100.reference-revised .body-section-100-gallery p {
+  margin-top: 20px;
+}
+
+.body-section-95.reference-revised .body-section-95-profile {
+  padding-inline: 0;
+}
+
+.body-section-171.reference-revised .body-section-171-cards h3 {
+  padding: 50px 0 0;
+}
+
+.body-section-171.reference-revised .body-section-171-cards h3 b {
+  top: 0;
+}
+
+@media (min-width: 1200px) {
+  .body-section-171.reference-revised .body-section-171-cards article {
+    padding-inline: 28px;
+  }
+}
+
+.body-section-155 .body-section-155-offer {
+  min-height: 560px;
+}
+
+.body-section-155 .body-section-155-feedback {
+  height: auto;
+  min-height: 560px;
+}
+
+.body-section-155 .body-section-155-offer > img {
+  position: absolute;
+  inset: 0;
+}
+
+.body-section-155 .body-section-155-offer > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 32px;
+}
+
+.body-section-155 .body-section-155-offer a {
+  position: static;
+  float: none;
+  margin-top: 14px;
+}
+
+.body-section-27 .body-section-27-phones > .bootstrap-cell > .column-inner > div {
+  height: auto;
+  min-height: 350px;
+}
+
+.body-section-27 .body-section-27-app {
+  padding-bottom: 48px;
+}
+
+.body-section-27 .body-section-27-phones {
+  height: auto;
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .hero-primary .hero-primary-main.g-4 {
+    padding-bottom: 232px;
+  }
+}
+
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .hero-primary .hero-primary-main.g-4 {
+    padding-bottom: 176px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  /* The enlarged hero title needs normal flow before the feedback panel. */
+  .hero-primary .hero-primary-main.g-4 {
+    height: auto;
+  }
+
+  .hero-primary .hero-primary-proof {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    margin: 24px 0 0;
+  }
+
+  .body-section-03 .body-section-03-stage {
+    height: auto;
+  }
+
+  .body-section-03 .body-section-03-main-card {
+    position: relative;
+    inset: auto;
+    height: auto;
+    width: calc(100% - 94px);
+    min-height: 442px;
+    margin-inline: auto;
+    transform: none;
+  }
+
+  .body-section-03 .body-section-03-main-copy {
+    width: 60%;
+    min-height: 442px;
+    padding: 24px;
+  }
+
+  .body-section-03 .body-section-03-main-copy > a {
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 50px;
+    margin-top: 24px;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .body-section-03 .body-section-03-main-card > .column-inner > img {
+    width: 40%;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .body-section-03 .body-section-03-main-copy {
+    width: 100%;
+  }
+
+  .body-section-03 .body-section-03-main-card > .column-inner > img {
+    position: static;
+    width: 100%;
+    height: 300px;
+  }
+}
