@@ -883,3 +883,27 @@ main .body-section-164.reference-revised > :where(.section-container) > :where(.
   .body-section-03-main-card { width: min(700px, calc(100% - 390px)); }
   .body-section-03-side-card { width: 177px; }
 }
+
+/* These backgrounds reach the viewport edges independently of their content. */
+.body-section-124[data-bootstrap-layout] .body-section-124-mosaic {
+  left: calc(50% - 50vw);
+  right: auto;
+  width: calc(100vw + var(--bs-gutter-x));
+}
+
+.body-section-207[data-bootstrap-layout] {
+  position: relative;
+  isolation: isolate;
+  border-radius: 0;
+}
+
+.body-section-207[data-bootstrap-layout]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  background: inherit;
+  pointer-events: none;
+}
