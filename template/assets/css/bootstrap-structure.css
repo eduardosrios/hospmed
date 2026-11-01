@@ -793,3 +793,93 @@ main .body-section-164.reference-revised > :where(.section-container) > :where(.
   height: auto;
   min-height: 118px;
 }
+
+/* These desktop sections use the Bootstrap container as their content boundary. */
+@media (min-width: 992px) {
+  :is(.body-section-181, .body-section-152, .body-section-124,
+      .body-section-159, .body-section-203, .body-section-106,
+      .body-section-111, .body-section-03, .body-section-31,
+      .body-section-98, .body-section-168, .body-section-147,
+      .body-section-109, .body-section-126, .body-section-134,
+      .body-section-208, .body-section-141, .body-section-158,
+      .body-section-138, .body-section-84, .body-section-108,
+      .body-section-89, .body-section-142, .body-section-171,
+      .body-section-122)[data-bootstrap-layout] {
+    padding-inline: 0;
+  }
+
+  .body-section-03[data-bootstrap-layout] .body-section-03-shell {
+    width: 100%;
+    margin-inline: 0;
+  }
+  .body-section-03[data-bootstrap-layout] .body-section-03-stage {
+    height: auto;
+  }
+  .body-section-03[data-bootstrap-layout] :is(.body-section-03-main-card, .body-section-03-side-card) {
+    position: relative;
+    inset: auto;
+    transform: none;
+    overflow: visible;
+    background: none;
+  }
+  .body-section-03[data-bootstrap-layout] :is(.body-section-03-main-card, .body-section-03-side-card) > .column-inner {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #f2f2e9;
+  }
+
+  .body-section-203[data-bootstrap-layout] p > br {
+    display: none;
+  }
+
+  .body-section-106[data-bootstrap-layout] .bootstrap-row-313,
+  .body-section-106[data-bootstrap-layout] .body-section-106-benefits,
+  .body-section-111[data-bootstrap-layout] .bootstrap-row-345,
+  .body-section-159[data-bootstrap-layout] .body-section-159-display,
+  .body-section-159[data-bootstrap-layout] .body-section-159-services,
+  .body-section-208[data-bootstrap-layout] .body-section-208-hero {
+    padding-inline: 0;
+  }
+
+  .body-section-152[data-bootstrap-layout] .body-section-152-top {
+    padding-left: 0;
+    padding-right: calc(100% / 3 + var(--bs-gutter-x));
+  }
+  .body-section-152[data-bootstrap-layout] .body-section-152-form {
+    right: 0;
+    width: calc(100% / 3);
+  }
+
+  .body-section-124[data-bootstrap-layout] .section-content > .column-inner {
+    position: relative;
+  }
+  .body-section-124[data-bootstrap-layout] .body-section-124-mosaic {
+    inset: 0;
+  }
+
+  .body-section-159[data-bootstrap-layout] .body-section-159-display > a:not(.is-pink) {
+    left: 487px;
+    right: auto;
+  }
+  .body-section-159[data-bootstrap-layout] .body-section-159-display > .is-pink {
+    right: calc(var(--bs-gutter-x) * .5);
+  }
+
+  .body-section-208[data-bootstrap-layout] .body-section-208-info {
+    width: 100%;
+    margin-inline: 0;
+  }
+
+  .footer-section[data-bootstrap-layout] .footer-section-signup > div,
+  .footer-section[data-bootstrap-layout] .footer-section-shell {
+    width: 100%;
+    margin-inline: 0;
+  }
+}
+
+/* Retain the existing intermediate layout below the desktop breakpoint. */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .body-section-03-main-card { width: min(700px, calc(100% - 390px)); }
+  .body-section-03-side-card { width: 177px; }
+}
