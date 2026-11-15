@@ -1,0 +1,10 @@
+/* Appointment panel spacing comes from Bootstrap p-4 and its nested row g-4. */
+@layer text-rhythm {
+  #section-152 .body-section-152-form h3 {
+    font-size: 30px !important;
+  }
+}
+
+#section-152 .body-section-152-form-content > p {
+  margin-bottom: 24px;
+}
