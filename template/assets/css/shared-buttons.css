@@ -1,0 +1,115 @@
+/* Reusable text action with a square Font Awesome icon tile. */
+@layer shared-action-buttons {
+  .hospmed-btn {
+    --hospmed-button-background: #1542ff;
+    --hospmed-button-color: #fff;
+    --hospmed-button-icon-background: #fff;
+    --hospmed-button-icon-color: #1542ff;
+    --hospmed-button-border-width: 0px;
+    box-sizing: border-box !important;
+    appearance: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-direction: row !important;
+    gap: 28px !important;
+    width: max-content !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 56px !important;
+    padding: 0 calc(16px - var(--hospmed-button-border-width)) 0 calc(24px - var(--hospmed-button-border-width)) !important;
+    border: var(--hospmed-button-border-width) solid var(--hospmed-button-background) !important;
+    border-radius: 0 !important;
+    background: var(--hospmed-button-background) !important;
+    color: var(--hospmed-button-color) !important;
+    box-shadow: none !important;
+    font-family: Manrope, sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    line-height: 1.8 !important;
+    text-align: left !important;
+    text-decoration: none !important;
+    white-space: normal !important;
+    vertical-align: middle !important;
+    cursor: pointer !important;
+  }
+  .hospmed-btn--light {
+    --hospmed-button-background: #fff;
+    --hospmed-button-color: #1f2945;
+    --hospmed-button-icon-background: #1542ff;
+    --hospmed-button-icon-color: #fff;
+  }
+  .hospmed-btn--dark {
+    --hospmed-button-background: #111;
+    --hospmed-button-icon-color: #111;
+  }
+  .hospmed-btn--outline {
+    --hospmed-button-border-width: 1px;
+    --hospmed-button-icon-background: var(--hospmed-button-background);
+    --hospmed-button-icon-color: #fff;
+    background: transparent !important;
+    color: var(--hospmed-button-background) !important;
+  }
+  .hospmed-btn--light.hospmed-btn--outline {
+    --hospmed-button-icon-color: #1542ff;
+  }
+  .hospmed-btn--block {
+    width: 100% !important;
+    margin-inline: 0 !important;
+  }
+  .hospmed-btn > .hospmed-btn__label {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: inherit !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    font: inherit !important;
+    text-transform: inherit !important;
+    white-space: inherit !important;
+  }
+  .hospmed-btn > .hospmed-btn__icon {
+    box-sizing: border-box !important;
+    display: inline-grid !important;
+    position: static !important;
+    inset: auto !important;
+    transform: none !important;
+    flex: 0 0 32px !important;
+    place-items: center !important;
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    min-height: 32px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: var(--hospmed-button-icon-background) !important;
+    color: var(--hospmed-button-icon-color) !important;
+    font-size: 18px !important;
+    line-height: 1 !important;
+  }
+  .hospmed-btn::before,
+  .hospmed-btn::after,
+  .hospmed-btn__label::before,
+  .hospmed-btn__label::after {
+    content: none !important;
+    display: none !important;
+  }
+  .hospmed-btn:hover {
+    filter: brightness(.94);
+  }
+  .hospmed-btn:focus-visible {
+    outline: 2px solid var(--hospmed-button-background) !important;
+    outline-offset: 4px !important;
+  }
+  .hospmed-btn:disabled {
+    opacity: .65 !important;
+    cursor: not-allowed !important;
+  }
+}
