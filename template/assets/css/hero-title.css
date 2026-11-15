@@ -1,0 +1,7 @@
+/* A concise hero title; all other heading sizes retain the shared type scale. */
+@layer text-rhythm {
+  #hero-primary-title {
+    font-size: min(48px, var(--text-h1)) !important;
+    font-weight: 500 !important;
+  }
+}
