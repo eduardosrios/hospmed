@@ -1,0 +1,34 @@
+/* The contact band spans the page; Bootstrap owns the column gutters. */
+.site-contact-bar {
+  width: 100%;
+  border-bottom: 1px solid #dedee1;
+  background: #fff;
+  color: #252733;
+}
+
+.site-contact-bar :is(a, span) {
+  color: inherit;
+  font-weight: 500;
+}
+
+.site-contact-bar a {
+  text-decoration: none;
+}
+
+.site-contact-bar a:hover {
+  text-decoration: underline;
+}
+
+/* Let nested Bootstrap rows determine the height, including the action button. */
+.hero-primary .hero-primary-topbar {
+  height: auto;
+}
+
+.hero-primary-header-shell {
+  display: flow-root;
+  padding-inline: clamp(28px, 3.35vw, 54px);
+}
+
+@media (max-width: 700px) {
+  .hero-primary-header-shell { padding-inline: 20px; }
+}
