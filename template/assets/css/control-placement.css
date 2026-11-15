@@ -1,0 +1,60 @@
+/* Keep navigation controls inside their own section, above its background. */
+@layer section-control-placement {
+  .has-reference-controls[data-reference-controls] > .reference-controls {
+    position: absolute !important;
+    inset: 50% 16px auto auto !important;
+    z-index: 2147483640 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    width: max-content !important;
+    max-width: calc(100% - 32px) !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transform: translateY(-50%) !important;
+    overflow: visible !important;
+  }
+  .has-reference-controls[data-reference-controls] > .reference-controls > .reference-control {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 48px !important;
+    height: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+  }
+  :is(#section-119, #section-187, #section-154, #section-76, #section-102, #section-118, #section-80, #section-84, #section-108, #section-173).has-reference-controls > .reference-controls {
+    display: grid !important;
+    grid-template-columns: repeat(2, 40px) !important;
+  }
+  :is(#section-119, #section-187, #section-154, #section-76, #section-102, #section-118, #section-80, #section-84, #section-108, #section-173).has-reference-controls > .reference-controls > .reference-control {
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+  }
+  @media (max-width: 700px) {
+    .has-reference-controls[data-reference-controls] > .reference-controls {
+      inset: 50% 8px auto auto !important;
+      gap: 6px !important;
+      max-width: calc(100% - 16px) !important;
+    }
+    .has-reference-controls[data-reference-controls] > .reference-controls > .reference-control {
+      width: 44px !important;
+      height: 44px !important;
+      min-width: 44px !important;
+      min-height: 44px !important;
+    }
+    :is(#section-119, #section-187, #section-154, #section-76, #section-102, #section-118, #section-80, #section-84, #section-108, #section-173).has-reference-controls > .reference-controls {
+      grid-template-columns: repeat(2, 40px) !important;
+    }
+  }
+}
