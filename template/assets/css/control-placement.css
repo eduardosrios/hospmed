@@ -4,8 +4,8 @@
     position: absolute !important;
     inset: 50% 16px auto auto !important;
     z-index: 2147483640 !important;
-    display: flex !important;
-    flex-direction: column !important;
+    display: grid !important;
+    grid-template-columns: repeat(2, 48px) !important;
     align-items: center !important;
     justify-content: flex-end !important;
     gap: 8px !important;
@@ -44,6 +44,7 @@
   @media (max-width: 700px) {
     .has-reference-controls[data-reference-controls] > .reference-controls {
       inset: 50% 8px auto auto !important;
+      grid-template-columns: repeat(2, 44px) !important;
       gap: 6px !important;
       max-width: calc(100% - 16px) !important;
     }
