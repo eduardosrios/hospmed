@@ -21,8 +21,8 @@
   display: flex;
   gap: 14px;
 }
-.body-section-148 .location-carousel-nav button,
-.body-section-148 .location-carousel-card button {
+.body-section-148 .location-carousel-nav button:where(:not(.template-action)),
+.body-section-148 .location-carousel-card button:where(:not(.template-action)) {
   display: grid;
   place-items: center;
   flex: 0 0 auto;
@@ -34,8 +34,8 @@
   background: #fff;
   color: #071632;
 }
-.body-section-148 .location-carousel-nav button:first-child,
-.body-section-148 .location-carousel-card button {
+.body-section-148 .location-carousel-nav button:where(:not(.template-action)):first-child,
+.body-section-148 .location-carousel-card button:where(:not(.template-action)) {
   background: #2161db;
   color: #fff;
 }
@@ -102,7 +102,7 @@
   margin-right: 5px;
   color: #2161db;
 }
-.body-section-148 .location-carousel-card button {
+.body-section-148 .location-carousel-card button:where(:not(.template-action)) {
   width: 42px;
   height: 42px;
 }

@@ -1,5 +1,5 @@
 /* Card actions share the compact icon-tile proportions used across templates. */
-#section-181 .body-section-181-cards a.section-181-action {
+#section-181 .body-section-181-cards :is(a, :where(button.template-action)).section-181-action {
   box-sizing: border-box;
   display: inline-flex;
   align-items: center;
@@ -35,7 +35,7 @@
   font-size: 18px;
   line-height: 1;
 }
-#section-181 .body-section-181-cards a.section-181-action:hover {
+#section-181 .body-section-181-cards :is(a, :where(button.template-action)).section-181-action:hover {
   background: #f3f6ff;
   color: #1f2945;
 }

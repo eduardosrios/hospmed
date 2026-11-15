@@ -65,7 +65,7 @@
     font-size: var(--text-h6) !important;
   }
 
-  :where(input, textarea, select, button, .btn, .reference-control, .reference-control *),
+  :where(input, textarea, select, button:where(:not(.template-action)), .btn, .reference-control, .reference-control *),
   .body-section-171-cards h3 b,
   :where(input, textarea)::placeholder {
     font-size: 16px !important;
@@ -131,7 +131,7 @@
   padding: 32px;
 }
 
-.body-section-155 .body-section-155-offer a {
+.body-section-155 .body-section-155-offer :is(a, :where(button.template-action)) {
   position: static;
   float: none;
   margin-top: 14px;
@@ -195,7 +195,7 @@
     padding: 24px;
   }
 
-  .body-section-03 .body-section-03-main-copy > a {
+  .body-section-03 .body-section-03-main-copy > :is(a, :where(button.template-action)) {
     min-width: 0;
     max-width: 100%;
     height: auto;

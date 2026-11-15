@@ -26,7 +26,7 @@ body { margin: 0; color: var(--hospmed-ink); background: #fff; font-family: "Man
 :where(body, body *):not(:where([class^="fa-"], [class*=" fa-"], .medical-symbol, [class*="material-symbols"], .hero-primary-rating, .body-section-178-stats i)) {
   letter-spacing: 0.02em;
 }
-a { text-decoration: none; }
+:is(a, :where(button.template-action)) { text-decoration: none; }
 
 .hero-primary { overflow: hidden; background: var(--hospmed-pale); }
 .hero-primary-topbar { height: 62px; background: var(--hospmed-blue); color: #fff; }
@@ -34,7 +34,7 @@ a { text-decoration: none; }
 .hero-primary-brand, .hero-section-2-brand { color: #fff; font-family: "Manrope", sans-serif; font-size: 21px; font-weight: 700; line-height: .76; letter-spacing: 0.02em; width: 91px; display: inline-grid; text-transform: lowercase; }
 .hero-primary-brand span, .hero-section-2-brand span { display: block; }
 .hero-primary-nav { display: flex; gap: 21px; margin-left: 19px; }
-.hero-primary-nav a { color: #fff; font-size: 8px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
+.hero-primary-nav :is(a, :where(button.template-action)) { color: #fff; font-size: 8px; font-weight: 700; letter-spacing: 0.02em; text-transform: uppercase; }
 .hero-primary-actions { margin-left: auto; display: flex; align-items: center; gap: 27px; }
 .hero-primary-language, .hero-primary-menu { padding: 0; color: #fff; border: 0; background: transparent; }
 .hero-primary-language { font-size: 13px; }
@@ -60,7 +60,7 @@ a { text-decoration: none; }
 .hero-primary-progress span { display: block; height: 100%; width: 95%; background: var(--hospmed-mint); }
 .hero-primary-trust { min-height: 158px; max-width: 1440px; margin: 0 auto; padding: 78px clamp(50px, 14.7vw, 235px) 20px; display: flex; align-items: flex-start; gap: 115px; background: var(--hospmed-pale); }
 .hero-primary-trust p { width: 270px; margin: 0; color: #172d43; font-size: 11px; line-height: 1.3; font-weight: 700; }
-.hero-primary-trust a { display: block; margin-top: 4px; color: var(--hospmed-blue); }
+.hero-primary-trust :is(a, :where(button.template-action)) { display: block; margin-top: 4px; color: var(--hospmed-blue); }
 .hero-primary-trust-mark { color: var(--hospmed-blue); font-family: "Manrope", sans-serif; font-size: 35px; font-weight: 700; letter-spacing: 0.02em; line-height: .65; }
 
 .hero-section-2 { padding: clamp(52px, 6vw, 96px) 22px; background: #f7fafc; }
@@ -68,7 +68,7 @@ a { text-decoration: none; }
 .hero-section-2 .hero-section-2-topbar { height: 83px; padding: 0 clamp(25px, 4vw, 63px); display: flex; align-items: center; border-bottom: 1px solid #e6ecf2; }
 .hero-section-2 .hero-section-2-brand { color: var(--hospmed-ink); }
 .hero-section-2 .hero-section-2-topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 25px; }
-.hero-section-2 .hero-section-2-topbar-actions > a { color: var(--hospmed-ink); font-size: 11px; font-weight: 800; }
+.hero-section-2 .hero-section-2-topbar-actions > :is(a, :where(button.template-action)) { color: var(--hospmed-ink); font-size: 11px; font-weight: 800; }
 .hero-section-2 .hero-section-2-topbar-actions .hero-section-2-outline-link { padding: 11px 15px; border: 1px solid #ccd8e5; }
 .hero-section-2 .hero-section-2-grid { min-height: 608px; display: grid; grid-template-columns: .99fr 1.01fr; }
 .hero-section-2 .hero-section-2-content { padding: clamp(65px, 8vw, 112px) clamp(30px, 5.9vw, 91px) 48px; }
@@ -90,7 +90,7 @@ a { text-decoration: none; }
 .hero-section-2 .hero-section-2-portrait-note b { display: block; margin-bottom: 3px; font-size: 11px; }
 
 .site-drawer-nav { display: grid; gap: 18px; }
-.site-drawer-nav a { color: var(--hospmed-ink); font-family: "Manrope", sans-serif; font-size: 20px; font-weight: 600; }
+.site-drawer-nav :is(a, :where(button.template-action)) { color: var(--hospmed-ink); font-family: "Manrope", sans-serif; font-size: 20px; font-weight: 600; }
 
 .body-section-01 { padding: 136px 24px 19px; background: #fff; }
 .body-section-01 .body-section-01-inner { max-width: 900px; margin: 0 auto; display: grid; gap: 32px; }
@@ -143,7 +143,7 @@ a { text-decoration: none; }
   .hero-primary-trust { min-height: 130px; padding: 64px 30px 20px; gap: 35px; }
   .hero-section-2 { padding: 22px 0; }
   .hero-section-2 .hero-section-2-topbar { height: 68px; padding: 0 22px; }
-  .hero-section-2 .hero-section-2-topbar-actions > a:first-child { display: none; }
+  .hero-section-2 .hero-section-2-topbar-actions > :is(a, :where(button.template-action)):first-child { display: none; }
   .hero-section-2 .hero-section-2-grid { display: flex; min-height: auto; flex-direction: column; }
   .hero-section-2 .hero-section-2-content { padding: 61px 28px 52px; }
   .hero-section-2 .hero-section-2-content h2 { font-size: 42px; }

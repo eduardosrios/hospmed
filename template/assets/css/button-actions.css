@@ -1,0 +1,20 @@
+/* Anchor-style actions retain their component styles after becoming buttons. */
+:where(button.template-action) {
+  appearance: none;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  vertical-align: baseline;
+  cursor: pointer;
+}
+
+/* Fill the product panel just as its previous grid link did. */
+.body-section-111-feature aside button.template-action {
+  width: 100%;
+}
