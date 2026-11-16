@@ -1,4 +1,37 @@
 /* Component details inside the final Bootstrap columns. */
+/* Shared local image mask, scoped to specialty icons (navigation stays intact). */
+:is(#section-79 .body-section-79-cards,
+    #section-138 .body-section-138-departments,
+    #section-96 .body-section-96-grid,
+    #section-207 .body-section-207-grid,
+    #section-171 .body-section-171-cards,
+    #section-122 .body-section-122-grid,
+    #section-173 .bootstrap-row-2734) i:not([class*="fa-arrow-"]) {
+  position: relative;
+  color: transparent !important;
+}
+:is(#section-79 .body-section-79-cards,
+    #section-138 .body-section-138-departments,
+    #section-96 .body-section-96-grid,
+    #section-207 .body-section-207-grid,
+    #section-171 .body-section-171-cards,
+    #section-122 .body-section-122-grid,
+    #section-173 .bootstrap-row-2734) i:not([class*="fa-arrow-"])::after {
+  content: "" !important;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  width: 1em;
+  height: 1em;
+  background-color: #1542ff;
+  -webkit-mask: url("../images/flaticon-844341.png") center / contain no-repeat;
+  mask: url("../images/flaticon-844341.png") center / contain no-repeat;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+#section-96 .body-section-96-grid i:not([class*="fa-arrow-"]) { position: absolute; }
+
 #section-158 { background: #1542ff; color: #fff; }
 #section-158 h2,
 #section-158 .body-section-158-list strong,
