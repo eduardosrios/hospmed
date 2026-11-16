@@ -47,7 +47,6 @@
   track.append(after);
   var pending = 0;
   var timer;
-  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   function position() {
     var slides = Array.from(track.children);
@@ -85,8 +84,8 @@
     next.classList.add('is-current');
     current = next;
     position();
-    if (motion.matches) settle();
-    else timer = window.setTimeout(settle, 700);
+    // Manual navigation always completes the visible slide and width transitions.
+    timer = window.setTimeout(settle, 700);
   }
 
   track.addEventListener('transitionend', function (event) {

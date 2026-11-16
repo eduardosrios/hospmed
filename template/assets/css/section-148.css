@@ -123,8 +123,3 @@
   width: 42px;
   height: 42px;
 }
-@media (prefers-reduced-motion: reduce) {
-  .body-section-148 .location-carousel-track,
-  .body-section-148 .location-carousel-slide,
-  .body-section-148 .location-carousel-card aside { transition: none; }
-}
