@@ -422,7 +422,7 @@
 
 #section-126b .body-section-126-videos {
   --video-circle-size: clamp(140px, 14vw, 214px);
-  --video-circle-step: calc(var(--video-circle-size) + var(--bs-gutter-x));
+  --video-circle-step: calc(var(--video-circle-size) + var(--bs-gutter-x) * 1.5);
   --video-circle-rise: calc(var(--video-circle-step) * .8660254);
   --video-circle-start: calc((100% - var(--video-circle-size) - var(--video-circle-step) * 1.5) / 2 - var(--bs-gutter-x) / 2);
   position: relative;
