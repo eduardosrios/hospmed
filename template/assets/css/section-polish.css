@@ -141,6 +141,14 @@
   border-radius: 50%;
 }
 
+#section-134 .body-section-134-cards span {
+  box-sizing: border-box;
+  min-height: 56px;
+  align-items: center;
+  padding: 12px 16px 12px 24px;
+}
+#section-134 .body-section-134-cards span > i { flex-shrink: 0; }
+
 #section-126b .body-section-126-videos {
   --video-circle-size: clamp(140px, 14vw, 214px);
   position: relative;
