@@ -494,14 +494,18 @@
 }
 
 @media (min-width: 992px) {
+  #section-62b { --department-portrait-expansion: clamp(32px, 4vw, 60px); }
+  #section-62b .body-section-62-copy {
+    padding-right: calc(12px + var(--department-portrait-expansion));
+  }
   #section-62b .body-section-62-center > .bootstrap-cell:last-child > .column-inner {
     height: 600px;
   }
   #section-62b .body-section-62-portrait {
     position: absolute;
     top: 0;
-    left: calc(200% / 3 + var(--bs-gutter-x) / 2);
-    width: calc((100vw - 100%) / 2 + 100% / 3 - var(--bs-gutter-x) / 2);
+    left: calc(200% / 3 + var(--bs-gutter-x) / 2 - var(--department-portrait-expansion));
+    width: calc((100vw - 100%) / 2 + 100% / 3 - var(--bs-gutter-x) / 2 + var(--department-portrait-expansion));
     max-width: none;
     height: 100%;
   }
