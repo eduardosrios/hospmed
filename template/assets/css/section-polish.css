@@ -302,6 +302,7 @@
 
 @layer text-rhythm {
   #section-95 .body-section-95-profile h5 { font-size: 18px !important; }
+  #section-131 h3 { font-size: 24px !important; }
 }
 
 :is(#section-53, #section-53b) .body-section-53-doctors > .bootstrap-cell > .column-inner,
