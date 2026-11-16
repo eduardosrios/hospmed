@@ -141,6 +141,12 @@
   border-radius: 50%;
 }
 
+#section-134 nav a {
+  box-sizing: border-box;
+  height: 56px;
+  min-height: 56px;
+  padding-block: 0;
+}
 #section-134 .body-section-134-cards span {
   box-sizing: border-box;
   min-height: 56px;
