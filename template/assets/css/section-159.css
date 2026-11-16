@@ -52,7 +52,7 @@
   padding: 8px 20px;
   gap: 18px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 0;
   background: #32b3ca;
   color: #fff;
   text-align: left;
