@@ -72,7 +72,9 @@
     track.classList.add('is-carousel-ready');
 
     function position() {
-      var offset = count === 1 ? (viewport.clientWidth - step) / 2 : 0;
+      var offset = (viewport.clientWidth - count * step) / 2;
+      // Clip at complete Bootstrap column boundaries, leaving their native gutters intact.
+      viewport.style.clipPath = 'inset(0 ' + offset + 'px)';
       track.style.transform = 'translateX(' + (offset - first * step) + 'px)';
       Array.from(track.children).forEach(function (column, index) {
         var visible = index >= first && index < first + count;
@@ -114,8 +116,8 @@
       var baseWidth = container.clientWidth * containerRatio;
       var cardWidth = baseWidth - gutter;
       count = Math.max(1, Math.floor(viewport.clientWidth / baseWidth));
-      // Distribute complete, unchanged cards across the viewport; Bootstrap keeps its padding.
-      step = count > 1 ? (viewport.clientWidth - gutter - cardWidth) / (count - 1) : baseWidth;
+      // Each slide advances by one Bootstrap column, without distributing extra space.
+      step = baseWidth;
       track.style.setProperty('--department-card-width', cardWidth + 'px');
       track.style.setProperty('--department-slot-width', step + 'px');
       first = selected ? columns.indexOf(selected) - Math.floor(count / 2) : cycles * originals.length + 3 - Math.floor(count / 2);
