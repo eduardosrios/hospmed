@@ -18,9 +18,17 @@
   var track = viewport && viewport.querySelector('.body-section-95-track');
   if (!track) return;
 
+  var originalColumns = Array.from(track.children);
+  var doctorCount = originalColumns.length;
+  if (doctorCount < 3) return;
+  // Repeated cycles keep both edges filled while advancing one doctor.
+  for (var cycle = 0; cycle < 2; cycle++) {
+    originalColumns.forEach(function (column) {
+      track.appendChild(column.cloneNode(true));
+    });
+  }
   var columns = Array.from(track.children);
-  if (columns.length < 3) return;
-  var center = Math.floor(columns.length / 2);
+  var center = doctorCount + Math.floor(doctorCount / 2);
   var buttons = Array.from(section.querySelectorAll('[data-section-95-direction]'));
   var status = section.querySelector('.body-section-95-carousel-status');
   var offset = 0;
@@ -30,10 +38,10 @@
   var lastWidth = viewport.clientWidth;
 
   columns.forEach(function (column, index) {
-    column.dataset.doctorIndex = String(index);
+    column.dataset.doctorIndex = String(index % doctorCount);
     column.setAttribute('role', 'group');
     column.setAttribute('aria-roledescription', 'slide');
-    column.setAttribute('aria-label', (index + 1) + ' of ' + columns.length);
+    column.setAttribute('aria-label', (index % doctorCount + 1) + ' of ' + doctorCount);
     column.querySelector('img').draggable = false;
   });
 
@@ -54,7 +62,7 @@
   }
 
   function expose(index) {
-    var count = Math.round(track.clientWidth / columns[0].getBoundingClientRect().width);
+    var count = Math.round(viewport.clientWidth / columns[0].getBoundingClientRect().width);
     var half = Math.floor(count / 2);
     columns.forEach(function (column, position) {
       var visible = Math.abs(position - index) <= half;
@@ -79,7 +87,7 @@
   function announce() {
     if (!status) return;
     var current = columns[center];
-    status.textContent = (Number(current.dataset.doctorIndex) + 1) + ' of ' + columns.length + ': ' + current.querySelector('h5').textContent;
+    status.textContent = (Number(current.dataset.doctorIndex) + 1) + ' of ' + doctorCount + ': ' + current.querySelector('h5').textContent;
   }
 
   function settle() {

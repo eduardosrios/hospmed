@@ -191,7 +191,7 @@
 @media (prefers-reduced-motion: reduce) {
   #section-95 .body-section-95-track { transition: none; }
 }
-#section-95 .body-section-95-track article { min-height: 0; }
+#section-95 .body-section-95-track article { min-height: 0; margin-top: 0; }
 #section-95 .body-section-95-track article.is-featured { min-height: 510px; }
 #section-95 .body-section-95-profile { padding: 20px 8px; }
 #section-95 .is-featured .body-section-95-profile { padding: 24px; }
@@ -286,8 +286,11 @@
 #section-126b .bootstrap-row-1492 > .bootstrap-cell:nth-child(2) { align-self: center; }
 
 @media (min-width: 992px) {
-  #section-95 .body-section-95-track article.is-featured { min-height: 480px; }
-  #section-95 .body-section-95-track article.is-featured > img { height: 480px; }
+  /* Five col-lg-4 slides fit the full-width carousel window. */
+  #section-95 .body-section-95-track { width: 60%; }
+  #section-95 .body-section-95-track article > img { height: 150px; }
+  #section-95 .body-section-95-track article.is-featured { min-height: 400px; }
+  #section-95 .body-section-95-track article.is-featured > img { height: 400px; }
   #section-95 .is-featured .body-section-95-social :is(a, :where(button.template-action)) {
     flex: 1 1 0;
     width: auto;
@@ -295,6 +298,10 @@
     height: auto;
     aspect-ratio: 1;
   }
+}
+
+@layer text-rhythm {
+  #section-95 .body-section-95-profile h5 { font-size: 18px !important; }
 }
 
 :is(#section-53, #section-53b) .body-section-53-doctors > .bootstrap-cell > .column-inner,
