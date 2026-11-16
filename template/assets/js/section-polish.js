@@ -13,6 +13,141 @@
 
 (function () {
   'use strict';
+  function initializeDepartments() {
+    var section = document.getElementById('section-153');
+    var viewport = section && section.querySelector('.body-section-153-viewport');
+    var track = viewport && viewport.querySelector('.body-section-153-track');
+    if (!track || track.classList.contains('is-carousel-ready')) return;
+    var originals = Array.from(track.children);
+    if (originals.length < 2) return;
+    var container = section.querySelector('.section-container');
+    var containerRatio = 1 / originals.length;
+    var initialStep = container.clientWidth * containerRatio;
+    var columnStyle = getComputedStyle(originals[0]);
+    var gutter = parseFloat(columnStyle.paddingLeft) + parseFloat(columnStyle.paddingRight);
+    originals[3].classList.add('department-card--muted');
+
+    function department(name, image) {
+      var column = originals[0].cloneNode(true);
+      var photo = column.querySelector('a > img');
+      photo.src = 'assets/images/' + image;
+      photo.alt = name;
+      column.querySelector('strong').textContent = name;
+      return column;
+    }
+    var emergency = department('Emergency Care', 'clinic-exterior-unsplash.jpg');
+    var diagnostics = department('Diagnostic Imaging', 'blood-test-unsplash.jpg');
+    track.prepend(emergency);
+    track.appendChild(diagnostics);
+    originals = Array.from(track.children);
+    originals.forEach(function (column, index) {
+      column.dataset.departmentIndex = String(index);
+      column.setAttribute('role', 'group');
+      column.setAttribute('aria-roledescription', 'slide');
+      column.setAttribute('aria-label', (index + 1) + ' of ' + originals.length);
+      column.querySelector('a > img').draggable = false;
+    });
+    var cycles = Math.ceil(viewport.clientWidth / (initialStep * originals.length)) + 1;
+    var before = document.createDocumentFragment();
+    var after = document.createDocumentFragment();
+    for (var cycle = 0; cycle < cycles; cycle++) {
+      originals.forEach(function (column) {
+        before.appendChild(column.cloneNode(true));
+        after.appendChild(column.cloneNode(true));
+      });
+    }
+    track.prepend(before);
+    track.append(after);
+    var count = 0;
+    var step = 0;
+    var first = 0;
+    var direction = 0;
+    var timer;
+    var lastWidth = 0;
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    viewport.setAttribute('role', 'region');
+    viewport.setAttribute('aria-roledescription', 'carousel');
+    viewport.setAttribute('aria-label', 'Healthcare departments');
+    viewport.tabIndex = 0;
+    track.classList.add('is-carousel-ready');
+
+    function position() {
+      var offset = count === 1 ? (viewport.clientWidth - step) / 2 : 0;
+      track.style.transform = 'translateX(' + (offset - first * step) + 'px)';
+      Array.from(track.children).forEach(function (column, index) {
+        var visible = index >= first && index < first + count;
+        column.toggleAttribute('inert', !visible);
+        if (visible) column.removeAttribute('aria-hidden');
+        else column.setAttribute('aria-hidden', 'true');
+      });
+    }
+    function settle() {
+      if (!direction) return;
+      window.clearTimeout(timer);
+      track.classList.add('is-resetting');
+      if (direction > 0) {
+        track.appendChild(track.firstElementChild);
+        first--;
+      } else {
+        track.prepend(track.lastElementChild);
+        first++;
+      }
+      direction = 0;
+      position();
+      void track.offsetWidth;
+      track.classList.remove('is-resetting');
+    }
+    function move(nextDirection) {
+      if (direction) return;
+      direction = nextDirection;
+      first += direction;
+      position();
+      if (reducedMotion.matches) settle();
+      else timer = window.setTimeout(settle, 700);
+    }
+    function resize() {
+      if (viewport.clientWidth === lastWidth) return;
+      lastWidth = viewport.clientWidth;
+      settle();
+      var columns = Array.from(track.children);
+      var selected = count ? columns[first + Math.floor(count / 2)] : null;
+      var baseWidth = container.clientWidth * containerRatio;
+      var cardWidth = baseWidth - gutter;
+      count = Math.max(1, Math.floor(viewport.clientWidth / baseWidth));
+      // Distribute complete, unchanged cards across the viewport; Bootstrap keeps its padding.
+      step = count > 1 ? (viewport.clientWidth - gutter - cardWidth) / (count - 1) : baseWidth;
+      track.style.setProperty('--department-card-width', cardWidth + 'px');
+      track.style.setProperty('--department-slot-width', step + 'px');
+      first = selected ? columns.indexOf(selected) - Math.floor(count / 2) : cycles * originals.length + 3 - Math.floor(count / 2);
+      track.classList.add('is-resetting');
+      position();
+      void track.offsetWidth;
+      track.classList.remove('is-resetting');
+    }
+    track.addEventListener('transitionend', function (event) {
+      if (event.target === track && event.propertyName === 'transform') settle();
+    });
+    var buttons = Array.from(section.querySelectorAll('nav button'));
+    // Replace the earlier jQuery navigation before assigning the animated carousel owner.
+    if (window.jQuery) window.jQuery(buttons).off('click');
+    buttons.forEach(function (button, index) {
+      button.addEventListener('click', function () { move(index === 0 ? -1 : 1); });
+    });
+    viewport.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    });
+    new ResizeObserver(resize).observe(viewport);
+    resize();
+  }
+  if (window.jQuery) window.jQuery(initializeDepartments);
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeDepartments, { once: true });
+  else initializeDepartments();
+})();
+
+(function () {
+  'use strict';
   var section = document.getElementById('section-95');
   var viewport = section && section.querySelector('.body-section-95-viewport');
   var track = viewport && viewport.querySelector('.body-section-95-track');

@@ -214,6 +214,35 @@
   opacity: 1;
 }
 
+#section-153 .body-section-153-viewport {
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+}
+#section-153 .body-section-153-track.is-carousel-ready {
+  width: max-content;
+  max-width: none;
+  margin-inline: 0;
+  flex-wrap: nowrap;
+  transition: transform .6s ease-in-out;
+}
+#section-153 .is-carousel-ready > .bootstrap-cell {
+  flex: 0 0 var(--department-slot-width);
+  width: var(--department-slot-width);
+  max-width: none;
+}
+#section-153 .is-carousel-ready > .bootstrap-cell > .column-inner {
+  width: var(--department-card-width);
+}
+#section-153 .is-carousel-ready a { background: transparent; }
+#section-153 .is-carousel-ready a > img { opacity: 1; }
+#section-153 .is-carousel-ready > .department-card--muted a { background: #12386d; }
+#section-153 .is-carousel-ready > .department-card--muted a > img { opacity: .4; }
+#section-153 .body-section-153-track.is-resetting { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  #section-153 .body-section-153-track.is-carousel-ready { transition: none; }
+}
+
 #section-134 nav a {
   box-sizing: border-box;
   height: 56px;
