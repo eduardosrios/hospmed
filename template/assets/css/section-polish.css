@@ -315,19 +315,19 @@
 #section-127 .is-blue .body-section-127-card-heading { background: #b8d5ea; }
 #section-127 .is-mint .body-section-127-card-heading { background: #ccece5; }
 
-#section-62 .body-section-62-benefits h5 {
+:is(#section-62, #section-62b) .body-section-62-benefits h5 {
   margin: 16px 0;
   font-weight: 800;
   text-transform: uppercase;
 }
-#section-62 .body-section-62-benefits h5 span { color: #a2a2a2; font-weight: 400; }
-#section-62 .body-section-62-center { padding: 64px 0; }
-#section-62 .body-section-62-list { padding: 28px; }
-#section-62 .body-section-62-list h5 { margin: 0 0 24px; text-transform: uppercase; font-weight: 800; }
-#section-62 .body-section-62-list [role="tablist"] { display: flex; flex-direction: column; }
-#section-62 .body-section-62-copy { padding: 0 12px; }
-#section-62 .body-section-62-copy p { max-width: none; }
-#section-62 .body-section-62-portrait {
+:is(#section-62, #section-62b) .body-section-62-benefits h5 span { color: #a2a2a2; font-weight: 400; }
+:is(#section-62, #section-62b) .body-section-62-center { padding: 64px 0; }
+:is(#section-62, #section-62b) .body-section-62-list { padding: 28px; }
+:is(#section-62, #section-62b) .body-section-62-list h5 { margin: 0 0 24px; text-transform: uppercase; font-weight: 800; }
+:is(#section-62, #section-62b) .body-section-62-list [role="tablist"] { display: flex; flex-direction: column; }
+:is(#section-62, #section-62b) .body-section-62-copy { padding: 0 12px; }
+:is(#section-62, #section-62b) .body-section-62-copy p { max-width: none; }
+:is(#section-62, #section-62b) .body-section-62-portrait {
   display: block;
   width: 100%;
   height: 600px;
@@ -402,7 +402,7 @@
     width: var(--care-slide-width);
     max-width: none;
   }
-  #section-53, #section-53b, #section-163, #section-62, #section-79 { padding-inline: 0; }
+  #section-53, #section-53b, #section-163, #section-62, #section-62b, #section-79 { padding-inline: 0; }
   #section-95 header { padding-inline: 0; }
   #section-95 header p { top: 105px; left: 68%; }
   #section-127 .body-section-127-grid > .bootstrap-cell:nth-child(odd) .body-section-127-card { transform: translateY(32px); }
@@ -417,5 +417,19 @@
 @media (max-width: 991.98px) {
   #section-159 .body-section-159-heading > .body-section-159-line { flex-wrap: wrap; }
   #section-159 .body-section-159-caption { flex-wrap: wrap; }
-  #section-62 .body-section-62-portrait { height: 420px; }
+  :is(#section-62, #section-62b) .body-section-62-portrait { height: 420px; }
+}
+
+@media (min-width: 992px) {
+  #section-62b .body-section-62-center > .bootstrap-cell:last-child > .column-inner {
+    height: 600px;
+  }
+  #section-62b .body-section-62-portrait {
+    position: absolute;
+    top: 0;
+    left: calc(200% / 3 + var(--bs-gutter-x) / 2);
+    width: calc((100vw - 100%) / 2 + 100% / 3 - var(--bs-gutter-x) / 2);
+    max-width: none;
+    height: 100%;
+  }
 }
