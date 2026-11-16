@@ -306,3 +306,93 @@
   if (window.ResizeObserver) new ResizeObserver(resize).observe(viewport);
   else window.addEventListener('resize', resize);
 })();
+
+(function () {
+  'use strict';
+  var section = document.getElementById('section-62c');
+  if (!section) return;
+  var viewport = section.querySelector('.department-vertical-carousel');
+  var track = section.querySelector('.department-vertical-track');
+  var tabs = Array.from(section.querySelectorAll('[role="tab"]'));
+  var slides = Array.from(track.children);
+  var panel = section.querySelector('[role="tabpanel"]');
+  if (!tabs.length || slides.length !== tabs.length) return;
+  var descriptions = [
+    'Our medical center coordinates consultations, diagnostic services, and ongoing care. Meet our hospital team to discuss your needs and plan your next appointment.',
+    'Our pediatric team supports children and their families through checkups, preventive care, and follow-up appointments. Discuss your child\u2019s care needs with our specialists.',
+    'Meet our therapists for an individual assessment and a care plan built around your daily needs. Arrange a consultation to discuss treatment and ongoing support.',
+    'Our physicians provide consultations, routine assessments, and coordinated follow-up. Speak with the team about your symptoms and next steps.',
+    'Our speech specialists help assess communication needs and plan individual support. Arrange an appointment to discuss assessment and follow-up care.'
+  ];
+  var selected = 0;
+  var hoverTimer;
+  var previous = slides[slides.length - 1].cloneNode(true);
+  var following = slides[0].cloneNode(true);
+  previous.setAttribute('aria-hidden', 'true');
+  following.setAttribute('aria-hidden', 'true');
+  track.prepend(previous);
+  track.append(following);
+  track.querySelectorAll('img').forEach(function (image) {
+    image.loading = 'eager';
+    image.draggable = false;
+  });
+  section.querySelector('[role="tablist"]').setAttribute('aria-orientation', 'vertical');
+
+  function position(animate) {
+    if (!animate) track.classList.add('is-resetting');
+    var image = slides[selected].querySelector('img');
+    var imageBounds = image.getBoundingClientRect();
+    var viewportBounds = viewport.getBoundingClientRect();
+    var translation = new DOMMatrixReadOnly(getComputedStyle(track).transform).m42;
+    var offset = translation + viewportBounds.top + viewportBounds.height / 2 - imageBounds.top - imageBounds.height / 2;
+    track.style.transform = 'translateY(' + offset + 'px)';
+    if (!animate) {
+      void track.offsetHeight;
+      track.classList.remove('is-resetting');
+    }
+  }
+
+  function select(index, focus) {
+    window.clearTimeout(hoverTimer);
+    selected = index;
+    tabs.forEach(function (tab, i) {
+      tab.setAttribute('aria-selected', String(i === selected));
+      tab.tabIndex = i === selected ? 0 : -1;
+      slides[i].setAttribute('aria-hidden', String(i !== selected));
+      if (i === selected) slides[i].setAttribute('aria-current', 'true');
+      else slides[i].removeAttribute('aria-current');
+    });
+    panel.setAttribute('aria-labelledby', tabs[selected].id);
+    panel.querySelector('h2').textContent = tabs[selected].dataset.department;
+    panel.querySelector('p').textContent = descriptions[selected];
+    position(true);
+    if (focus) tabs[selected].focus();
+  }
+
+  tabs.forEach(function (tab, index) {
+    tab.tabIndex = index === selected ? 0 : -1;
+    slides[index].setAttribute('aria-hidden', String(index !== selected));
+    if (index === selected) slides[index].setAttribute('aria-current', 'true');
+    tab.addEventListener('mouseenter', function () {
+      window.clearTimeout(hoverTimer);
+      if (index !== selected) hoverTimer = window.setTimeout(function () { select(index, false); }, 300);
+    });
+    tab.addEventListener('mouseleave', function () { window.clearTimeout(hoverTimer); });
+    tab.addEventListener('click', function () { select(index, false); });
+    tab.addEventListener('keydown', function (event) {
+      var next;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      select(next, true);
+    });
+  });
+  position(false);
+  new ResizeObserver(function () { position(false); }).observe(viewport);
+  Promise.all(Array.from(track.querySelectorAll('img')).map(function (image) {
+    return image.decode().catch(function () {});
+  })).then(function () { position(false); });
+})();
