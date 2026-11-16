@@ -442,7 +442,12 @@
   }
 }
 
+#section-208 {
+  min-height: 0;
+  padding-block: 64px;
+}
 #section-208 .body-section-208-info {
+  margin-block: 0;
   background: #078bca;
   box-shadow: 0 2px 5px #004a7a2e;
 }
