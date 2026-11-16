@@ -1,0 +1,6 @@
+/* Fill the desktop image column so its lower edge sits behind the proof panel. */
+@media (min-width: 992px) {
+  .hero-primary .hero-primary-image-wrap {
+    height: 100%;
+  }
+}
