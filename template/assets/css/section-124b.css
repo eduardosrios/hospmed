@@ -1,0 +1,37 @@
+/* Contact-form alternative: individual photo overlays and 30px image bleed. */
+#section-124b {
+  padding-block: 60px;
+}
+
+#section-124b .body-section-124-mosaic {
+  top: -30px;
+  bottom: -30px;
+}
+
+#section-124b .body-section-124-mosaic::after {
+  content: none;
+}
+
+#section-124b .body-section-124-mosaic > .bootstrap-cell > .column-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+#section-124b .body-section-124-mosaic > .bootstrap-cell > .column-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(39 47 88 / 44%);
+  pointer-events: none;
+}
+
+#section-124b .body-section-124-fields h6 {
+  margin: 0;
+  text-align: left;
+  font-weight: 800;
+}
+
+#section-124b .body-section-124-fields label {
+  margin: 0;
+}
