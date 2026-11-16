@@ -1,0 +1,11 @@
+/* Keep the new image-card action inside the existing card padding. */
+#section-53b .body-section-53-image {
+  display: flex;
+  flex-direction: column;
+}
+
+#section-53b .body-section-53-image-action {
+  position: relative;
+  z-index: 1;
+  align-self: flex-end;
+}

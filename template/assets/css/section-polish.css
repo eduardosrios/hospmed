@@ -106,15 +106,15 @@
   border-radius: 50%;
 }
 
-#section-53 .body-section-53-doctors > .bootstrap-cell > .column-inner,
-#section-53 .body-section-53-tiles > .bootstrap-cell > .column-inner { height: 100%; }
-#section-53 .body-section-53-doctors article { display: flex; flex-direction: column; height: 100%; }
-#section-53 .body-section-53-doctors h5 { margin: 0 0 4px; font-weight: 800; }
-#section-53 .body-section-53-doctors article > div { flex: 1; padding: 24px 20px; }
-#section-53 .body-section-53-doctors p { overflow-wrap: anywhere; }
-#section-53 .body-section-53-dots { margin: 40px 0 96px; }
-#section-53 .body-section-53-tiles article { height: 100%; }
-#section-53 .body-section-53-tiles :is(h4, h5) { margin: 0 0 24px; font-weight: 600; }
+:is(#section-53, #section-53b) .body-section-53-doctors > .bootstrap-cell > .column-inner,
+:is(#section-53, #section-53b) .body-section-53-tiles > .bootstrap-cell > .column-inner { height: 100%; }
+:is(#section-53, #section-53b) .body-section-53-doctors article { display: flex; flex-direction: column; height: 100%; }
+:is(#section-53, #section-53b) .body-section-53-doctors h5 { margin: 0 0 4px; font-weight: 800; }
+:is(#section-53, #section-53b) .body-section-53-doctors article > div { flex: 1; padding: 24px 20px; }
+:is(#section-53, #section-53b) .body-section-53-doctors p { overflow-wrap: anywhere; }
+:is(#section-53, #section-53b) .body-section-53-dots { margin: 40px 0 96px; }
+:is(#section-53, #section-53b) .body-section-53-tiles article { height: 100%; }
+:is(#section-53, #section-53b) .body-section-53-tiles :is(h4, h5) { margin: 0 0 24px; font-weight: 600; }
 
 #section-163 .body-section-163-cards article { height: 440px; }
 #section-163 .body-section-163-cards h6 { margin: 0; font-weight: 600; }
@@ -224,7 +224,7 @@
 }
 
 @media (min-width: 992px) {
-  #section-53, #section-163, #section-62, #section-79 { padding-inline: 0; }
+  #section-53, #section-53b, #section-163, #section-62, #section-79 { padding-inline: 0; }
   #section-95 header { padding-inline: 0; }
   #section-95 header p { top: 105px; left: 68%; }
   #section-127 .body-section-127-grid > .bootstrap-cell:nth-child(odd) .body-section-127-card { transform: translateY(32px); }
