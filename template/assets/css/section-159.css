@@ -58,10 +58,13 @@
   text-align: left;
 }
 
-#section-159 .body-section-159-pill > .fa-hospital {
-  font-size: 48px;
+#section-159 .body-section-159-pill > .body-section-159-icon {
+  display: block;
+  flex: 0 0 48px;
   width: 48px;
-  text-align: center;
+  height: 48px;
+  border-radius: 0;
+  object-fit: contain;
 }
 
 #section-159 .body-section-159-pill:not(.is-pink) > span {
@@ -138,9 +141,12 @@
   border-right: 1px solid #dedee1;
 }
 
-#section-159 .body-section-159-service-links i {
-  font-size: 42px;
-  color: #f4a7bb;
+#section-159 .body-section-159-service-links .body-section-159-icon {
+  display: block;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
 }
 
 /* Scoped display exception to the site's general H2 size; font family inherits. */
