@@ -246,9 +246,6 @@
 #section-153 .is-carousel-ready > .department-card--muted a { background: #12386d; }
 #section-153 .is-carousel-ready > .department-card--muted a > img { opacity: .4; }
 #section-153 .body-section-153-track.is-resetting { transition: none; }
-@media (prefers-reduced-motion: reduce) {
-  #section-153 .body-section-153-track.is-carousel-ready { transition: none; }
-}
 
 #section-134 nav a {
   box-sizing: border-box;

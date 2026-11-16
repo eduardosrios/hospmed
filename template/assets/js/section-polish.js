@@ -64,7 +64,6 @@
     var direction = 0;
     var timer;
     var lastWidth = 0;
-    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     viewport.setAttribute('role', 'region');
     viewport.setAttribute('aria-roledescription', 'carousel');
     viewport.setAttribute('aria-label', 'Healthcare departments');
@@ -73,8 +72,6 @@
 
     function position() {
       var offset = (viewport.clientWidth - count * step) / 2;
-      // Clip at complete Bootstrap column boundaries, leaving their native gutters intact.
-      viewport.style.clipPath = 'inset(0 ' + offset + 'px)';
       track.style.transform = 'translateX(' + (offset - first * step) + 'px)';
       Array.from(track.children).forEach(function (column, index) {
         var visible = index >= first && index < first + count;
@@ -104,8 +101,8 @@
       direction = nextDirection;
       first += direction;
       position();
-      if (reducedMotion.matches) settle();
-      else timer = window.setTimeout(settle, 700);
+      // Keep requested manual prev/next navigation visibly animated.
+      timer = window.setTimeout(settle, 700);
     }
     function resize() {
       if (viewport.clientWidth === lastWidth) return;
@@ -114,10 +111,10 @@
       var columns = Array.from(track.children);
       var selected = count ? columns[first + Math.floor(count / 2)] : null;
       var baseWidth = container.clientWidth * containerRatio;
-      var cardWidth = baseWidth - gutter;
-      count = Math.max(1, Math.floor(viewport.clientWidth / baseWidth));
-      // Each slide advances by one Bootstrap column, without distributing extra space.
-      step = baseWidth;
+      count = Math.max(1, Math.ceil(viewport.clientWidth / baseWidth));
+      // Fit complete columns across the viewport; only Bootstrap supplies the gutter.
+      step = viewport.clientWidth / count;
+      var cardWidth = step - gutter;
       track.style.setProperty('--department-card-width', cardWidth + 'px');
       track.style.setProperty('--department-slot-width', step + 'px');
       first = selected ? columns.indexOf(selected) - Math.floor(count / 2) : cycles * originals.length + 3 - Math.floor(count / 2);
