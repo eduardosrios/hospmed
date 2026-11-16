@@ -13,7 +13,6 @@
 .body-section-141-dots button:where(:not(.template-action)),
 .body-section-95.reference-revised .body-section-95-social :is(a, :where(button.template-action)),
 .body-section-95-track .body-section-95-social i,
-.body-section-164.reference-revised li,
 .footer-section-2 button:where(:not(.template-action)),
 .btn-close {
   border-radius: 4px;

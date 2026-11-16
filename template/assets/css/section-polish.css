@@ -1,4 +1,34 @@
 /* Component details inside the final Bootstrap columns. */
+/* Tangent circles share a continuous alternating semicircle border. */
+#section-164 .body-section-164-journey {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0;
+  margin-inline: auto;
+  padding: 0;
+}
+#section-164 .body-section-164-journey > li {
+  flex: 0 0 150px;
+  width: 150px;
+  height: 150px;
+  border: 7px solid #d4ddcc;
+  border-radius: 50%;
+}
+#section-164 .body-section-164-journey > li::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 7px solid #277b9b;
+  border-radius: 50%;
+  clip-path: inset(50% 0 0 0);
+  pointer-events: none;
+}
+#section-164 .body-section-164-journey > li:nth-child(even)::before {
+  clip-path: inset(0 0 50% 0);
+}
+#section-164 .body-section-164-journey > li::after { content: none; }
+
 /* Shared local image mask, scoped to specialty icons (navigation stays intact). */
 :is(#section-79 .body-section-79-cards,
     #section-138 .body-section-138-departments,
