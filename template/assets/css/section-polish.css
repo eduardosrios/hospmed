@@ -141,6 +141,15 @@
   border-radius: 50%;
 }
 
+#section-153 .department-card-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: 1;
+}
+
 #section-134 nav a {
   box-sizing: border-box;
   height: 56px;
