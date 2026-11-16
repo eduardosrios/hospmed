@@ -1,4 +1,16 @@
 /* Component details inside the final Bootstrap columns. */
+#section-106 .body-section-106-benefit-icon {
+  display: block;
+  flex-shrink: 0;
+  width: 41px;
+  height: 41px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+@media (max-width: 800px) {
+  #section-106 .body-section-106-benefit-icon { width: 33px; height: 33px; }
+}
+
 #section-106 .body-section-106-video > button { background: #22222c; }
 #section-106 .body-section-106-play-label {
   position: absolute;
