@@ -91,7 +91,42 @@
 }
 
 #section-95 { min-height: 0; }
-#section-95 .body-section-95-track { flex-wrap: nowrap; }
+#section-95 .body-section-95-viewport {
+  width: 100vw;
+  max-width: none;
+  margin-inline: calc(50% - 50vw);
+  padding-block: 8px 16px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+#section-95 .body-section-95-track {
+  position: relative;
+  flex-wrap: nowrap;
+  transition: transform 420ms ease;
+}
+#section-95 .body-section-95-carousel-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: #1542ff;
+  color: #fff;
+  cursor: pointer;
+}
+#section-95 .body-section-95-carousel-controls button:focus-visible {
+  outline: 2px solid #1542ff;
+  outline-offset: 3px;
+}
+#section-95 .body-section-95-carousel-controls button:disabled {
+  opacity: .65;
+  cursor: wait;
+}
+@media (prefers-reduced-motion: reduce) {
+  #section-95 .body-section-95-track { transition: none; }
+}
 #section-95 .body-section-95-track article { min-height: 0; }
 #section-95 .body-section-95-track article.is-featured { min-height: 510px; }
 #section-95 .body-section-95-profile { padding: 20px 8px; }
