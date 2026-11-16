@@ -1,8 +1,10 @@
 /* Keep the new image-card action inside the existing card padding. */
-#section-53b .body-section-53-image {
+:is(#section-53, #section-53b) .body-section-53-image {
   display: flex;
   flex-direction: column;
 }
+
+:is(#section-53, #section-53b) .body-section-53-image-footer { z-index: 1; }
 
 #section-53b .body-section-53-image-action {
   position: relative;
