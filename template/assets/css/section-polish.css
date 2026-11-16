@@ -397,6 +397,9 @@
 :is(#section-62, #section-62b) .body-section-62-benefits h5 span { color: #a2a2a2; font-weight: 400; }
 :is(#section-62, #section-62b) .body-section-62-center { padding: 64px 0; }
 :is(#section-62, #section-62b) .body-section-62-list { padding: 28px; }
+@media (min-width: 992px) {
+  :is(#section-62, #section-62b) .body-section-62-list { width: calc(100% - 32px); }
+}
 :is(#section-62, #section-62b) .body-section-62-list h5 { margin: 0 0 24px; text-transform: uppercase; font-weight: 800; }
 :is(#section-62, #section-62b) .body-section-62-list [role="tablist"] { display: flex; flex-direction: column; }
 :is(#section-62, #section-62b) .body-section-62-copy { padding: 0 12px; }
