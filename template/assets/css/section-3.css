@@ -40,61 +40,7 @@
   text-transform: none;
 }
 
-#section-3 .body-section-03-main-card > .column-inner > img {
+#section-3 .body-section-03-main-card > .column-inner > img,
+#section-3 .body-section-03-side-card > .column-inner > img {
   border-left: 10px solid #1542ff;
-}
-
-#section-3 .body-section-03-side-card > .column-inner {
-  position: relative;
-}
-
-#section-3 .section-3-preview-control {
-  position: absolute;
-  top: 50%;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-  background: #1542ff;
-  color: #fff;
-  font-size: 18px;
-  cursor: pointer;
-  transform: translateY(-50%);
-}
-
-#section-3 .body-section-03-side-left .section-3-preview-control {
-  left: 0;
-}
-
-#section-3 .body-section-03-side-right .section-3-preview-control {
-  right: 0;
-}
-
-#section-3 .section-3-preview-control:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -4px;
-}
-
-/* Keep the next action clear of the section's existing navigation controls. */
-@media (min-width: 992px) {
-  #section-3 .body-section-03-side-right .section-3-preview-control {
-    right: min(calc(100% - 44px), max(0px, calc((960px - 100vw) / 2 + 116px)));
-  }
-}
-
-@media (min-width: 1200px) {
-  #section-3 .body-section-03-side-right .section-3-preview-control {
-    right: min(calc(100% - 44px), max(0px, calc((1140px - 100vw) / 2 + 116px)));
-  }
-}
-
-@media (min-width: 1400px) {
-  #section-3 .body-section-03-side-right .section-3-preview-control {
-    right: min(calc(100% - 44px), max(0px, calc((1320px - 100vw) / 2 + 116px)));
-  }
 }
