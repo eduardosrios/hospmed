@@ -68,8 +68,10 @@
 .body-section-148 .location-carousel-slide {
   position: relative;
   overflow: hidden;
-  transition: flex-basis .6s ease-in-out, width .6s ease-in-out;
+  border-left: 0 solid #2161db;
+  transition: flex-basis .6s ease-in-out, width .6s ease-in-out, border-left-width .6s ease-in-out;
 }
+.body-section-148 .location-carousel-slide.is-current { border-left-width: 12px; }
 .body-section-148 .location-carousel-card:not(.location-carousel-slide),
 .body-section-148 .location-carousel-slide.is-current {
   flex-basis: 635px;
