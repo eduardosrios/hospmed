@@ -251,9 +251,6 @@
   left: var(--bs-gutter-x);
 }
 #section-163 .body-section-163-cards p { margin: 0; }
-@media (min-width: 1200px) {
-  #section-163 .body-section-163-cards p { min-height: 58px; }
-}
 
 #section-127 .body-section-127-card {
   display: flex;
