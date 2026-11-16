@@ -169,12 +169,10 @@
 @media (max-width: 800px) {
   #section-106 .body-section-106-benefit-icon { width: 33px; height: 33px; }
 }
-@media (min-width: 992px) {
-  #section-106 .body-section-106-benefits {
-    min-height: 0;
-    /* Balance the native row gutter added above its columns. */
-    padding-bottom: calc(34px + var(--bs-gutter-y));
-  }
+#section-106 .body-section-106-benefits {
+  min-height: 0;
+  /* Include the native column gutter in both sides at every width. */
+  padding-block: 34px calc(34px + var(--bs-gutter-y));
 }
 
 #section-106 .body-section-106-video > button { background: #22222c; }
