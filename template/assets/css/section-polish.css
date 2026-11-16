@@ -1,4 +1,32 @@
 /* Component details inside the final Bootstrap columns. */
+/* The inner edge of every portrait is tangent to the same circular arc. */
+@media (min-width: 1101px) {
+  #section-180 .body-section-180-people {
+    --portrait-radius: min(52vw, calc(75vw - 330px));
+    --portrait-apex: 299px;
+  }
+  #section-180 .body-section-180-people img {
+    position: absolute;
+    left: calc(50% - 100px);
+    right: auto;
+    top: calc(var(--portrait-apex) + var(--portrait-radius) - 240px);
+    width: 200px;
+    height: 240px;
+    margin: 0;
+    transform-origin: center bottom;
+    transform: rotate(var(--portrait-angle)) translateY(calc(-1 * var(--portrait-radius)));
+  }
+  #section-180 .body-section-180-people .body-section-180-edge {
+    top: calc(var(--portrait-apex) + var(--portrait-radius) - 240px - var(--bs-gutter-y));
+  }
+  #section-180 .bootstrap-col-2831 { --portrait-angle: -40deg; }
+  #section-180 .bootstrap-col-2832 { --portrait-angle: -20deg; }
+  #section-180 .bootstrap-col-2833 { --portrait-angle: 0deg; }
+  #section-180 .bootstrap-col-2834 { --portrait-angle: 20deg; }
+  #section-180 .bootstrap-col-2835 { --portrait-angle: 40deg; }
+  #section-180 .bootstrap-col-2836 { --portrait-angle: -60deg; }
+  #section-180 .bootstrap-col-2837 { --portrait-angle: 60deg; }
+}
 /* Laboratory photo sits behind the test panel, exposed in the space beside it. */
 #section-87 .body-section-87-visual {
   display: flow-root;
