@@ -118,8 +118,12 @@
 
 #section-163 .body-section-163-cards article { height: 440px; }
 #section-163 .body-section-163-cards h6 { margin: 0; font-weight: 600; }
-#section-163 .body-section-163-cards section { padding: 16px; }
-#section-163 .body-section-163-cards p { margin: 4px 0 12px; }
+#section-163 .body-section-163-cards section {
+  right: var(--bs-gutter-x);
+  bottom: var(--bs-gutter-y);
+  left: var(--bs-gutter-x);
+}
+#section-163 .body-section-163-cards p { margin: 0; }
 @media (min-width: 1200px) {
   #section-163 .body-section-163-cards p { min-height: 58px; }
 }
