@@ -91,7 +91,7 @@
 }
 
 #section-95 { min-height: 0; }
-#section-95 .body-section-95-track { flex-wrap: nowrap; align-items: center !important; }
+#section-95 .body-section-95-track { flex-wrap: nowrap; }
 #section-95 .body-section-95-track article { min-height: 0; }
 #section-95 .body-section-95-track article.is-featured { min-height: 510px; }
 #section-95 .body-section-95-profile { padding: 20px 8px; }
@@ -104,6 +104,18 @@
   height: 44px;
   padding: 0;
   border-radius: 50%;
+}
+
+@media (min-width: 992px) {
+  #section-95 .body-section-95-track article.is-featured { min-height: 480px; }
+  #section-95 .body-section-95-track article.is-featured > img { height: 480px; }
+  #section-95 .is-featured .body-section-95-social :is(a, :where(button.template-action)) {
+    flex: 1 1 0;
+    width: auto;
+    max-width: 44px;
+    height: auto;
+    aspect-ratio: 1;
+  }
 }
 
 :is(#section-53, #section-53b) .body-section-53-doctors > .bootstrap-cell > .column-inner,
