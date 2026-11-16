@@ -13,6 +13,7 @@
   var wideWidth = current.offsetWidth;
   var narrowWidth = originals.find(function (slide) { return slide !== current; }).offsetWidth;
   var gap = parseFloat(getComputedStyle(track).gap) || 0;
+  var captionTemplate = current.querySelector('aside');
   originals = originals.map(function (slide, index) {
     if (slide.tagName === 'IMG') {
       var wrapper = document.createElement('article');
@@ -20,7 +21,14 @@
       wrapper.appendChild(slide);
       slide = wrapper;
     }
-    slide.classList.add('location-carousel-slide');
+    slide.classList.add('location-carousel-slide', 'location-carousel-card');
+    if (!slide.querySelector('aside') && captionTemplate) {
+      var caption = captionTemplate.cloneNode(true);
+      var title = slide.querySelector('img').alt;
+      caption.querySelector('strong').textContent = title;
+      caption.querySelector('button').setAttribute('aria-label', 'View ' + title);
+      slide.appendChild(caption);
+    }
     slide.classList.toggle('is-current', slide === current);
     slide.dataset.locationIndex = String(index);
     slide.setAttribute('role', 'group');
