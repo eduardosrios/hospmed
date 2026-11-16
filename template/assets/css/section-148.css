@@ -81,9 +81,6 @@
   border-radius: 4px;
   background: #fff;
 }
-.body-section-148 .location-carousel-caption {
-  padding-block: calc(var(--bs-gutter-x) * .5);
-}
 .body-section-148 .location-carousel-caption-text {
   display: flex;
   flex-direction: column;
