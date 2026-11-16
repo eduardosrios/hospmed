@@ -7,16 +7,9 @@
   }
 }
 
-#section-124 .body-section-124-form {
-  padding: 28px;
-}
-#section-124 .body-section-124-fields {
-  display: grid;
-  gap: 14px;
-}
 #section-124 .body-section-124-fields h6 {
-  margin: 0 0 8px;
-  text-align: center;
+  margin: 0;
+  text-align: left;
   font-weight: 800;
 }
 #section-124 .body-section-124-fields label { margin: 0; }
