@@ -9,3 +9,54 @@
   z-index: 1;
   align-self: flex-end;
 }
+
+/* Circular appointment action with a calendar icon. */
+#section-53b .body-section-53-book-circle {
+  box-sizing: border-box;
+  position: absolute;
+  z-index: 1;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  width: 176px;
+  height: 176px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: 8px;
+  border: 11px solid transparent;
+  border-bottom-color: #e18a94;
+  border-radius: 50% !important;
+  background: #fff;
+  color: #263136;
+  font-family: Manrope, sans-serif;
+  font-weight: 500;
+  text-align: center;
+}
+
+#section-53b .body-section-53-book-circle > span {
+  max-width: 100%;
+}
+
+#section-53b .body-section-53-book-circle > i {
+  display: grid;
+  flex: 0 0 52px;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50% !important;
+  background: #263136;
+  color: #fff;
+  font-size: 20px;
+}
+
+#section-53b .body-section-53-book-circle:hover {
+  color: #263136;
+}
+
+#section-53b .body-section-53-book-circle:focus-visible {
+  outline: 3px solid #263136;
+  outline-offset: 3px;
+}
