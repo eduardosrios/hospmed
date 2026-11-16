@@ -49,9 +49,10 @@
   align-items: stretch;
   gap: 25px;
   width: max-content;
-  transition: transform .3s ease;
+  transition: transform .6s ease-in-out;
 }
 .body-section-148 .location-carousel-track > img,
+.body-section-148 .location-carousel-slide,
 .body-section-148 .location-carousel-card {
   display: block;
   flex: 0 0 300px;
@@ -62,10 +63,19 @@
 }
 .body-section-148 .location-carousel-card {
   position: relative;
-  flex-basis: 635px;
-  width: 635px;
   overflow: hidden;
 }
+.body-section-148 .location-carousel-slide {
+  position: relative;
+  overflow: hidden;
+  transition: flex-basis .6s ease-in-out, width .6s ease-in-out;
+}
+.body-section-148 .location-carousel-card:not(.location-carousel-slide),
+.body-section-148 .location-carousel-slide.is-current {
+  flex-basis: 635px;
+  width: 635px;
+}
+.body-section-148 .location-carousel-slide > img,
 .body-section-148 .location-carousel-card > img {
   display: block;
   width: 100%;
@@ -80,6 +90,16 @@
   padding: 0;
   border-radius: 4px;
   background: #fff;
+  transition: opacity .6s ease-in-out;
+}
+.body-section-148 .location-carousel-slide:not(.is-current) aside {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.body-section-148 .location-carousel-track.is-resetting,
+.body-section-148 .location-carousel-track.is-resetting .location-carousel-slide {
+  transition: none;
 }
 .body-section-148 .location-carousel-caption-text {
   display: flex;
@@ -104,5 +124,7 @@
   height: 42px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .body-section-148 .location-carousel-track { transition: none; }
+  .body-section-148 .location-carousel-track,
+  .body-section-148 .location-carousel-slide,
+  .body-section-148 .location-carousel-card aside { transition: none; }
 }

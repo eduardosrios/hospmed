@@ -7,74 +7,106 @@
   var track = section.querySelector('.location-carousel-track');
   if (!viewport || !track) return;
 
-  var slides = Array.from(track.children);
-  var current = slides.findIndex(function (slide) { return slide.tagName === 'ARTICLE'; });
-  if (current < 0) current = 0;
-  var copies = [];
-  var cycleWidth = 0;
-  var pending = false;
-
-  function position(animate) {
-    var slide = slides[current];
-    var center = slide.offsetLeft + slide.offsetWidth / 2;
-    if (!animate) track.style.transition = 'none';
-    track.style.transform = 'translateX(' + (viewport.clientWidth / 2 - center) + 'px)';
-    if (!animate) {
-      void track.offsetWidth;
-      track.style.transition = '';
+  var originals = Array.from(track.children);
+  var current = originals.find(function (slide) { return slide.tagName === 'ARTICLE'; }) || originals[0];
+  if (!current || originals.length < 2) return;
+  var wideWidth = current.offsetWidth;
+  var narrowWidth = originals.find(function (slide) { return slide !== current; }).offsetWidth;
+  var gap = parseFloat(getComputedStyle(track).gap) || 0;
+  originals = originals.map(function (slide, index) {
+    if (slide.tagName === 'IMG') {
+      var wrapper = document.createElement('article');
+      slide.replaceWith(wrapper);
+      wrapper.appendChild(slide);
+      slide = wrapper;
     }
-  }
-
-  function fillEdges() {
-    copies.forEach(function (copy) { copy.remove(); });
-    copies = [];
-    var gap = parseFloat(getComputedStyle(track).gap) || 0;
-    cycleWidth = slides.reduce(function (width, slide) { return width + slide.offsetWidth + gap; }, 0);
-    var count = Math.ceil(viewport.clientWidth / cycleWidth) + 1;
-    var before = document.createDocumentFragment();
-    var after = document.createDocumentFragment();
-    for (var cycle = 0; cycle < count; cycle++) {
-      slides.forEach(function (slide) {
-        [before, after].forEach(function (fragment) {
-          var copy = slide.cloneNode(true);
-          copy.setAttribute('aria-hidden', 'true');
-          copy.setAttribute('inert', '');
-          fragment.appendChild(copy);
-          copies.push(copy);
-        });
-      });
-    }
-    track.prepend(before);
-    track.append(after);
-    position(false);
-  }
-
-  section.querySelectorAll('.location-carousel-nav button').forEach(function (button, index) {
-    button.addEventListener('click', function () {
-      if (pending) return;
-      var previous = current;
-      var direction = index === 0 ? -1 : 1;
-      current = (current + direction + slides.length) % slides.length;
-      var center = slides[current].offsetLeft + slides[current].offsetWidth / 2;
-      var wrapped = direction > 0 && current < previous ? cycleWidth : direction < 0 && current > previous ? -cycleWidth : 0;
-      track.style.transform = 'translateX(' + (viewport.clientWidth / 2 - center - wrapped) + 'px)';
-      if (wrapped) {
-        pending = true;
-        function settle() {
-          pending = false;
-          position(false);
-        }
-        var transitionMs = parseFloat(getComputedStyle(track).transitionDuration) * 1000;
-        window.setTimeout(settle, transitionMs || 0);
-      }
-    });
+    slide.classList.add('location-carousel-slide');
+    slide.classList.toggle('is-current', slide === current);
+    slide.dataset.locationIndex = String(index);
+    slide.setAttribute('role', 'group');
+    slide.setAttribute('aria-roledescription', 'slide');
+    slide.setAttribute('aria-label', (index + 1) + ' of ' + originals.length);
+    slide.querySelector('img').draggable = false;
+    return slide;
   });
 
+  // Keep complete neighboring cycles available on both sides of the active card.
+  var cycles = Math.ceil(viewport.clientWidth / (originals.length * (narrowWidth + gap))) + 1;
+  var before = document.createDocumentFragment();
+  var after = document.createDocumentFragment();
+  for (var cycle = 0; cycle < cycles; cycle++) {
+    originals.forEach(function (slide) {
+      [before, after].forEach(function (fragment) {
+        var copy = slide.cloneNode(true);
+        copy.classList.remove('is-current');
+        fragment.appendChild(copy);
+      });
+    });
+  }
+  track.prepend(before);
+  track.append(after);
+  var pending = 0;
+  var timer;
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function position() {
+    var slides = Array.from(track.children);
+    var index = slides.indexOf(current);
+    var offset = viewport.clientWidth / 2 - index * (narrowWidth + gap) - wideWidth / 2;
+    track.style.transform = 'translateX(' + offset + 'px)';
+    slides.forEach(function (slide, position) {
+      var left = offset + position * (narrowWidth + gap) + (position > index ? wideWidth - narrowWidth : 0);
+      var visible = left < viewport.clientWidth && left + (slide === current ? wideWidth : narrowWidth) > 0;
+      slide.toggleAttribute('inert', !visible);
+      if (visible) slide.removeAttribute('aria-hidden');
+      else slide.setAttribute('aria-hidden', 'true');
+      if (slide === current) slide.setAttribute('aria-current', 'true');
+      else slide.removeAttribute('aria-current');
+    });
+  }
+
+  function settle() {
+    if (!pending) return;
+    window.clearTimeout(timer);
+    track.classList.add('is-resetting');
+    if (pending > 0) track.appendChild(track.firstElementChild);
+    else track.prepend(track.lastElementChild);
+    pending = 0;
+    position();
+    void track.offsetWidth;
+    track.classList.remove('is-resetting');
+  }
+
+  function move(direction) {
+    if (pending) return;
+    var next = direction > 0 ? current.nextElementSibling : current.previousElementSibling;
+    pending = direction;
+    current.classList.remove('is-current');
+    next.classList.add('is-current');
+    current = next;
+    position();
+    if (motion.matches) settle();
+    else timer = window.setTimeout(settle, 700);
+  }
+
+  track.addEventListener('transitionend', function (event) {
+    if (event.target === track && event.propertyName === 'transform') settle();
+  });
+  section.querySelectorAll('.location-carousel-nav button').forEach(function (button, index) {
+    button.addEventListener('click', function () { move(index === 0 ? -1 : 1); });
+  });
   var width = 0;
   new ResizeObserver(function () {
     if (viewport.clientWidth === width) return;
     width = viewport.clientWidth;
-    fillEdges();
+    settle();
+    track.classList.add('is-resetting');
+    position();
+    void track.offsetWidth;
+    track.classList.remove('is-resetting');
   }).observe(viewport);
-  fillEdges();
+  track.classList.add('is-resetting');
+  position();
+  void track.offsetWidth;
+  track.classList.remove('is-resetting');
 })();
