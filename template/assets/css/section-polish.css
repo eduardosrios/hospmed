@@ -1,4 +1,6 @@
 /* Component details inside the final Bootstrap columns. */
+/* Native p-4 around the inner g-4 row keeps the submit button clear of the border. */
+#section-186 form { height: auto; }
 /* The inner edge of every portrait is tangent to the same circular arc. */
 @media (min-width: 1101px) {
   #section-180 .body-section-180-people {
