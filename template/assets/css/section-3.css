@@ -1,0 +1,41 @@
+/* Featured clinician: hospital palette and shared action buttons. */
+#section-3 {
+  color: #1f2945;
+}
+
+#section-3[data-bootstrap-layout] :is(.body-section-03-main-card, .body-section-03-side-card) > .column-inner {
+  background: #f2f6ff;
+}
+
+#section-3 .body-section-03-main-copy > p {
+  color: #1542ff;
+}
+
+#section-3 .body-section-03-main-copy h2 {
+  color: #1f2945;
+}
+
+#section-3 .body-section-03-main-copy > span {
+  color: #52627a;
+}
+
+#section-3 .section-3-control {
+  border-color: #1542ff;
+  color: #1542ff;
+  background: #fff;
+}
+
+#section-3 .section-3-control:hover,
+#section-3 .section-3-control:focus-visible {
+  color: #fff;
+  background: #1542ff;
+}
+
+#section-3 .section-3-control:focus-visible {
+  outline: 2px solid #1542ff;
+  outline-offset: 3px;
+}
+
+#section-3 .hospmed-btn {
+  text-transform: none;
+}
