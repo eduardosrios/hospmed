@@ -1,5 +1,18 @@
 (function () {
   'use strict';
+  var section = document.getElementById('section-126b');
+  if (!section) return;
+  var videos = section.querySelector('.body-section-126-videos');
+  section.querySelectorAll('.body-section-126-arrows button').forEach(function (button, index) {
+    button.addEventListener('click', function () {
+      if (index === 0) videos.prepend(videos.lastElementChild);
+      else videos.appendChild(videos.firstElementChild);
+    });
+  });
+})();
+
+(function () {
+  'use strict';
   var section = document.getElementById('section-95');
   var viewport = section && section.querySelector('.body-section-95-viewport');
   var track = viewport && viewport.querySelector('.body-section-95-track');
