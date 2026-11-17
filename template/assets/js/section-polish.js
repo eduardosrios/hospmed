@@ -13,6 +13,12 @@
 
 (function () {
   'use strict';
+  var section = document.getElementById('section-147');
+  if (section) section.remove();
+})();
+
+(function () {
+  'use strict';
   var section = document.getElementById('section-27');
   var app = section && section.querySelector('.body-section-27-app');
   if (!app) return;
