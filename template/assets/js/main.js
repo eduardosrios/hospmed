@@ -2,6 +2,9 @@
   'use strict';
 
   $(function () {
+    $('#section-155 .body-section-155-feedback > span').remove();
+    $('#section-155-title').text('Patient Testimonials');
+
     $('.site-drawer-nav a').on('click', function () {
       var drawer = bootstrap.Offcanvas.getInstance(document.getElementById('site-menu'));
       if (drawer) drawer.hide();
