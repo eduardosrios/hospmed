@@ -52,11 +52,13 @@
   padding: 0;
 }
 #section-164 .body-section-164-journey > li {
-  flex: 0 0 150px;
-  width: 150px;
-  height: 150px;
+  flex: 0 0 210px;
+  width: 210px;
+  height: 210px;
   border: 7px solid #d4ddcc;
   border-radius: 50%;
+  margin-left: -3px;
+  margin-right: -3px;
 }
 #section-164 .body-section-164-journey > li::before {
   content: "";
