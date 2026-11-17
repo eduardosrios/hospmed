@@ -32,6 +32,9 @@
   var section = document.getElementById('section-126b');
   if (!section) return;
   var videos = section.querySelector('.body-section-126-videos');
+  videos.querySelectorAll('textPath').forEach(function (label, index) {
+    if (index !== 2) label.setAttribute('startOffset', '35%');
+  });
   section.querySelectorAll('.body-section-126-arrows button').forEach(function (button, index) {
     button.addEventListener('click', function () {
       if (index === 0) videos.prepend(videos.lastElementChild);
