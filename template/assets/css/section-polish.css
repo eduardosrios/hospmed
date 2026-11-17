@@ -227,6 +227,7 @@
 }
 
 #section-155 .body-section-155-feedback { background: #1542ff; }
+#section-155 .body-section-155-feedback > .fa-quote-right { display: none; }
 
 @media (min-width: 992px) {
   #section-155 .body-section-155-offer > div {
