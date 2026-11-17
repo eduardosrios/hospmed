@@ -6,14 +6,8 @@
 
 :is(#section-53, #section-53b) .body-section-53-image-footer { z-index: 1; }
 
-#section-53b .body-section-53-image-action {
-  position: relative;
-  z-index: 1;
-  align-self: flex-end;
-}
-
 @layer shared-action-buttons {
-  #section-53b :is(.body-section-53-dark, .body-section-53-blue) .hospmed-btn {
+  #section-53b .body-section-53-dark .hospmed-btn {
     --hospmed-button-background: #fff;
     --hospmed-button-border-width: 1px;
     --hospmed-button-icon-background: transparent;
@@ -23,7 +17,7 @@
     background: transparent !important;
     color: #fff !important;
   }
-  #section-53b :is(.body-section-53-dark, .body-section-53-blue) .hospmed-btn__icon {
+  #section-53b .body-section-53-dark .hospmed-btn__icon {
     flex-basis: 52px !important;
     width: 52px !important;
     min-width: 52px !important;
