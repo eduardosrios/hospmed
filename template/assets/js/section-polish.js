@@ -199,6 +199,8 @@
 (function () {
   'use strict';
   var section = document.getElementById('section-95');
+  var label = section && section.querySelector('header > span');
+  if (label) label.remove();
   var viewport = section && section.querySelector('.body-section-95-viewport');
   var track = viewport && viewport.querySelector('.body-section-95-track');
   if (!track) return;
