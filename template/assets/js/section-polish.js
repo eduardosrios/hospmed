@@ -35,11 +35,8 @@
   videos.querySelectorAll('textPath').forEach(function (label, index) {
     if (index !== 2) label.setAttribute('startOffset', '35%');
   });
-  section.querySelectorAll('.body-section-126-arrows button').forEach(function (button, index) {
-    button.addEventListener('click', function () {
-      if (index === 0) videos.prepend(videos.lastElementChild);
-      else videos.appendChild(videos.firstElementChild);
-    });
+  section.querySelectorAll('.body-section-126-arrows').forEach(function (navigation) {
+    navigation.remove();
   });
 })();
 
