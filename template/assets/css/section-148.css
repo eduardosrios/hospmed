@@ -68,10 +68,8 @@
 .body-section-148 .location-carousel-slide {
   position: relative;
   overflow: hidden;
-  border-left: 0 solid #2161db;
-  transition: flex-basis .6s ease-in-out, width .6s ease-in-out, border-left-width .6s ease-in-out;
+  transition: flex-basis .6s ease-in-out, width .6s ease-in-out;
 }
-.body-section-148 .location-carousel-slide.is-current { border-left-width: 12px; }
 .body-section-148 .location-carousel-card:not(.location-carousel-slide),
 .body-section-148 .location-carousel-slide.is-current {
   flex-basis: 635px;
@@ -84,11 +82,17 @@
   height: 100%;
   object-fit: cover;
 }
+.body-section-148 .location-carousel-slide > img {
+  border-left: 0 solid #2161db;
+  transition: border-left-width .6s ease-in-out;
+}
+.body-section-148 .location-carousel-slide.is-current > img { border-left-width: 12px; }
 .body-section-148 .location-carousel-card aside {
   position: absolute;
   right: 28px;
   bottom: 25px;
-  left: 28px;
+  /* Preserve the caption inset after moving the 12px border to the image. */
+  left: 40px;
   padding: 0;
   border-radius: 4px;
   background: #fff;
@@ -100,7 +104,8 @@
   pointer-events: none;
 }
 .body-section-148 .location-carousel-track.is-resetting,
-.body-section-148 .location-carousel-track.is-resetting .location-carousel-slide {
+.body-section-148 .location-carousel-track.is-resetting .location-carousel-slide,
+.body-section-148 .location-carousel-track.is-resetting .location-carousel-slide > img {
   transition: none;
 }
 .body-section-148 .location-carousel-caption-text {
