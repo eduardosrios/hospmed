@@ -220,6 +220,11 @@
   /* Include the native column gutter in both sides at every width. */
   padding-block: 34px calc(34px + var(--bs-gutter-y));
 }
+@media (min-width: 992px) {
+  #section-106 .body-section-106-benefits {
+    padding-bottom: calc(58px + var(--bs-gutter-y));
+  }
+}
 
 #section-106 .body-section-106-video > button { background: #22222c; }
 #section-106 .body-section-106-play-label {
