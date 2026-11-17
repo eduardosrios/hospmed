@@ -617,7 +617,10 @@
 :is(#section-53, #section-53b) .body-section-53-doctors > .bootstrap-cell > .column-inner,
 :is(#section-53, #section-53b) .body-section-53-tiles > .bootstrap-cell > .column-inner { height: 100%; }
 :is(#section-53, #section-53b) .body-section-53-doctors article { display: flex; flex-direction: column; height: 100%; }
-:is(#section-53, #section-53b) .body-section-53-doctors h5 { margin: 0 0 4px; font-weight: 800; }
+:is(#section-53, #section-53b) .body-section-53-doctors h5 { margin: 0 0 4px; font-weight: 700; }
+@layer text-rhythm {
+  :is(#section-53, #section-53b) .body-section-53-doctors h5 { font-size: 18px !important; }
+}
 :is(#section-53, #section-53b) .body-section-53-doctors article > div { flex: 1; padding: 24px 20px; }
 :is(#section-53, #section-53b) .body-section-53-doctors p { overflow-wrap: anywhere; }
 :is(#section-53, #section-53b) .body-section-53-dots { margin: 40px 0 96px; }
