@@ -68,6 +68,12 @@
   clip-path: inset(0 0 50% 0);
 }
 #section-164 .body-section-164-journey > li::after { content: none; }
+#section-164 .body-section-164-icon {
+  display: block;
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
 
 /* Embed the existing PNG so CSS masks also work when index.html uses file://. */
 :is(#section-79 .body-section-79-cards,

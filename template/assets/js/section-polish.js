@@ -1,5 +1,18 @@
 (function () {
   'use strict';
+  document.querySelectorAll('#section-164 .body-section-164-journey > li > i').forEach(function (icon) {
+    var image = document.createElement('img');
+    image.className = 'body-section-164-icon';
+    image.src = 'assets/images/flaticon-844341.png';
+    image.alt = '';
+    image.width = 50;
+    image.height = 50;
+    icon.replaceWith(image);
+  });
+})();
+
+(function () {
+  'use strict';
   var section = document.getElementById('section-126b');
   if (!section) return;
   var videos = section.querySelector('.body-section-126-videos');
