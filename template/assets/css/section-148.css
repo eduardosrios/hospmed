@@ -36,7 +36,7 @@
 }
 .body-section-148 .location-carousel-nav button:where(:not(.template-action)):first-child,
 .body-section-148 .location-carousel-card button:where(:not(.template-action)) {
-  background: #2161db;
+  background: #168FC4;
   color: #fff;
 }
 .body-section-148 .location-carousel-viewport {
@@ -83,7 +83,7 @@
   object-fit: cover;
 }
 .body-section-148 .location-carousel-slide > img {
-  border-left: 0 solid #2161db;
+  border-left: 0 solid #168FC4;
   transition: border-left-width .6s ease-in-out;
 }
 .body-section-148 .location-carousel-slide.is-current > img { border-left-width: 12px; }
@@ -124,7 +124,7 @@
 }
 .body-section-148 .location-carousel-card span i {
   margin-right: 5px;
-  color: #2161db;
+  color: #168FC4;
 }
 .body-section-148 .location-carousel-card button:where(:not(.template-action)) {
   width: 42px;

@@ -24,7 +24,7 @@
   margin: 0;
   padding: 8px;
   border: 11px solid transparent;
-  border-bottom-color: #1542ff;
+  border-bottom-color: #168FC4;
   border-radius: 50% !important;
   background: #fff;
   color: #263136;
@@ -44,7 +44,7 @@
   width: 52px;
   height: 52px;
   border-radius: 50% !important;
-  background: #1542ff;
+  background: #168FC4;
   color: #fff;
   font-size: 20px;
 }

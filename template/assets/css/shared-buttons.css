@@ -32,15 +32,15 @@
     cursor: pointer !important;
   }
   .hospmed-btn--primary {
-    --hospmed-button-background: #1542ff;
+    --hospmed-button-background: #168FC4;
     --hospmed-button-color: #fff;
     --hospmed-button-icon-background: #fff;
-    --hospmed-button-icon-color: #1542ff;
+    --hospmed-button-icon-color: #168FC4;
   }
   .hospmed-btn--light {
     --hospmed-button-background: #fff;
     --hospmed-button-color: #1f2945;
-    --hospmed-button-icon-background: #1542ff;
+    --hospmed-button-icon-background: #168FC4;
     --hospmed-button-icon-color: #fff;
   }
   .hospmed-btn--dark {
@@ -57,7 +57,7 @@
     --hospmed-button-text: var(--hospmed-button-background);
   }
   .hospmed-btn--light.hospmed-btn--outline {
-    --hospmed-button-icon-color: #1542ff;
+    --hospmed-button-icon-color: #168FC4;
   }
   .hospmed-btn--block {
     width: 100% !important;

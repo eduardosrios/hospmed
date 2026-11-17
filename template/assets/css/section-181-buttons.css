@@ -36,7 +36,7 @@
 }
 #section-181 .body-section-181-cards .section-181-action > i:where(:not(.hospmed-btn, .hospmed-btn *)) {
   border: 0;
-  background: #1542ff;
+  background: #168FC4;
   color: #fff;
 }
 #section-181 .body-section-181-cards :is(a, :where(button.template-action)).section-181-action:hover:where(:not(.hospmed-btn, .hospmed-btn *)) {

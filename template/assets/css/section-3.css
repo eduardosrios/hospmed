@@ -8,7 +8,7 @@
 }
 
 #section-3 .body-section-03-main-copy > p {
-  color: #1542ff;
+  color: #168FC4;
 }
 
 #section-3 .body-section-03-main-copy h2 {
@@ -20,19 +20,19 @@
 }
 
 #section-3 .section-3-control {
-  border-color: #1542ff;
-  color: #1542ff;
+  border-color: #168FC4;
+  color: #168FC4;
   background: #fff;
 }
 
 #section-3 .section-3-control:hover,
 #section-3 .section-3-control:focus-visible {
   color: #fff;
-  background: #1542ff;
+  background: #168FC4;
 }
 
 #section-3 .section-3-control:focus-visible {
-  outline: 2px solid #1542ff;
+  outline: 2px solid #168FC4;
   outline-offset: 3px;
 }
 
@@ -42,5 +42,5 @@
 
 #section-3 .body-section-03-main-card > .column-inner > img,
 #section-3 .body-section-03-side-card > .column-inner > img {
-  border-left: 10px solid #1542ff;
+  border-left: 10px solid #168FC4;
 }
