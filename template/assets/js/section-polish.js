@@ -13,6 +13,16 @@
 
 (function () {
   'use strict';
+  var section = document.getElementById('section-27');
+  var app = section && section.querySelector('.body-section-27-app');
+  if (!app) return;
+  app.remove();
+  section.removeAttribute('aria-labelledby');
+  section.setAttribute('aria-label', 'How to access hospital care');
+})();
+
+(function () {
+  'use strict';
   var section = document.getElementById('section-126b');
   if (!section) return;
   var videos = section.querySelector('.body-section-126-videos');
