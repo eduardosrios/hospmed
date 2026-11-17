@@ -44,6 +44,7 @@
 }
 /* Tangent circles share a continuous alternating semicircle border. */
 #section-164 .body-section-164-journey {
+  isolation: isolate;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -63,6 +64,8 @@
 #section-164 .body-section-164-journey > li::before {
   content: "";
   position: absolute;
+  /* Share the list's upper layer, above every sibling's gray border. */
+  z-index: 1;
   inset: -7px;
   border: 7px solid #277b9b;
   border-radius: 50%;
