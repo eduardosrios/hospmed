@@ -556,6 +556,16 @@
   font-size: 16px;
   letter-spacing: .02em;
 }
+@layer text-rhythm {
+  #section-126b .video-circle-label textPath {
+    font-size: 14px !important;
+  }
+}
+#section-126b .video-circle-label textPath {
+  text-transform: uppercase;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
 #section-126b .body-section-126-videos span {
   color: #27302f;
   text-align: center;
