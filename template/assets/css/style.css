@@ -38,7 +38,8 @@ body { margin: 0; color: var(--hospmed-ink); background: #fff; font-family: "Man
 .hero-primary-actions { margin-left: auto; display: flex; align-items: center; gap: 27px; }
 .hero-primary-language, .hero-primary-menu { padding: 0; color: #fff; border: 0; background: transparent; }
 .hero-primary-language { font-size: 13px; }
-.hero-primary-app-link, .hero-primary-cta { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 28px; background: var(--hospmed-mint); color: #fff; font-size: 10px; font-weight: 700; }
+.hero-primary-app-link, .hero-primary-cta {display: inline-flex;align-items: center;justify-content: center;min-height: 40px;padding: 0 28px;font-size: 10px;font-weight: 700;}
+.hero-primary-app-link:where(:not(.hospmed-btn, .hospmed-btn *)), .hero-primary-cta:where(:not(.hospmed-btn, .hospmed-btn *)) {background: var(--hospmed-mint);color: #fff;}
 .hero-primary-menu { font-size: 20px; line-height: 1; }
 
 .hero-primary-main { position: relative; height: 590px; display: grid; grid-template-columns: 1fr 1fr; max-width: 1440px; margin: 0 auto; background: var(--hospmed-blue); }

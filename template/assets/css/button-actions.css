@@ -4,14 +4,16 @@
   display: inline;
   margin: 0;
   padding: 0;
-  border: 0;
-  background: transparent;
-  color: inherit;
   font: inherit;
   text-align: inherit;
   text-decoration: none;
   vertical-align: baseline;
   cursor: pointer;
+}
+:where(button.template-action):where(:not(.hospmed-btn, .hospmed-btn *)) {
+  border: 0;
+  background: transparent;
+  color: inherit;
 }
 
 /* Fill the product panel just as its previous grid link did. */

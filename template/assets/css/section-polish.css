@@ -717,9 +717,11 @@
   min-height: 64px;
   padding: 16px 24px;
   border-radius: 4px;
+  text-align: center;
+}
+#section-80 .body-section-80-action:where(:not(.hospmed-btn, .hospmed-btn *)), #section-84 .body-section-84-action:where(:not(.hospmed-btn, .hospmed-btn *)) {
   background: #fff;
   color: #1454a5;
-  text-align: center;
 }
 
 @media (min-width: 992px) {

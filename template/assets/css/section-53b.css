@@ -6,25 +6,6 @@
 
 :is(#section-53, #section-53b) .body-section-53-image-footer { z-index: 1; }
 
-@layer shared-action-buttons {
-  #section-53b .body-section-53-dark .hospmed-btn {
-    --hospmed-button-background: #fff;
-    --hospmed-button-border-width: 1px;
-    --hospmed-button-icon-background: transparent;
-    --hospmed-button-icon-color: #fff;
-    gap: 24px !important;
-    padding: 0 0 0 23px !important;
-    background: transparent !important;
-    color: #fff !important;
-  }
-  #section-53b .body-section-53-dark .hospmed-btn__icon {
-    flex-basis: 52px !important;
-    width: 52px !important;
-    min-width: 52px !important;
-    height: 54px !important;
-    border-left: 1px solid #fff !important;
-  }
-}
 
 /* Circular appointment action with a calendar icon. */
 #section-53b .body-section-53-book-circle {
