@@ -4,7 +4,7 @@
   $(function () {
     $('#section-155 .body-section-155-feedback > span').remove();
     $('#section-155-title').text('Patient Testimonials');
-    $('#section-158 .body-section-158-read-more').text('Full Profile');
+    $('#section-158 .body-section-158-read-more').text('Profile');
 
     $('.site-drawer-nav a').on('click', function () {
       var drawer = bootstrap.Offcanvas.getInstance(document.getElementById('site-menu'));
