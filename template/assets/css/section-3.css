@@ -56,3 +56,22 @@
 #section-3 .body-section-03-side-card > .column-inner > img {
   border-left: 12px solid #1542ff;
 }
+
+#section-3[data-bootstrap-layout] .body-section-03-side-card > .column-inner {
+  overflow: visible;
+}
+
+#section-3 .body-section-03-side-card img { border-radius: 4px; }
+
+#section-3 .body-section-03-side-caption {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  color: #1f2945;
+}
+
+#section-3 .body-section-03-side-caption > span { display: block; }
+#section-3 .body-section-03-preview-name { font-weight: 600; }
+#section-3 .body-section-03-preview-specialty { color: #52627a; }

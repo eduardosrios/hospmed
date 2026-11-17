@@ -22,6 +22,41 @@
       section02Index = direction === 'next' ? Math.min(section02Max, section02Index + 1) : Math.max(0, section02Index - 1);
       $track.css('transform', 'translateX(' + (-section02Index * cardWidth) + 'px)');
     });
+    var clinicians = [
+      { name: 'Dr. Mason Reid', specialty: 'Clinical medicine', role: 'Chief of clinical medicine and patient safety', years: '28 years' },
+      { name: 'Dr. Olivia Grant', specialty: 'Family medicine', role: 'Family medicine specialist and care coordinator', years: '16 years' },
+      { name: 'Dr. Ethan Brooks', specialty: 'Internal medicine', role: 'Internal medicine physician and diagnostician', years: '21 years' }
+    ];
+    var clinicianIndex = 0;
+
+    function updateClinicianPreviews() {
+      [
+        { selector: '.body-section-03-side-left', offset: -1 },
+        { selector: '.body-section-03-side-right', offset: 1 }
+      ].forEach(function (preview) {
+        var clinician = clinicians[(clinicianIndex + preview.offset + clinicians.length) % clinicians.length];
+        var $wrapper = $('#section-3 ' + preview.selector + ' > .column-inner');
+        var $caption = $wrapper.children('.body-section-03-side-caption');
+        if (!$caption.length) {
+          $caption = $('<p class="body-section-03-side-caption"><span class="body-section-03-preview-name"></span><span class="body-section-03-preview-specialty"></span></p>').prependTo($wrapper);
+        }
+        $caption.find('.body-section-03-preview-name').text(clinician.name);
+        $caption.find('.body-section-03-preview-specialty').text(clinician.specialty);
+      });
+    }
+
+    updateClinicianPreviews();
+
+    $('[data-section-03-direction]').on('click', function () {
+      clinicianIndex = $(this).data('section-03-direction') === 'next'
+        ? (clinicianIndex + 1) % clinicians.length
+        : (clinicianIndex + clinicians.length - 1) % clinicians.length;
+      $('#section-3-title').text(clinicians[clinicianIndex].name);
+      $('#section-3-role').text(clinicians[clinicianIndex].role);
+      $('#section-3-years').text(clinicians[clinicianIndex].years);
+      updateClinicianPreviews();
+    });
+
   });
 })(jQuery);
 
