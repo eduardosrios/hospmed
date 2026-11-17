@@ -163,20 +163,21 @@
   position: absolute;
   z-index: 2;
   top: 50%;
-  right: min(114px, calc(100% - 252px));
-  width: 252px;
-  height: 300px;
-  border: 12px solid #fff;
+  right: min(114px, calc(100% - 220px));
+  width: 220px;
+  height: 262px;
   margin: 0;
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transform: translate(-48px, -50%);
   transition: transform .4s ease, opacity .4s ease, visibility 0s linear .4s;
+  box-shadow: 15px 15px 30px rgba(0,0,0,0.3);
+  border: 0;
 }
 #section-158 .body-section-158-portrait > .column-inner {
   height: 100%;
-  border-left: 12px solid #1542ff;
+  border-left: 12px solid #fff;
 }
 #section-158 .body-section-158-portrait img {
   position: static;
