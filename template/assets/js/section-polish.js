@@ -25,7 +25,6 @@
     var initialStep = container.clientWidth * containerRatio;
     var columnStyle = getComputedStyle(originals[0]);
     var gutter = parseFloat(columnStyle.paddingLeft) + parseFloat(columnStyle.paddingRight);
-    originals[3].classList.add('department-card--muted');
 
     function department(name, image) {
       var column = originals[0].cloneNode(true);

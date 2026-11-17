@@ -400,8 +400,6 @@
 }
 #section-153 .is-carousel-ready a { background: transparent; }
 #section-153 .is-carousel-ready a > img { opacity: 1; }
-#section-153 .is-carousel-ready > .department-card--muted a { background: #12386d; }
-#section-153 .is-carousel-ready > .department-card--muted a > img { opacity: .4; }
 #section-153 .body-section-153-track.is-resetting { transition: none; }
 
 #section-134 nav a {
