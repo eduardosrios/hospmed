@@ -69,6 +69,33 @@
     }
     track.prepend(before);
     track.append(after);
+    track.querySelectorAll('a').forEach(function (card) {
+      var description = card.querySelector('.department-card-description');
+      var collapseTimer;
+      function finishCollapse() {
+        if (card.matches(':hover, :focus-visible')) return;
+        window.clearTimeout(collapseTimer);
+        card.classList.remove('is-description-collapsing');
+      }
+      function collapseDescription() {
+        if (card.matches(':hover, :focus-visible')) return;
+        // Keep the text's natural height until the CSS height transition finishes.
+        card.classList.add('is-description-collapsing');
+        window.clearTimeout(collapseTimer);
+        collapseTimer = window.setTimeout(finishCollapse, 350);
+      }
+      function expandDescription() {
+        window.clearTimeout(collapseTimer);
+        card.classList.remove('is-description-collapsing');
+      }
+      card.addEventListener('pointerleave', collapseDescription);
+      card.addEventListener('blur', collapseDescription);
+      card.addEventListener('pointerenter', expandDescription);
+      card.addEventListener('focus', expandDescription);
+      description.addEventListener('transitionend', function (event) {
+        if (event.target === description && event.propertyName === 'max-height') finishCollapse();
+      });
+    });
     var count = 0;
     var step = 0;
     var first = 0;

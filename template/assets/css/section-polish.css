@@ -467,6 +467,9 @@
   -webkit-line-clamp: 3;
   max-height: 5.4em;
 }
+#section-153 .is-carousel-ready a.is-description-collapsing .department-card-description {
+  -webkit-line-clamp: 3;
+}
 #section-153 .body-section-153-track.is-resetting { transition: none; }
 
 #section-134 nav a {
