@@ -33,7 +33,7 @@
   #section-180 .bootstrap-col-2836 { --portrait-angle: -60deg; }
   #section-180 .bootstrap-col-2837 { --portrait-angle: 60deg; }
 }
-/* Tangent circles share a continuous alternating semicircle border. */
+/* Circular journey cards with alternating blue semicircle borders. */
 #section-164 .body-section-164-journey {
   isolation: isolate;
   display: flex;
@@ -47,21 +47,22 @@
   flex: 0 0 210px;
   width: 210px;
   height: 210px;
-  border: 7px solid #d4ddcc;
+  border: 12px solid #d4ddcc;
   border-radius: 50%;
-  margin-left: -3px;
-  margin-right: -3px;
+  margin-left: 12px;
+  margin-right: 12px;
 }
 #section-164 .body-section-164-journey > li::before {
   content: "";
   position: absolute;
   /* Share the list's upper layer, above every sibling's gray border. */
   z-index: 1;
-  inset: -7px;
-  border: 7px solid #277b9b;
+  inset: -12px;
+  border: 12px solid #143EF0;
   border-radius: 50%;
   clip-path: inset(50% 0 0 0);
   pointer-events: none;
+  margin-top: 0px;
 }
 #section-164 .body-section-164-journey > li:nth-child(even)::before {
   clip-path: inset(0 0 50% 0);
