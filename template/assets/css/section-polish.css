@@ -400,6 +400,37 @@
 }
 #section-153 .is-carousel-ready a { background: transparent; }
 #section-153 .is-carousel-ready a > img { opacity: 1; }
+#section-153 .is-carousel-ready a::before,
+#section-153 .is-carousel-ready a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+#section-153 .is-carousel-ready a::before {
+  background: #1542ff;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+#section-153 .is-carousel-ready a::after {
+  background: linear-gradient(to top, rgba(3, 16, 40, .82), rgba(3, 16, 40, .18) 60%, transparent);
+}
+#section-153 .is-carousel-ready .department-card-content { z-index: 2; }
+#section-153 .is-carousel-ready .department-card-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+  max-height: 1.8em;
+  line-height: 1.8;
+  transition: max-height .3s ease;
+}
+#section-153 .is-carousel-ready a:is(:hover, :focus-visible)::before { opacity: .45; }
+#section-153 .is-carousel-ready a:is(:hover, :focus-visible) .department-card-description {
+  -webkit-line-clamp: 3;
+  max-height: 5.4em;
+}
 #section-153 .body-section-153-track.is-resetting { transition: none; }
 
 #section-134 nav a {

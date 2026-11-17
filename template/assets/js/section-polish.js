@@ -39,7 +39,19 @@
     track.prepend(emergency);
     track.appendChild(diagnostics);
     originals = Array.from(track.children);
+    var descriptions = {
+      'Emergency Care': 'Around-the-clock hospital support for urgent medical needs, with prompt assessment and coordinated treatment.',
+      'Cardiology': 'Personalized heart care, from preventive screening and diagnosis to treatment and ongoing specialist support.',
+      'Orthopedic': 'Specialist care for bones, joints, and muscles to help restore movement, relieve pain, and support recovery.',
+      'Ophthalmology': 'Comprehensive eye examinations and specialist treatments to protect your vision and support lifelong eye health.',
+      'Neurology': 'Expert assessment and personalized treatment for conditions affecting the brain, spine, and nervous system.',
+      'Pediatric': 'Compassionate medical care for children, from routine checkups and vaccinations to specialist consultations.',
+      'Diagnostic Imaging': 'Advanced medical imaging and clear diagnostic reports to help your hospital team plan the right care.'
+    };
     originals.forEach(function (column, index) {
+      var description = column.querySelector('small');
+      description.classList.add('department-card-description');
+      description.textContent = descriptions[column.querySelector('strong').textContent];
       column.dataset.departmentIndex = String(index);
       column.setAttribute('role', 'group');
       column.setAttribute('aria-roledescription', 'slide');
