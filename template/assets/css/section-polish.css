@@ -621,7 +621,7 @@
 @layer text-rhythm {
   :is(#section-53, #section-53b) .body-section-53-doctors h5 { font-size: 18px !important; }
 }
-:is(#section-53, #section-53b) .body-section-53-doctors article > div { flex: 1; padding: 24px 20px; }
+:is(#section-53, #section-53b) .body-section-53-doctors article > div { flex: 1; padding: 12px 20px; }
 :is(#section-53, #section-53b) .body-section-53-doctors p { overflow-wrap: anywhere; }
 :is(#section-53, #section-53b) .body-section-53-dots { margin: 40px 0 96px; }
 :is(#section-53, #section-53b) .body-section-53-tiles article { height: 100%; }
