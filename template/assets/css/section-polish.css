@@ -29,19 +29,6 @@
   #section-180 .bootstrap-col-2836 { --portrait-angle: -60deg; }
   #section-180 .bootstrap-col-2837 { --portrait-angle: 60deg; }
 }
-/* Laboratory photo sits behind the test panel, exposed in the space beside it. */
-#section-87 .body-section-87-visual {
-  display: flow-root;
-  position: relative;
-  isolation: isolate;
-}
-#section-87 .body-section-87-visual > .body-section-87-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-}
 /* Tangent circles share a continuous alternating semicircle border. */
 #section-164 .body-section-164-journey {
   isolation: isolate;
