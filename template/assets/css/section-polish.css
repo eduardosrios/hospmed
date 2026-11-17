@@ -20,7 +20,7 @@
     transform: rotate(var(--portrait-angle)) translateY(calc(-1 * var(--portrait-radius)));
     border-left: 12px solid #168FC4;
     border-bottom: 0;
-    border-radius: 0;
+    border-radius: 15px;
     box-shadow: 15px 15px 30px rgba(0,0,0,0.16);
   }
   #section-180 .body-section-180-people .body-section-180-edge {
