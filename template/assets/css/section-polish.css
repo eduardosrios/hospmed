@@ -48,15 +48,17 @@
   flex: 0 0 210px;
   width: 210px;
   height: 210px;
-  border: 12px solid #d4ddcc;
+  border: 12px solid transparent;
   border-radius: 50%;
   margin-left: 12px;
   margin-right: 12px;
+  background: #fff;
+  box-shadow: 15px 15px 30px rgba(0,0,0,0.1);
 }
 #section-164 .body-section-164-journey > li::before {
   content: "";
   position: absolute;
-  /* Share the list's upper layer, above every sibling's gray border. */
+  /* Keep the blue curves above neighboring cards. */
   z-index: 1;
   inset: -12px;
   border: 12px solid #168FC4;
