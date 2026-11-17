@@ -17,6 +17,10 @@
     margin: 0;
     transform-origin: center bottom;
     transform: rotate(var(--portrait-angle)) translateY(calc(-1 * var(--portrait-radius)));
+    border-left: 12px solid #1542FF;
+    border-bottom: 12px solid #fff;
+    border-radius: 0;
+    box-shadow: 15px 15px 30px rgba(0,0,0,0.16);
   }
   #section-180 .body-section-180-people .body-section-180-edge {
     top: calc(var(--portrait-apex) + var(--portrait-radius) - 240px - var(--bs-gutter-y));
