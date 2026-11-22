@@ -30,6 +30,29 @@
     height: auto;
   }
 
+  /* Inset only the separators; native row margins and column gutters stay intact. */
+  #section-158 .body-section-158-list article {
+    border-top-color: transparent;
+    border-bottom-color: transparent;
+  }
+
+  #section-158 .body-section-158-list article::before,
+  #section-158 .body-section-158-list > .bootstrap-cell:last-child article::after {
+    content: "";
+    position: absolute;
+    inset-inline: calc(var(--bs-gutter-x) * .5);
+    border-top: 1px solid rgba(255, 255, 255, .25);
+    pointer-events: none;
+  }
+
+  #section-158 .body-section-158-list article::before {
+    top: -1px;
+  }
+
+  #section-158 .body-section-158-list > .bootstrap-cell:last-child article::after {
+    bottom: -1px;
+  }
+
   /* Field labels fill their Bootstrap columns instead of sizing to the text. */
   #section-187 .bootstrap-row-1449 > .bootstrap-cell > .column-inner > label {
     display: block;
