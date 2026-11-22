@@ -7,11 +7,18 @@
     margin-inline: 0;
   }
 
-  #section-178 .body-section-178-stats,
-  #section-178 .bootstrap-row-120,
-  #section-130 form.bootstrap-row-1321,
-  #section-186 .bootstrap-row-2862 {
+  #section-178 .bootstrap-row-120 {
     padding-inline: 0;
+  }
+
+  /* Painted panels end at the column's inner edges, not at negative row margins. */
+  :is(#section-178, #section-130, #section-187, #section-186) .bootstrap-panel,
+  .footer-section-2-meta.bootstrap-panel {
+    margin-inline: 0;
+  }
+
+  #section-178 .body-section-178-stats.bootstrap-panel {
+    height: auto;
   }
 
   /* Field labels fill their Bootstrap columns instead of sizing to the text. */

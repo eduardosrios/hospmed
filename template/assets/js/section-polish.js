@@ -1,6 +1,29 @@
 (function ($) {
   'use strict';
   $(function () {
+    // Paint panels inside the full-width column; keep native gutters on inner rows.
+    function containPanel(selector, spacing) {
+      var panel = document.querySelector(selector);
+      if (!panel || panel.classList.contains('bootstrap-panel')) return;
+      var row = document.createElement('div');
+      Array.from(panel.classList).forEach(function (name) {
+        if (/^(row|g-4|bootstrap-row(?:-\d+)?|bootstrap-flex-row|align-items-\S+|justify-content-\S+|flex-\S+|row-cols-\S+)$/.test(name)) {
+          row.classList.add(name);
+          panel.classList.remove(name);
+        }
+      });
+      row.classList.add('bootstrap-panel-row');
+      panel.classList.add('bootstrap-panel');
+      if (spacing) panel.classList.add(spacing);
+      while (panel.firstChild) row.appendChild(panel.firstChild);
+      panel.appendChild(row);
+    }
+    containPanel('#section-178 .body-section-178-stats', 'px-lg-4');
+    containPanel('#section-130 .bootstrap-row-1321', 'px-lg-4');
+    containPanel('#section-187 .bootstrap-row-1449', 'pt-lg-4');
+    containPanel('#section-186 .bootstrap-row-2862', 'px-lg-4');
+    containPanel('.footer-section-2-meta');
+
     var searchAction = document.querySelector('#section-130 .bootstrap-row-1321 > .bootstrap-cell:last-child');
     if (searchAction) searchAction.classList.add('pe-lg-5');
 
@@ -10,7 +33,7 @@
     if (newsletter) {
       newsletter.classList.replace('col-lg-3', 'col-lg-4');
     }
-    var legal = footer.querySelector('.footer-section-2-meta > .bootstrap-cell:last-child');
+    var legal = footer.querySelector('.bootstrap-row-2984 > .bootstrap-cell:last-child');
     if (legal) {
       legal.classList.remove('col-lg-3', 'col-xxl-2');
       legal.classList.add('col-lg-auto');
