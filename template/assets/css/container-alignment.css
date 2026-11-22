@@ -1,0 +1,35 @@
+/* Let Bootstrap own the desktop content width and column gutters. */
+@media (min-width: 992px) {
+  :is(#section-178, #section-130, #section-187, #section-80,
+      #section-84, #section-81, #section-207, #section-173,
+      #section-186)[data-bootstrap-layout] {
+    padding-inline: 0;
+    margin-inline: 0;
+  }
+
+  #section-178 .body-section-178-stats,
+  #section-178 .bootstrap-row-120,
+  #section-130 form.bootstrap-row-1321,
+  #section-186 .bootstrap-row-2862 {
+    padding-inline: 0;
+  }
+
+  /* Field labels fill their Bootstrap columns instead of sizing to the text. */
+  #section-187 .bootstrap-row-1449 > .bootstrap-cell > .column-inner > label {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Align CTAs within their columns, retaining room for the section controls. */
+  :is(#section-80, #section-84) .bootstrap-cell:last-child > .column-inner {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  /* The footer input shares the remaining space with its submit button. */
+  .footer-section-2 .bootstrap-row-2979 input {
+    width: 100%;
+    min-width: 0;
+  }
+}

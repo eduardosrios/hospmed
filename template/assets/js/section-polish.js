@@ -1,3 +1,28 @@
+(function ($) {
+  'use strict';
+  $(function () {
+    var searchAction = document.querySelector('#section-130 .bootstrap-row-1321 > .bootstrap-cell:last-child');
+    if (searchAction) searchAction.classList.add('pe-lg-5');
+
+    var footer = document.querySelector('.footer-section-2');
+    if (!footer) return;
+    var newsletter = footer.querySelector('.footer-section-2-shell > .bootstrap-cell:last-child');
+    if (newsletter) {
+      newsletter.classList.replace('col-lg-3', 'col-lg-4');
+    }
+    var legal = footer.querySelector('.footer-section-2-meta > .bootstrap-cell:last-child');
+    if (legal) {
+      legal.classList.remove('col-lg-3', 'col-xxl-2');
+      legal.classList.add('col-lg-auto');
+    }
+    var email = footer.querySelector('.bootstrap-row-2979 > .bootstrap-cell:first-child');
+    if (email) {
+      email.classList.remove('col-lg-10', 'col-xxl-11');
+      email.classList.add('col-lg');
+    }
+  });
+})(jQuery);
+
 (function () {
   'use strict';
   document.querySelectorAll('#section-164 .body-section-164-journey > li > i').forEach(function (icon) {
