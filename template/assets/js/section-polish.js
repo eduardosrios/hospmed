@@ -1,6 +1,9 @@
 (function ($) {
   'use strict';
   $(function () {
+    var appointmentBanner = document.querySelector('#section-80');
+    if (appointmentBanner) appointmentBanner.classList.add('container');
+
     // Paint panels inside the full-width column; keep native gutters on inner rows.
     function containPanel(selector, spacing) {
       var panel = document.querySelector(selector);

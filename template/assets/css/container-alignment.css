@@ -7,6 +7,15 @@
     margin-inline: 0;
   }
 
+  /* This callout is an inset banner; Bootstrap sets its outer width too. */
+  #section-80.container[data-bootstrap-layout] {
+    margin-inline: auto;
+  }
+
+  #section-80 .bootstrap-cell:last-child > .column-inner {
+    padding-right: 68px;
+  }
+
   #section-178 .bootstrap-row-120 {
     padding-inline: 0;
   }
@@ -38,5 +47,13 @@
   .footer-section-2 .bootstrap-row-2979 input {
     width: 100%;
     min-width: 0;
+  }
+}
+
+/* Preserve the existing narrow-screen banner dimensions. */
+@media (max-width: 991.98px) {
+  #section-80.container {
+    width: auto;
+    max-width: none;
   }
 }
