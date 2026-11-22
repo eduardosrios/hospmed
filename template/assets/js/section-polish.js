@@ -2,7 +2,10 @@
   'use strict';
   $(function () {
     var appointmentBanner = document.querySelector('#section-80');
-    if (appointmentBanner) appointmentBanner.classList.add('container');
+    if (appointmentBanner) {
+      appointmentBanner.classList.add('container');
+      appointmentBanner.querySelector('.section-container').classList.add('p-lg-4');
+    }
 
     // Paint panels inside the full-width column; keep native gutters on inner rows.
     function containPanel(selector, spacing) {

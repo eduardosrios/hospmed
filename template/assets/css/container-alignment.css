@@ -10,6 +10,7 @@
   /* This callout is an inset banner; Bootstrap sets its outer width too. */
   #section-80.container[data-bootstrap-layout] {
     margin-inline: auto;
+    padding: 0;
   }
 
   #section-80 .bootstrap-cell:last-child > .column-inner {
