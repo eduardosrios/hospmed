@@ -1,4 +1,10 @@
 /* Card actions share the compact icon-tile proportions used across templates. */
+@layer shared-action-buttons {
+  #section-181 .section-181-action {
+    width: 100% !important;
+  }
+}
+
 #section-181 .body-section-181-cards :is(a, :where(button.template-action)).section-181-action {
   box-sizing: border-box;
   display: inline-flex;
