@@ -395,6 +395,89 @@
   }
 }
 
+/* Doctor search uses the surrounding Bootstrap g-4 spacing throughout. */
+#section-146 .section-content > .column-inner > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--bs-gutter-y);
+  padding: var(--bs-gutter-y) var(--bs-gutter-x);
+}
+
+#section-146 :is(h2, p) { margin: 0; }
+#section-146 nav { margin-top: calc(-1 * var(--bs-gutter-y)); }
+#section-146 form { align-items: center; }
+#section-146 label {
+  height: 60px;
+  gap: var(--bs-gutter-x);
+  padding: 0 var(--bs-gutter-x);
+}
+
+#section-146 label i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+#section-146 input { min-width: 0; height: 100%; padding: 0; }
+#section-146 nav > .bootstrap-cell:first-child {
+  flex: 0 0 auto;
+  width: auto;
+}
+#section-146 nav button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 16px;
+}
+
+@layer shared-action-buttons {
+  #section-146 .hospmed-btn {
+    height: 60px !important;
+    min-height: 60px !important;
+    padding: 0 12px 0 24px !important;
+    gap: 24px !important;
+  }
+  #section-146 .hospmed-btn__icon {
+    flex-basis: 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+  }
+}
+
+@layer text-rhythm {
+  #section-146 :is(.hospmed-btn, .hospmed-btn__label) { line-height: 1.2 !important; }
+}
+
+@media (max-width: 991.98px) {
+  #section-146 form > .bootstrap-cell {
+    flex: 0 0 auto;
+    width: 50%;
+  }
+  #section-146 form > .bootstrap-cell:last-child { width: 100%; }
+}
+
+@media (max-width: 767.98px) {
+  #section-146 form > .bootstrap-cell { width: 100%; }
+}
+
+@layer section-control-placement {
+  @media (max-width: 1531.98px) {
+    #section-146.has-reference-controls[data-reference-controls] > .reference-controls {
+      position: relative !important;
+      inset: auto !important;
+      display: flex !important;
+      margin: 24px 16px 0 auto !important;
+      transform: none !important;
+    }
+  }
+}
+
 /* Consultation forms keep their own field and panel proportions. */
 #section-109 .body-section-109-form label {
   height: 60px;
