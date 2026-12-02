@@ -496,7 +496,7 @@
     'Our speech specialists help assess communication needs and plan individual support. Arrange an appointment to discuss assessment and follow-up care.'
   ];
   var selected = 0;
-  var hoverTimer;
+  var movement;
   var previous = slides[slides.length - 1].cloneNode(true);
   var following = slides[0].cloneNode(true);
   previous.setAttribute('aria-hidden', 'true');
@@ -510,21 +510,28 @@
   section.querySelector('[role="tablist"]').setAttribute('aria-orientation', 'vertical');
 
   function position(animate) {
-    if (!animate) track.classList.add('is-resetting');
     var image = slides[selected].querySelector('img');
     var imageBounds = image.getBoundingClientRect();
     var viewportBounds = viewport.getBoundingClientRect();
     var translation = new DOMMatrixReadOnly(getComputedStyle(track).transform).m42;
     var offset = translation + viewportBounds.top + viewportBounds.height / 2 - imageBounds.top - imageBounds.height / 2;
+    // Retarget from the visible position; rapid inputs never queue behind a move.
+    if (movement) movement.cancel();
     track.style.transform = 'translateY(' + offset + 'px)';
-    if (!animate) {
-      void track.offsetHeight;
-      track.classList.remove('is-resetting');
+    if (animate) {
+      var frames = [
+        { transform: 'translateY(' + translation + 'px)' },
+        { transform: 'translateY(' + offset + 'px)' }
+      ];
+      // Re-entering the active department also gives visible vertical feedback.
+      if (Math.abs(offset - translation) < 1) {
+        frames.splice(1, 0, { transform: 'translateY(' + (offset + 24) + 'px)' });
+      }
+      movement = track.animate(frames, { duration: 600, easing: 'ease-in-out' });
     }
   }
 
   function select(index, focus) {
-    window.clearTimeout(hoverTimer);
     selected = index;
     tabs.forEach(function (tab, i) {
       tab.setAttribute('aria-selected', String(i === selected));
@@ -545,10 +552,8 @@
     slides[index].setAttribute('aria-hidden', String(index !== selected));
     if (index === selected) slides[index].setAttribute('aria-current', 'true');
     tab.addEventListener('mouseenter', function () {
-      window.clearTimeout(hoverTimer);
-      if (index !== selected) hoverTimer = window.setTimeout(function () { select(index, false); }, 300);
+      select(index, false);
     });
-    tab.addEventListener('mouseleave', function () { window.clearTimeout(hoverTimer); });
     tab.addEventListener('click', function () { select(index, false); });
     tab.addEventListener('keydown', function (event) {
       var next;

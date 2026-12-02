@@ -1140,7 +1140,6 @@
 }
 #section-62c .department-vertical-track {
   position: relative;
-  transition: transform .6s ease-in-out;
 }
 #section-62c .department-vertical-track.is-resetting { transition: none; }
 #section-62c .department-vertical-slide { flex: 0 0 auto; }
