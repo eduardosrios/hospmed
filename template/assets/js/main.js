@@ -28,6 +28,11 @@
       { name: 'Dr. Ethan Brooks', specialty: 'Internal medicine', role: 'Internal medicine physician and diagnostician', years: '21 years' }
     ];
     var clinicianIndex = 0;
+    var clinicianStage = document.querySelector('#section-3 .body-section-03-stage');
+    var clinicianCards = clinicianStage ? Array.from(clinicianStage.querySelectorAll(':scope > article')) : [];
+    var clinicianReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var clinicianMoving = false;
+    var clinicianQueuedDirection = 0;
 
     function updateClinicianPreviews() {
       [
@@ -47,14 +52,80 @@
 
     updateClinicianPreviews();
 
-    $('[data-section-03-direction]').on('click', function () {
-      clinicianIndex = $(this).data('section-03-direction') === 'next'
-        ? (clinicianIndex + 1) % clinicians.length
-        : (clinicianIndex + clinicians.length - 1) % clinicians.length;
+    function moveClinician(direction) {
+      if (!clinicianStage) return;
+      if (clinicianMoving) {
+        clinicianQueuedDirection = direction;
+        return;
+      }
+      clinicianMoving = true;
+      var outgoing = clinicianCards.map(function (card) {
+        var content = card.querySelector(':scope > .column-inner');
+        var clone = content.cloneNode(true);
+        clone.querySelectorAll('[id]').forEach(function (element) { element.removeAttribute('id'); });
+        clone.classList.add('body-section-03-outgoing');
+        clone.setAttribute('aria-hidden', 'true');
+        clone.inert = true;
+        card.classList.add('is-sliding');
+        card.appendChild(clone);
+        return { card: card, content: content, clone: clone };
+      });
+      clinicianIndex = (clinicianIndex + direction + clinicians.length) % clinicians.length;
       $('#section-3-title').text(clinicians[clinicianIndex].name);
       $('#section-3-role').text(clinicians[clinicianIndex].role);
       $('#section-3-years').text(clinicians[clinicianIndex].years);
       updateClinicianPreviews();
+      clinicianStage.setAttribute('aria-busy', 'true');
+      var timing = {
+        duration: clinicianReducedMotion.matches ? 850 : 1100,
+        easing: 'cubic-bezier(.65, 0, .35, 1)',
+        fill: 'both'
+      };
+      var animations = [];
+      outgoing.forEach(function (slide) {
+        animations.push(slide.clone.animate([
+          { transform: 'translateX(0)' },
+          { transform: 'translateX(' + (-direction * 100) + '%)' }
+        ], timing));
+        animations.push(slide.content.animate([
+          { transform: 'translateX(' + (direction * 100) + '%)' },
+          { transform: 'translateX(0)' }
+        ], timing));
+      });
+      Promise.all(animations.map(function (animation) {
+        return animation.finished.catch(function () {});
+      })).then(function () {
+        outgoing.forEach(function (slide) {
+          slide.clone.remove();
+          slide.card.classList.remove('is-sliding');
+        });
+        animations.forEach(function (animation) { animation.cancel(); });
+        clinicianStage.removeAttribute('aria-busy');
+        clinicianMoving = false;
+        if (clinicianQueuedDirection) {
+          var nextDirection = clinicianQueuedDirection;
+          clinicianQueuedDirection = 0;
+          moveClinician(nextDirection);
+        }
+      });
+    }
+
+    $('#section-3 .body-section-03-side-card').each(function () {
+      var previous = this.classList.contains('body-section-03-side-left');
+      this.setAttribute('data-section-03-direction', previous ? 'previous' : 'next');
+      this.setAttribute('role', 'button');
+      this.tabIndex = 0;
+      this.setAttribute('aria-label', previous ? 'Show previous clinician' : 'Show next clinician');
+      this.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          this.click();
+        }
+      });
+    });
+
+    $('#section-3 [data-section-03-direction]').on('click', function () {
+      moveClinician(this.getAttribute('data-section-03-direction') === 'next' ? 1 : -1);
     });
 
   });
