@@ -1,4 +1,45 @@
 /* Component details inside the final Bootstrap columns. */
+/* A consistent medical mark replaces the mixed partner wordmarks. */
+:is(#section-154, #section-76, #section-102, #section-118) .partner-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  opacity: 1;
+  line-height: 1;
+}
+:is(#section-154, #section-76, #section-102, #section-118) .partner-logo-icon {
+  display: block;
+  flex: 0 0 auto;
+  width: 64px;
+  height: 64px;
+  max-width: 100%;
+  object-fit: contain;
+}
+/* Keep the academic heading clear of the following row's negative gutter. */
+#section-102 { padding-bottom: 24px; }
+@media (max-width: 991.98px) {
+  #section-154 {
+    flex-direction: column;
+    height: auto;
+    min-height: 209px;
+  }
+  #section-154 > .section-container { height: auto; }
+}
+@layer section-control-placement {
+  @media (max-width: 991.98px) {
+    :is(#section-154, #section-76, #section-102, #section-118).has-reference-controls[data-reference-controls] > .reference-controls {
+      position: relative !important;
+      inset: auto !important;
+      display: flex !important;
+      margin: 24px 16px 0 auto !important;
+      transform: none !important;
+    }
+  }
+}
 #section-87 .body-section-87-tags { background: #D9EFF2; }
 /* Native p-4 around the inner g-4 row keeps the submit button clear of the border. */
 #section-186 form { height: auto; }

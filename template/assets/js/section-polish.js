@@ -1,6 +1,28 @@
 (function ($) {
   'use strict';
   $(function () {
+    // Use the same medical mark throughout the partner logo sequences.
+    var partnerLogoSelectors = [
+      '#section-154 .bootstrap-row-1904 > .bootstrap-cell > .column-inner > a',
+      '#section-76 .body-section-76-logos > .bootstrap-cell > .column-inner > span',
+      '#section-102 .bootstrap-row-1953 > .bootstrap-cell > .column-inner > span',
+      '#section-118 .bootstrap-row-1973 > .bootstrap-cell > .column-inner > a'
+    ];
+    document.querySelectorAll(partnerLogoSelectors.join(',')).forEach(function (mark) {
+      Array.from(mark.classList).forEach(function (name) {
+        if (name.indexOf('body-section-76-logo-') === 0) mark.classList.remove(name);
+      });
+      mark.classList.add('partner-logo');
+      mark.removeAttribute('aria-label');
+      var image = document.createElement('img');
+      image.className = 'partner-logo-icon';
+      image.src = 'assets/images/flaticon-844341.png';
+      image.alt = 'Medical partner';
+      image.width = 64;
+      image.height = 64;
+      mark.replaceChildren(image);
+    });
+
     var careStatement = document.querySelector('#section-203 .body-section-203-statement');
     if (careStatement && !careStatement.querySelector('.body-section-203-line')) {
       var careImages = Array.from(careStatement.querySelectorAll('img'));
