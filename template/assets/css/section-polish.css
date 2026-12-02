@@ -395,6 +395,135 @@
   }
 }
 
+/* Consultation forms keep their own field and panel proportions. */
+#section-109 .body-section-109-form label {
+  height: 60px;
+  min-height: 60px;
+  border: 0;
+}
+
+#section-109 .body-section-109-form :is(input, select) {
+  box-sizing: border-box;
+  height: 60px;
+  padding: 0 36px 0 0;
+  border: 0;
+  border-bottom: 1px solid #168fc4;
+  border-radius: 0;
+  background: #f7f7f7;
+  font-weight: 500;
+}
+
+#section-109 .body-section-109-form select {
+  opacity: 1;
+  appearance: none;
+  background-image: none;
+  padding-right: 42px;
+}
+
+#section-109 .body-section-109-form label::after { content: none; }
+#section-109 .body-section-109-form label:has(select)::after {
+  content: "";
+  top: 50%;
+  right: 12px;
+  bottom: auto;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid #168fc4;
+  border-bottom: 2px solid #168fc4;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+#section-130 { padding-inline: 0; }
+#section-130 > .section-container { margin-inline: auto; }
+#section-130 form {
+  padding: 24px 12px !important;
+  border-radius: 0;
+}
+
+#section-130 .bootstrap-panel-row { margin: 0; }
+#section-130 .bootstrap-panel-row > .bootstrap-cell:first-child { margin-top: 0; }
+#section-130 h2 { margin: 0; }
+#section-130 form label { gap: 8px; }
+#section-130 :is(input, select) {
+  height: 60px;
+  border-radius: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+#section-130 form label:has(select)::after {
+  top: auto;
+  bottom: 30px;
+  height: 16px;
+  line-height: 1;
+  transform: translateY(50%);
+  pointer-events: none;
+}
+
+#section-130 input[type="date"] {
+  min-width: 0;
+  padding-right: 16px;
+}
+
+@layer shared-action-buttons {
+  :is(#section-109, #section-130) .hospmed-btn {
+    height: 60px !important;
+    min-height: 60px !important;
+    padding: 0 12px 0 24px !important;
+    gap: 24px !important;
+  }
+  :is(#section-109, #section-130) .hospmed-btn__icon {
+    flex-basis: 36px !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+  }
+}
+
+@layer text-rhythm {
+  :is(#section-109, #section-130) :is(.hospmed-btn, .hospmed-btn__label) {
+    line-height: 1.2 !important;
+  }
+}
+
+@media (min-width: 576px) and (max-width: 991.98px) {
+  #section-109 form > .bootstrap-cell {
+    flex: 0 0 auto;
+    width: 50%;
+  }
+}
+
+@media (max-width: 700px) {
+  #section-130 :is(input, select) { height: 55px; }
+  #section-130 input[type="date"] { padding-inline: 10px; }
+  #section-130 form label:has(select)::after { bottom: 27.5px; }
+}
+
+@media (max-width: 991.98px) {
+  #section-130 .bootstrap-panel-row > .bootstrap-cell:last-child {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 359px) {
+  #section-130 .bootstrap-panel-row > .bootstrap-cell { width: 100%; }
+}
+
+@layer section-control-placement {
+  @media (max-width: 1531.98px) {
+    :is(#section-109, #section-130).has-reference-controls[data-reference-controls] > .reference-controls {
+      position: relative !important;
+      inset: auto !important;
+      display: flex !important;
+      margin: 24px 16px 0 auto !important;
+      transform: none !important;
+    }
+  }
+}
+
 /* Team captions share the surrounding Bootstrap g-4 spacing. */
 #section-31 .body-section-31-team h3 {
   margin: var(--bs-gutter-y) var(--bs-gutter-x) 3px;

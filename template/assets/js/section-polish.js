@@ -52,8 +52,13 @@
     containPanel('#section-186 .bootstrap-row-2862', 'px-lg-4');
     containPanel('.footer-section-2-meta');
 
-    var searchAction = document.querySelector('#section-130 .bootstrap-row-1321 > .bootstrap-cell:last-child');
-    if (searchAction) searchAction.classList.add('pe-lg-5');
+    var appointmentDate = document.querySelector('#section-130 input[type="date"]');
+    if (appointmentDate) {
+      appointmentDate.classList.remove('form-date-enhanced');
+      appointmentDate.removeAttribute('data-date-icon');
+      var dateIcon = appointmentDate.parentElement.querySelector('.form-date-icon');
+      if (dateIcon) dateIcon.remove();
+    }
 
     var footer = document.querySelector('.footer-section-2');
     if (!footer) return;
