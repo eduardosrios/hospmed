@@ -395,6 +395,35 @@
   }
 }
 
+/* Care card captions keep readable descriptions at every breakpoint. */
+#section-100 .body-section-100-gallery :is(h3, p) {
+  font-family: "Manrope", sans-serif;
+  letter-spacing: normal;
+}
+#section-100 .body-section-100-gallery h3 { font-weight: 500; }
+#section-100 .body-section-100-gallery p { font-weight: 400; }
+@layer text-rhythm {
+  #section-100 .body-section-100-gallery h3 {
+    font-size: 30px !important;
+    line-height: 1.2 !important;
+  }
+  #section-100 .body-section-100-gallery p {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+  }
+  @media (max-width: 575.98px) {
+    #section-100 .body-section-100-gallery h3 { font-size: 22px !important; }
+  }
+  @media (max-width: 359.98px) {
+    #section-100 .body-section-100-gallery h3 { font-size: 20px !important; }
+  }
+}
+@media (max-width: 575.98px) {
+  #section-100 .body-section-100-gallery article > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Hospital search keeps its fields and arrow on the same full-height row. */
 #section-187 { height: auto; }
 #section-187 form {
