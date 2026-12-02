@@ -395,6 +395,37 @@
   }
 }
 
+/* FAQ spacing follows the Bootstrap g-4 row gutters. */
+#section-193 .body-section-193-accordion article {
+  display: grid;
+  row-gap: var(--bs-gutter-y);
+  padding: var(--bs-gutter-y) var(--bs-gutter-x);
+}
+
+#section-193 .body-section-193-accordion button {
+  gap: var(--bs-gutter-x);
+  min-height: 0;
+  padding: 0;
+}
+
+#section-193 .body-section-193-accordion button i {
+  order: -1;
+}
+
+#section-193 .body-section-193-accordion p {
+  margin: 0 0 0 calc(28px + var(--bs-gutter-x));
+}
+
+@layer section-control-placement {
+  #section-193.has-reference-controls[data-reference-controls] > .reference-controls {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    margin: 24px 16px 0 auto !important;
+    transform: none !important;
+  }
+}
+
 #section-95 { min-height: 0; }
 #section-95 .body-section-95-viewport {
   width: 100vw;
