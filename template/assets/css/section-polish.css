@@ -957,6 +957,19 @@
 #section-126b .body-section-126-videos img,
 #section-126b .body-section-126-videos a::after { border-radius: 50%; }
 #section-126b .body-section-126-videos img { display: block; }
+/* Clip the photo zoom while keeping the outside labels visible. */
+#section-126b .video-circle-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+}
+#section-126b .video-circle-media img { transition: transform .25s ease; }
+@media (prefers-reduced-motion: reduce) {
+  #section-126b .video-circle-media img { transition: none; }
+}
 #section-126b .video-circle-label {
   position: absolute;
   top: 50%;
@@ -966,7 +979,7 @@
   overflow: visible;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  fill: #27302f;
+  fill: #111;
   font-family: inherit;
   font-size: 16px;
   letter-spacing: .02em;
@@ -982,7 +995,7 @@
   letter-spacing: 0.1em;
 }
 #section-126b .body-section-126-videos span {
-  color: #27302f;
+  color: #111;
   text-align: center;
 }
 #section-126b .body-section-126-videos .video-circle-straight-label { display: none; }

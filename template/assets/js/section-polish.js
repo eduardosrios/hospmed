@@ -128,6 +128,12 @@
   var section = document.getElementById('section-126b');
   if (!section) return;
   var videos = section.querySelector('.body-section-126-videos');
+  videos.querySelectorAll('a > img').forEach(function (image) {
+    var frame = document.createElement('div');
+    frame.className = 'video-circle-media';
+    image.before(frame);
+    frame.appendChild(image);
+  });
   videos.querySelectorAll('textPath').forEach(function (label, index) {
     if (index !== 2) label.setAttribute('startOffset', '35%');
   });
