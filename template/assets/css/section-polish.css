@@ -395,6 +395,28 @@
   }
 }
 
+/* Team captions share the surrounding Bootstrap g-4 spacing. */
+#section-31 .body-section-31-team h3 {
+  margin: var(--bs-gutter-y) var(--bs-gutter-x) 3px;
+}
+
+#section-31 .body-section-31-team p {
+  margin: 0 var(--bs-gutter-x) var(--bs-gutter-y);
+  overflow-wrap: anywhere;
+}
+
+@layer section-control-placement {
+  @media (max-width: 991.98px) {
+    #section-31.has-reference-controls[data-reference-controls] > .reference-controls {
+      position: relative !important;
+      inset: auto !important;
+      display: flex !important;
+      margin: 24px 16px 0 auto !important;
+      transform: none !important;
+    }
+  }
+}
+
 /* FAQ spacing follows the Bootstrap g-4 row gutters. */
 #section-193 .body-section-193-accordion article {
   display: grid;
