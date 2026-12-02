@@ -395,6 +395,104 @@
   }
 }
 
+/* Hospital search keeps its fields and arrow on the same full-height row. */
+#section-187 { height: auto; }
+#section-187 form {
+  height: auto;
+  min-height: 0;
+  padding: 0 !important;
+  border-radius: 20px;
+}
+
+#section-187 .bootstrap-panel-row { align-items: stretch; }
+#section-187 .bootstrap-cell > .column-inner { height: 100%; }
+#section-187 form .bootstrap-row-1449 > .bootstrap-cell > .column-inner > label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  height: 100%;
+  padding: 12px 24px;
+  border: 0;
+}
+
+#section-187 .hospital-search-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#section-187 .hospital-search-label i { margin: 0; font-size: 20px; }
+#section-187 label:not(.bootstrap-col-1456)::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  right: -12px;
+  width: 1px;
+  background: #5432d9;
+  pointer-events: none;
+}
+
+#section-187 input {
+  position: static;
+  inset: auto;
+  min-width: 0;
+  width: 100%;
+  height: 28px;
+  padding: 0;
+  opacity: 1;
+  background: transparent;
+  color: #403374;
+  font-weight: 400;
+  outline: 0;
+}
+#section-187 input::placeholder { color: #403374; opacity: 1; }
+#section-187 button[type="submit"] {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  min-height: 84px;
+  padding: 0;
+}
+#section-187 button[type="submit"] i { font-size: 32px; line-height: 1; }
+
+@layer text-rhythm {
+  #section-187 :is(label, .hospital-search-label, input),
+  #section-187 input::placeholder {
+    font-size: 20px !important;
+    line-height: 1.4 !important;
+  }
+  @media (max-width: 991.98px) {
+    #section-187 :is(label, .hospital-search-label, input),
+    #section-187 input::placeholder { font-size: 16px !important; }
+  }
+}
+
+@media (max-width: 991.98px) {
+  #section-187 .bootstrap-panel-row > .bootstrap-cell { width: 100%; }
+  #section-187 label:not(.bootstrap-col-1456)::after {
+    top: auto;
+    bottom: -12px;
+    left: 24px;
+    right: 24px;
+    width: auto;
+    height: 1px;
+  }
+  #section-187 button[type="submit"] { min-height: 60px; }
+}
+
+@layer section-control-placement {
+  #section-187.has-reference-controls[data-reference-controls] > .reference-controls {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    margin: 24px 16px 0 auto !important;
+    transform: none !important;
+  }
+}
+
 /* Doctor search uses the surrounding Bootstrap g-4 spacing throughout. */
 #section-146 .section-content > .column-inner > div {
   display: flex;

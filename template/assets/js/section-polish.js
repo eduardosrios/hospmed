@@ -52,6 +52,21 @@
     containPanel('#section-186 .bootstrap-row-2862', 'px-lg-4');
     containPanel('.footer-section-2-meta');
 
+    document.querySelectorAll('#section-187 label').forEach(function (label) {
+      if (label.querySelector('.hospital-search-label')) return;
+      var input = label.querySelector('input');
+      var hint = label.querySelector('small');
+      if (!input || !hint) return;
+      var title = document.createElement('span');
+      title.className = 'hospital-search-label';
+      Array.from(label.childNodes).forEach(function (node) {
+        if (node !== input && node !== hint) title.appendChild(node);
+      });
+      input.placeholder = hint.textContent.trim();
+      hint.remove();
+      label.prepend(title);
+    });
+
     var appointmentDate = document.querySelector('#section-130 input[type="date"]');
     if (appointmentDate) {
       appointmentDate.classList.remove('form-date-enhanced');
