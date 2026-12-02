@@ -1125,6 +1125,7 @@
 :is(#section-62, #section-62b, #section-62c) .body-section-62-list [role="tablist"] { display: flex; flex-direction: column; }
 :is(#section-62, #section-62b, #section-62c) .body-section-62-copy { padding: 0 12px; }
 :is(#section-62, #section-62b, #section-62c) .body-section-62-copy p { max-width: none; }
+#section-62c .body-section-62-copy > .hospmed-btn { text-transform: none; }
 :is(#section-62, #section-62b, #section-62c) .body-section-62-portrait {
   display: block;
   width: 100%;
