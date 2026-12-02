@@ -1,6 +1,28 @@
 (function ($) {
   'use strict';
   $(function () {
+    var careStatement = document.querySelector('#section-203 .body-section-203-statement');
+    if (careStatement && !careStatement.querySelector('.body-section-203-line')) {
+      var careImages = Array.from(careStatement.querySelectorAll('img'));
+      if (careImages.length === 3) {
+        var careLines = [
+          '<em>Hospmed Hospital</em> connects care teams ',
+          'to <em>support</em> patients, build <em>patient trust</em> ',
+          'and deliver <em>coordinated</em> specialist care. '
+        ];
+        var careFragment = document.createDocumentFragment();
+        careLines.forEach(function (text, index) {
+          var line = document.createElement('span');
+          line.className = 'body-section-203-line';
+          line.innerHTML = text;
+          line.appendChild(careImages[index]);
+          careFragment.appendChild(line);
+          careFragment.appendChild(document.createTextNode(' '));
+        });
+        careStatement.replaceChildren(careFragment);
+      }
+    }
+
     var appointmentBanner = document.querySelector('#section-80');
     if (appointmentBanner) {
       appointmentBanner.classList.add('container');

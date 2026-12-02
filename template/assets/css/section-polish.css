@@ -354,7 +354,10 @@
 #section-159 .body-section-159-line:last-child > .is-pink { margin-left: auto; }
 #section-159 .body-section-159-services { margin-top: 0; }
 
-#section-203 { min-height: 0; }
+#section-203 {
+  --text-h2: clamp(38px, 4vw, 56px);
+  min-height: 0;
+}
 #section-203 .body-section-203-statement {
   margin: 0;
   text-align: center;
@@ -364,12 +367,32 @@
 #section-203 .body-section-203-statement em { color: #0056df; font-style: normal; }
 #section-203 .body-section-203-statement img {
   display: inline-block;
-  width: 1.4em;
-  height: 1.4em;
+  width: 1.65em;
+  height: 1.65em;
   margin: 0 .08em;
   border-radius: 50%;
   object-fit: cover;
   vertical-align: middle;
+}
+
+@media (min-width: 992px) {
+  #section-203 .body-section-203-statement { margin-right: 96px; }
+  #section-203 .body-section-203-line {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+@layer section-control-placement {
+  @media (max-width: 991.98px) {
+    #section-203.has-reference-controls[data-reference-controls] > .reference-controls {
+      position: relative !important;
+      inset: auto !important;
+      display: flex !important;
+      margin: 24px 16px 0 auto !important;
+      transform: none !important;
+    }
+  }
 }
 
 #section-95 { min-height: 0; }
