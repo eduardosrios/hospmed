@@ -1,6 +1,21 @@
 (function ($) {
   'use strict';
   $(function () {
+    // Complete the express laboratory options using the existing action grid.
+    var expressTests = document.querySelector('#section-87 .body-section-87-tags');
+    if (expressTests) {
+      var existingTests = Array.from(expressTests.querySelectorAll('button')).map(function (button) {
+        return button.textContent.trim();
+      });
+      ['Glucose', 'Lipids', 'Kidney panel', 'Thyroid panel'].forEach(function (label) {
+        if (existingTests.indexOf(label) !== -1) return;
+        var cell = document.createElement('div');
+        cell.className = 'bootstrap-cell col-auto';
+        cell.innerHTML = '<div class="column-inner"><button type="button" data-button-href="#services" class="w-100 template-action"><i class="fa-solid fa-plus" aria-hidden="true"></i> ' + label + '</button></div>';
+        expressTests.appendChild(cell);
+      });
+    }
+
     // Use the same medical mark throughout the partner logo sequences.
     var partnerLogoSelectors = [
       '#section-154 .bootstrap-row-1904 > .bootstrap-cell > .column-inner > a',
