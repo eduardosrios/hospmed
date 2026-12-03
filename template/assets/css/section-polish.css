@@ -388,10 +388,20 @@
 }
 #section-90 .body-section-90-card:is(:hover, :focus-visible) { transform: none; }
 #section-90 .body-section-90-card strong { inset: 24px 24px auto; }
+#section-90 .body-section-90-grid strong { font-weight: 600; }
+@layer text-rhythm {
+  #section-90 .body-section-90-grid strong {
+    font-size: 18px !important;
+    line-height: 1.6 !important;
+  }
+}
 #section-90 .body-section-90-more { padding: 24px; }
 #section-90 .body-section-90-more strong {
   display: block;
   padding-right: 41px;
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  #section-90 .body-section-90-more strong { padding-right: 30px; }
 }
 #section-90 .body-section-90-more > i {
   top: 24px;
