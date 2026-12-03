@@ -23,6 +23,24 @@
       mark.replaceChildren(image);
     });
 
+    // Give department details a separate centered call to action.
+    var departmentDetails = document.querySelector('#section-138 .body-section-138-details');
+    if (departmentDetails) {
+      departmentDetails.querySelectorAll('article > span').forEach(function (prefix) {
+        if (/^\d+$/.test(prefix.textContent.trim())) prefix.remove();
+      });
+      var departmentButton = departmentDetails.querySelector('button[data-button-href]');
+      if (departmentButton) {
+        var departmentCta = document.createElement('div');
+        departmentCta.className = 'body-section-138-cta row g-4';
+        var departmentCtaColumn = document.createElement('div');
+        departmentCtaColumn.className = 'col-12 d-flex justify-content-center';
+        departmentCtaColumn.appendChild(departmentButton);
+        departmentCta.appendChild(departmentCtaColumn);
+        departmentDetails.after(departmentCta);
+      }
+    }
+
     var careStatement = document.querySelector('#section-203 .body-section-203-statement');
     if (careStatement && !careStatement.querySelector('.body-section-203-line')) {
       var careImages = Array.from(careStatement.querySelectorAll('img'));
