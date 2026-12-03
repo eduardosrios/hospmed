@@ -128,8 +128,8 @@
 #section-159 .body-section-159-service-links a {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: flex-start;
+  gap: var(--bs-gutter-x);
   width: 100%;
   min-height: 50px;
   padding: 0 var(--bs-gutter-x) 0 0;
@@ -140,9 +140,12 @@
 
 #section-159 .body-section-159-service-links {
   flex-wrap: wrap !important;
+  justify-content: flex-start;
 }
 
 #section-159 .body-section-159-service-links > .bootstrap-cell {
+  flex: 0 0 auto;
+  width: auto;
   min-width: max-content;
 }
 
@@ -155,13 +158,6 @@
       margin: 24px 16px 0 auto !important;
       transform: none !important;
     }
-  }
-}
-
-@media (min-width: 992px) and (max-width: 1299.98px) {
-  #section-159 .body-section-159-service-links > .bootstrap-cell {
-    flex: 1 0 33.333333%;
-    width: 33.333333%;
   }
 }
 
