@@ -654,3 +654,86 @@ document.querySelectorAll('#section-62c, #section-62e').forEach(function (sectio
     return image.decode().catch(function () {});
   })).then(function () { position(false); });
 });
+
+(() => {
+  const viewport = document.querySelector('#section-119 .bootstrap-row-209');
+  if (!viewport) return;
+
+  const speed = 42;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const group = document.createElement('div');
+  const track = document.createElement('div');
+  group.className = 'topic-marquee__group';
+  track.className = 'topic-marquee__track';
+  group.append(...viewport.children);
+  track.append(group);
+  viewport.append(track);
+
+  let animation;
+  let sequenceWidth = 0;
+  let viewportWidth = 0;
+  let visible = false;
+
+  function syncPlayback() {
+    if (!animation) return;
+    animation.updatePlaybackRate(reducedMotion.matches ? 0.6 : 1);
+    if (visible && !document.hidden && !viewport.matches(':focus-within')) animation.play();
+    else animation.pause();
+  }
+
+  function keepFocusedLinkVisible(link) {
+    if (!animation || !group.contains(link)) return;
+    const bounds = link.getBoundingClientRect();
+    const clip = viewport.getBoundingClientRect();
+    if (bounds.left >= clip.left && bounds.right <= clip.right) return;
+    const offset = bounds.left - group.getBoundingClientRect().left;
+    animation.currentTime = offset / speed * 1000;
+  }
+
+  function measure() {
+    const width = group.getBoundingClientRect().width;
+    const available = viewport.clientWidth;
+    if (!width || !available || (width === sequenceWidth && available === viewportWidth)) return;
+
+    const oldDuration = sequenceWidth / speed * 1000;
+    const phase = animation ? (animation.currentTime % oldDuration) / oldDuration : 0;
+    animation?.cancel();
+    while (track.children.length > 1) track.lastElementChild.remove();
+
+    const copies = Math.ceil(available / width) + 1;
+    for (let index = 1; index < copies; index++) {
+      const clone = group.cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      clone.inert = true;
+      track.append(clone);
+    }
+
+    sequenceWidth = width;
+    viewportWidth = available;
+    const duration = width / speed * 1000;
+    animation = track.animate([
+      { transform: 'translate3d(0, 0, 0)' },
+      { transform: 'translate3d(' + (-width) + 'px, 0, 0)' }
+    ], { duration, iterations: Infinity, easing: 'linear' });
+    animation.currentTime = phase * duration;
+    syncPlayback();
+    if (viewport.matches(':focus-within')) keepFocusedLinkVisible(document.activeElement);
+  }
+
+  const resize = new ResizeObserver(measure);
+  resize.observe(viewport);
+  resize.observe(group);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    syncPlayback();
+  }).observe(viewport);
+  viewport.addEventListener('focusin', event => {
+    syncPlayback();
+    keepFocusedLinkVisible(event.target);
+  });
+  viewport.addEventListener('focusout', () => queueMicrotask(syncPlayback));
+  document.addEventListener('visibilitychange', syncPlayback);
+  reducedMotion.addEventListener('change', syncPlayback);
+  measure();
+  document.fonts.ready.then(measure);
+})();

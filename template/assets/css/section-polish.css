@@ -1,4 +1,48 @@
 /* Component details inside the final Bootstrap columns. */
+
+/* Full-width topic marquee with equal spacing at the loop boundary. */
+#section-119 > .section-container {
+  width: 100%;
+  max-width: none;
+  padding-inline: 0;
+}
+#section-119 > .section-container > .row { margin: 0; }
+#section-119 .section-content {
+  margin: 0;
+  padding: 0;
+}
+#section-119 .bootstrap-row-209:has(> .topic-marquee__track) {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 10px 0;
+  overflow: clip;
+  white-space: nowrap;
+}
+#section-119 .topic-marquee__track,
+#section-119 .topic-marquee__group {
+  display: flex;
+  flex: none;
+  width: max-content;
+}
+#section-119 .topic-marquee__track {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+#section-119 .topic-marquee__group {
+  align-items: center;
+  gap: var(--bs-gutter-x);
+  padding-inline-end: var(--bs-gutter-x);
+}
+#section-119 .topic-marquee__group > .bootstrap-cell {
+  flex: none;
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+#section-119 .topic-marquee__group span { display: inline-block; }
+
 /* F1 footer sections and actions grow with their content. */
 #site-footer {
   padding-bottom: 24px;
