@@ -1806,7 +1806,7 @@
 #section-126b .body-section-126-videos img,
 #section-126b .body-section-126-videos a::after { border-radius: 50%; }
 #section-126b .body-section-126-videos img { display: block; }
-/* Clip the photo zoom while keeping the outside labels visible. */
+/* Keep the photos cropped independently of their outside labels. */
 #section-126b .video-circle-media {
   display: block;
   width: 100%;
@@ -1815,9 +1815,18 @@
   overflow: hidden;
   border-radius: 50%;
 }
-#section-126b .video-circle-media img { transition: transform .25s ease; }
+#section-126b .body-section-126-videos a:is(:hover, :focus-visible) img {
+  transform: none;
+}
+#section-126b .body-section-126-videos a > i {
+  box-shadow: 0 0 0 0 #fff;
+  transition: box-shadow .25s ease;
+}
+#section-126b .body-section-126-videos a:is(:hover, :focus-visible) > i {
+  box-shadow: 0 0 0 8px #fff;
+}
 @media (prefers-reduced-motion: reduce) {
-  #section-126b .video-circle-media img { transition: none; }
+  #section-126b .body-section-126-videos a > i { transition: none; }
 }
 #section-126b .video-circle-label {
   position: absolute;
