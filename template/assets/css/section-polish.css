@@ -1730,11 +1730,13 @@
   background: linear-gradient(to top, rgba(3, 16, 40, .82), rgba(3, 16, 40, .18) 60%, transparent);
 }
 #section-153 .is-carousel-ready .department-card-content { z-index: 2; }
-/* Card captions use the same gutter as their Bootstrap g-4 row. */
 #section-153 .department-card-content {
-  gap: var(--bs-gutter-y, 1.5rem) !important;
+  gap: 0 !important;
 }
-#section-153 .department-card-content > :is(strong, small) { margin: 0; }
+#section-153 .department-card-content > strong {
+  margin: var(--bs-gutter-y, 1.5rem) 0 .5rem;
+}
+#section-153 .department-card-content > small { margin: 0; }
 #section-153 .is-carousel-ready .department-card-description {
   display: -webkit-box;
   -webkit-box-orient: vertical;
