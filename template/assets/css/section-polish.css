@@ -1957,30 +1957,99 @@
 }
 
 #section-208 {
+  position: relative;
   min-height: 0;
-  padding-block: 64px;
+  padding-block: 48px 72px;
 }
 #section-208 .body-section-208-info {
+  width: 100%;
   margin-block: 0;
-  background: #078bca;
-  box-shadow: 0 2px 5px #004a7a2e;
+  background: #086f9b;
+  box-shadow: 0 3px 12px #03466d24;
 }
 #section-208 .body-section-208-info > .row { align-items: stretch; }
 #section-208 .body-section-208-info > .row > .bootstrap-cell > .column-inner { height: 100%; }
-#section-208 .body-section-208-info article { height: 100%; min-height: 0; }
-#section-208 .body-section-208-info .bootstrap-cell:nth-child(1) article { background: #159fd7; }
-#section-208 .body-section-208-info .bootstrap-cell:nth-child(2) article { background: #078fcd; }
-#section-208 .body-section-208-info .bootstrap-cell:nth-child(3) article { background: #0783c3; }
-#section-208 .body-section-208-info .bootstrap-cell:nth-child(4) article { background: #0873b0; }
-#section-208 .body-section-208-info h5 { margin: 0 0 24px; min-height: 86px; font-weight: 600; }
-#section-208 .body-section-208-info li { flex-wrap: wrap; }
-#section-208 .body-section-208-info li b { white-space: nowrap; }
-#section-208 .body-section-208-info article > :is(a, :where(button.template-action)):not(.body-section-208-phone) {
-  width: fit-content;
-  height: auto;
+#section-208 .body-section-208-info article {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+  min-height: 0;
+  color: #fff;
+}
+#section-208 .body-section-208-info .bootstrap-cell:nth-child(1) article { background: #086f9b; }
+#section-208 .body-section-208-info .bootstrap-cell:nth-child(2) article { background: #08648e; }
+#section-208 .body-section-208-info .bootstrap-cell:nth-child(3) article { background: #085b86; }
+#section-208 .body-section-208-info .bootstrap-cell:nth-child(4) article { background: #03466d; }
+#section-208 .body-section-208-info h5 {
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #fff4;
+  font-weight: 650;
+}
+#section-208 .body-section-208-info p { margin: 0; }
+#section-208 .body-section-208-info li {
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 12px;
+  padding-block: 8px;
+}
+#section-208 .body-section-208-info li:first-child { padding-top: 0; }
+#section-208 .body-section-208-info li:last-child { padding-bottom: 0; border-bottom: 0; }
+#section-208 .body-section-208-info li b {
+  white-space: nowrap;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+#section-208 .body-section-208-info article > .hospmed-btn {
+  margin: auto 0 0;
+}
+#section-208 .body-section-208-phone {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
   min-height: 44px;
-  padding: 8px 16px;
-  text-align: center;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+#section-208 .body-section-208-phone:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+@layer text-rhythm {
+  #section-208 .body-section-208-info h5 {
+    font-size: 23px !important;
+    line-height: 1.25 !important;
+  }
+  #section-208 .body-section-208-phone {
+    font-size: 22px !important;
+    line-height: 1.2 !important;
+  }
+}
+@layer shared-action-buttons {
+  #section-208 .hospmed-btn {
+    gap: 12px !important;
+    width: 100% !important;
+    padding-inline: 16px 12px !important;
+  }
+  @media (min-width: 1200px) and (max-width: 1399.98px) {
+    #section-208 .hospmed-btn {
+      gap: 6px !important;
+      padding-inline: 10px 6px !important;
+    }
+  }
+}
+@media (max-width: 767.98px) {
+  #section-208 .body-section-208-info > .row > .bootstrap-cell { width: 100%; }
+}
+@layer section-control-placement {
+  #section-208.has-reference-controls[data-reference-controls] > .reference-controls {
+    position: absolute !important;
+    inset: auto 16px 12px auto !important;
+    display: flex !important;
+    transform: none !important;
+  }
 }
 
 #section-79 header h2 { white-space: normal; }
@@ -2052,9 +2121,6 @@
   #section-95 header { padding-inline: 0; }
   #section-95 header p { top: 105px; left: 68%; }
   #section-127 .body-section-127-grid > .bootstrap-cell:nth-child(odd) .body-section-127-card { transform: translateY(32px); }
-}
-@media (min-width: 1400px) {
-  #section-208 .body-section-208-info h5 { min-height: 43px; }
 }
 @media (max-width: 991.98px) {
   #section-159 .body-section-159-heading > .body-section-159-line { flex-wrap: wrap; }
