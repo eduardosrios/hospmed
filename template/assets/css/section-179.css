@@ -16,20 +16,6 @@
 .skin-priority-179__portraits img:nth-child(2) { object-position:center 40%; }
 .skin-priority-179__portraits img:nth-child(3) { object-position:40% 45%; }
 .skin-priority-179__portraits img:nth-child(4) { object-position:center 25%; }
-.skin-priority-179__button { width:11.75rem; }
-.skin-priority-179__button {
-  box-sizing:border-box; appearance:none; display:inline-flex; align-items:center;
-  justify-content:space-between; flex:0 0 auto; height:70px; gap:28px;
-  margin:0; padding:0 16px 0 24px; border:0; border-radius:0;
-  font-family:"Manrope",sans-serif; font-style:normal; font-weight:700;
-  text-align:left; white-space:nowrap; cursor:pointer;
-}
-.skin-priority-179__button--dark { color:#fff; background:#168fc4; }
-.skin-priority-179__button > i {
-  display:grid; width:46px; height:46px; flex:0 0 46px; place-items:center;
-  background:#fff; color:#168fc4; font-size:18px; letter-spacing:normal;
-}
-.skin-priority-179__button:focus-visible { outline:3px solid #168fc4; outline-offset:3px; }
 .skin-priority-179__badge { position:relative; display:grid; width:7.5rem; height:7.5rem; flex:0 0 7.5rem; place-items:center; }
 .skin-priority-179__badge-shape { position:absolute; inset:0; background:#168fc4; -webkit-mask:url('../images/section-179/10501620.svg') center / contain no-repeat; mask:url('../images/section-179/10501620.svg') center / contain no-repeat; }
 .skin-priority-179__badge > img { position:relative; z-index:1; display:block; width:2.5rem; height:2.5rem; object-fit:contain; filter:brightness(0) invert(1); }
@@ -40,8 +26,6 @@
   .skin-priority-179__portraits { width:7rem; height:2.8rem; }
   .skin-priority-179__portraits img { width:2.8rem; height:2.8rem; flex-basis:2.8rem; border-width:2px; }
   .skin-priority-179__portraits img + img { margin-left:-1.4rem; }
-  .skin-priority-179__button { width:8rem; height:3rem; gap:.5rem; padding:0 .4rem 0 .8rem; font-size:.85rem; }
-  .skin-priority-179__button > i { width:2.25rem; height:2.25rem; flex-basis:2.25rem; font-size:.85rem; }
   .skin-priority-179__badge { width:4.2rem; height:4.2rem; flex-basis:4.2rem; }
   .skin-priority-179__badge > img { width:1.5rem; height:1.5rem; }
   .skin-priority-179 em { font-size:clamp(1.5rem,7vw,2.7rem); }
