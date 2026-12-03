@@ -1,17 +1,20 @@
 (function ($) {
   'use strict';
   $(function () {
-    var fullTeamLink = document.querySelector('#section-31 header a[href="#medical-team"]:not(.hospmed-btn)');
-    if (fullTeamLink) {
-      var teamLabel = document.createElement('span');
-      teamLabel.className = 'hospmed-btn__label';
-      teamLabel.textContent = fullTeamLink.textContent.trim();
-      var teamArrow = document.createElement('i');
-      teamArrow.className = 'fa-solid fa-arrow-right hospmed-btn__icon';
-      teamArrow.setAttribute('aria-hidden', 'true');
-      fullTeamLink.classList.add('hospmed-btn', 'hospmed-btn--primary');
-      fullTeamLink.replaceChildren(teamLabel, teamArrow);
-    }
+    var primaryArrowLinks = [
+      '#section-31 header a[href="#medical-team"]:not(.hospmed-btn)',
+      '#section-126b .body-section-126-copy > a[href="#services"]:not(.hospmed-btn)'
+    ];
+    document.querySelectorAll(primaryArrowLinks.join(',')).forEach(function (link) {
+      var label = document.createElement('span');
+      label.className = 'hospmed-btn__label';
+      label.textContent = link.textContent.trim();
+      var arrow = document.createElement('i');
+      arrow.className = 'fa-solid fa-arrow-right hospmed-btn__icon';
+      arrow.setAttribute('aria-hidden', 'true');
+      link.classList.add('hospmed-btn', 'hospmed-btn--primary');
+      link.replaceChildren(label, arrow);
+    });
 
     // Complete the express laboratory options using the existing action grid.
     var expressTests = document.querySelector('#section-87 .body-section-87-tags');

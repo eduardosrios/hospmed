@@ -1179,12 +1179,17 @@
   }
 }
 
-#section-31 header a.hospmed-btn {
+:is(#section-31 header, #section-126b .body-section-126-copy) a.hospmed-btn {
   color: var(--hospmed-button-color);
 }
 
 #section-31 header a.hospmed-btn > .hospmed-btn__icon {
   color: var(--hospmed-button-icon-color);
+}
+
+#section-126b .body-section-126-copy .hospmed-btn__label {
+  color: inherit;
+  letter-spacing: normal;
 }
 
 /* Team captions share the surrounding Bootstrap g-4 spacing. */
