@@ -1923,10 +1923,10 @@
 #section-62e .body-section-62-list [role="tab"] {
   position: relative;
   gap: var(--bs-gutter-x);
-  padding: var(--bs-gutter-y) var(--bs-gutter-x);
+  padding-inline: var(--bs-gutter-x);
   border-bottom: 0;
 }
-#section-62e .body-section-62-list [role="tab"]::after {
+#section-62e .body-section-62-list [role="tab"]:not(:last-child)::after {
   content: "";
   position: absolute;
   inset: auto var(--bs-gutter-x) 0;
@@ -1937,14 +1937,8 @@
   background: var(--department-accent);
   color: #fff;
 }
-#section-62e .body-section-62-list [role="tab"]:nth-child(n + 3)::after {
+#section-62e .body-section-62-list [role="tab"]:nth-child(n + 3):not(:last-child)::after {
   border-color: rgba(255, 255, 255, .55);
-}
-#section-62e .body-section-62-list [role="tab"]:last-child {
-  padding-bottom: calc(2 * var(--bs-gutter-y));
-}
-#section-62e .body-section-62-list [role="tab"]:last-child::after {
-  bottom: var(--bs-gutter-y);
 }
 
 @layer section-control-placement {
