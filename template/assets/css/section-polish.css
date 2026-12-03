@@ -255,6 +255,58 @@
     transform: none !important;
   }
 }
+/* Department row marks and arrow tiles keep their size instead of shrinking with text. */
+#section-122 { padding-inline: 0; }
+#section-122 .body-section-122-grid button {
+  min-height: 88px;
+  padding: 24px;
+  gap: 24px;
+}
+#section-122 .body-section-122-grid button > i,
+#section-122 .body-section-122-featured span > i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  font-size: 40px;
+  line-height: 1;
+}
+#section-122 .body-section-122-grid strong {
+  min-width: 0;
+  text-align: left;
+}
+#section-122 .body-section-122-featured span {
+  flex: 1;
+  min-width: 0;
+  gap: 24px;
+}
+#section-122 .body-section-122-grid b {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 0;
+  background: #168fc4;
+  color: #fff;
+}
+#section-122 .body-section-122-grid b > i {
+  font-size: 18px;
+  line-height: 1;
+}
+#section-122 .body-section-122-grid button:is(:hover, :focus-visible) { transform: none; }
+@media (max-width: 767.98px) {
+  #section-122 .body-section-122-grid > .bootstrap-cell { width: 100%; }
+}
+@layer section-control-placement {
+  #section-122.has-reference-controls[data-reference-controls] > .reference-controls {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    margin: 24px 24px 0 auto !important;
+    transform: none !important;
+  }
+}
 #section-87 .body-section-87-tags { background: #D9EFF2; }
 /* Native p-4 around the inner g-4 row keeps the submit button clear of the border. */
 #section-186 form { height: auto; }
