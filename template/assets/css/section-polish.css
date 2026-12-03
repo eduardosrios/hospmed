@@ -1054,11 +1054,11 @@
 @layer text-rhythm {
   #section-100 .body-section-100-gallery h3 {
     font-size: 30px !important;
-    line-height: 1.18 !important;
+    line-height: 1.28 !important;
   }
   #section-100 .body-section-100-gallery p {
     font-size: 16px !important;
-    line-height: 1.4 !important;
+    line-height: 1.6 !important;
   }
   @media (max-width: 575.98px) {
     #section-100 .body-section-100-gallery h3 { font-size: 22px !important; }
