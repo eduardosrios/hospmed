@@ -1,6 +1,18 @@
 (function ($) {
   'use strict';
   $(function () {
+    var fullTeamLink = document.querySelector('#section-31 header a[href="#medical-team"]:not(.hospmed-btn)');
+    if (fullTeamLink) {
+      var teamLabel = document.createElement('span');
+      teamLabel.className = 'hospmed-btn__label';
+      teamLabel.textContent = fullTeamLink.textContent.trim();
+      var teamArrow = document.createElement('i');
+      teamArrow.className = 'fa-solid fa-arrow-right hospmed-btn__icon';
+      teamArrow.setAttribute('aria-hidden', 'true');
+      fullTeamLink.classList.add('hospmed-btn', 'hospmed-btn--primary');
+      fullTeamLink.replaceChildren(teamLabel, teamArrow);
+    }
+
     // Complete the express laboratory options using the existing action grid.
     var expressTests = document.querySelector('#section-87 .body-section-87-tags');
     if (expressTests) {

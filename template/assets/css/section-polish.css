@@ -1153,6 +1153,14 @@
   }
 }
 
+#section-31 header a.hospmed-btn {
+  color: var(--hospmed-button-color);
+}
+
+#section-31 header a.hospmed-btn > .hospmed-btn__icon {
+  color: var(--hospmed-button-icon-color);
+}
+
 /* Team captions share the surrounding Bootstrap g-4 spacing. */
 #section-31 .body-section-31-team h3 {
   margin: var(--bs-gutter-y) var(--bs-gutter-x) 3px;
