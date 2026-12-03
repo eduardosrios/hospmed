@@ -1699,10 +1699,28 @@
 
 #section-79 header h2 { white-space: normal; }
 #section-79 .body-section-79-cards > .bootstrap-cell > .column-inner { height: 100%; }
-#section-79 .body-section-79-cards article { display: flex; flex-direction: column; align-items: center; height: 100%; padding-inline: 8px; }
-#section-79 .body-section-79-cards h6 { margin: 0 0 8px; font-weight: 500; overflow-wrap: normal; }
-#section-79 .body-section-79-cards p { margin-top: auto; }
+#section-79 .body-section-79-cards article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  gap: var(--bs-gutter-y);
+  padding: var(--bs-gutter-y) var(--bs-gutter-x);
+}
+#section-79 .body-section-79-cards h6 {
+  --text-h6: clamp(16px, 1.15vw, 17px);
+  font-weight: 500;
+}
+#section-79 .body-section-79-cards :is(i, h6, p) { margin: 0; }
 #section-79 .body-section-79-cards i { flex-shrink: 0; }
+
+@layer text-rhythm {
+  #section-79 .body-section-79-cards h6 { line-height: 1.3 !important; }
+}
+
+@media (max-width: 413.98px) {
+  #section-79 .body-section-79-cards > .bootstrap-cell { width: 100%; }
+}
 
 #section-80 .body-section-80-message,
 #section-84 .body-section-84-message {
