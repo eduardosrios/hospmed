@@ -119,6 +119,43 @@
     transform: none !important;
   }
 }
+/* Keep department headings proportional to the cards and use native g-4 spacing. */
+#section-207 {
+  --text-h2: clamp(28px, 3vw, 36px);
+  --text-h3: 20px;
+  display: flow-root;
+  padding: 24px 0;
+}
+#section-207 .section-container { padding-inline: 24px; }
+#section-207 .section-content > .column-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+#section-207 header {
+  display: grid;
+  gap: 24px;
+}
+#section-207 :is(h2, h3, p) { margin: 0; }
+#section-207 h2 { margin-inline: auto; }
+#section-207 h3 { overflow-wrap: normal; }
+#section-207 .body-section-207-grid article {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+  min-height: 0;
+  height: 100%;
+  padding: 24px;
+}
+@layer section-control-placement {
+  #section-207.has-reference-controls[data-reference-controls] > .reference-controls {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    margin: 24px 24px 0 auto !important;
+    transform: none !important;
+  }
+}
 #section-87 .body-section-87-tags { background: #D9EFF2; }
 /* Native p-4 around the inner g-4 row keeps the submit button clear of the border. */
 #section-186 form { height: auto; }
