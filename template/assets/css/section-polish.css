@@ -595,7 +595,36 @@
   }
 }
 /* Native p-4 around the inner g-4 row keeps the submit button clear of the border. */
-#section-186 form { height: auto; }
+/* Newsletter panel insets use the same spacing as the Bootstrap gutters. */
+#section-186 .bootstrap-panel {
+  min-height: 0;
+  padding: 1.5rem;
+}
+#section-186 .bootstrap-panel-row {
+  margin-top: 0;
+  row-gap: var(--bs-gutter-y);
+}
+#section-186 .bootstrap-panel-row > .bootstrap-cell { margin-top: 0; }
+#section-186 header {
+  display: grid;
+  gap: 1.5rem;
+}
+#section-186 header h2 { margin: 0; }
+#section-186 form {
+  height: auto;
+  margin-top: 0;
+}
+@layer section-control-placement {
+  @media (max-width: 1499.98px) {
+    #section-186.has-reference-controls[data-reference-controls] > .reference-controls {
+      position: relative !important;
+      inset: auto !important;
+      display: flex !important;
+      margin: 24px 0 0 auto !important;
+      transform: none !important;
+    }
+  }
+}
 #section-180 .body-section-180-people img { border-radius: 0; }
 /* The inner edge of every portrait is tangent to the same circular arc. */
 @media (min-width: 1101px) {
