@@ -13,10 +13,6 @@
     padding: 0;
   }
 
-  #section-80 .bootstrap-cell:last-child > .column-inner {
-    padding-right: 68px;
-  }
-
   #section-178 .bootstrap-row-120 {
     padding-inline: 0;
   }
@@ -61,7 +57,7 @@
     height: 100%;
   }
 
-  /* Align CTAs within their columns, retaining room for the section controls. */
+  /* Align the appointment actions with the end of their columns. */
   :is(#section-80, #section-84) .bootstrap-cell:last-child > .column-inner {
     display: flex;
     justify-content: flex-end;

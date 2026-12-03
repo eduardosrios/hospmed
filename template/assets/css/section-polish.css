@@ -86,7 +86,7 @@
     }
   }
 }
-/* Appointment callouts use one spacing unit at every content boundary. */
+/* Keep the banner padding and content gutters independent of its controls. */
 :is(#section-80, #section-84, #section-108) {
   display: flow-root;
   min-height: 0;
@@ -97,7 +97,7 @@
 }
 :is(#section-80, #section-84) [class$="-message"] > span {
   display: grid;
-  gap: 24px;
+  gap: calc(var(--bs-gutter-y) / 2);
 }
 :is(#section-80, #section-84, #section-108) :is(h2, p) { margin: 0; }
 :is(#section-80, #section-84, #section-108) .appointment-callout-action > .column-inner {
@@ -112,11 +112,8 @@
 }
 @layer section-control-placement {
   :is(#section-80, #section-84, #section-108).has-reference-controls[data-reference-controls] > .reference-controls {
-    position: relative !important;
-    inset: auto !important;
+    inset: 0 16px auto auto !important;
     display: flex !important;
-    margin: 0 24px 24px auto !important;
-    transform: none !important;
   }
 }
 /* Keep department headings proportional to the cards and use native g-4 spacing. */
@@ -1726,7 +1723,7 @@
 #section-84 .body-section-84-message {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: var(--bs-gutter-x);
 }
 #section-80 .body-section-80-message > i,
 #section-84 .body-section-84-message > i { flex-shrink: 0; font-size: 52px; }
