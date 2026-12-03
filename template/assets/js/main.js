@@ -1,6 +1,23 @@
 (function ($) {
   'use strict';
 
+  // Build the department variant before carousel and section controls initialize.
+  (function addDepartmentVariant() {
+    var original = document.getElementById('section-62c');
+    if (!original || document.getElementById('section-62e')) return;
+
+    var variant = original.cloneNode(true);
+    variant.classList.replace('body-section-62c', 'body-section-62e');
+    var elements = [variant].concat(Array.from(variant.querySelectorAll('[id], [aria-labelledby], [aria-controls]')));
+    elements.forEach(function (element) {
+      ['id', 'aria-labelledby', 'aria-controls'].forEach(function (attribute) {
+        var value = element.getAttribute(attribute);
+        if (value) element.setAttribute(attribute, value.replace(/\bsection-62c\b/g, 'section-62e'));
+      });
+    });
+    original.after(variant);
+  })();
+
   $(function () {
     $('#section-155 .body-section-155-feedback > span').remove();
     $('#section-155-title').text('Patient Testimonials');

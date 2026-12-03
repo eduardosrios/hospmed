@@ -562,10 +562,8 @@
   else window.addEventListener('resize', resize);
 })();
 
-(function () {
+document.querySelectorAll('#section-62c, #section-62e').forEach(function (section) {
   'use strict';
-  var section = document.getElementById('section-62c');
-  if (!section) return;
   var viewport = section.querySelector('.department-vertical-carousel');
   var track = section.querySelector('.department-vertical-track');
   var tabs = Array.from(section.querySelectorAll('[role="tab"]'));
@@ -655,4 +653,4 @@
   Promise.all(Array.from(track.querySelectorAll('img')).map(function (image) {
     return image.decode().catch(function () {});
   })).then(function () { position(false); });
-})();
+});
