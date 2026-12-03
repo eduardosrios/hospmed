@@ -230,10 +230,10 @@
   padding: 24px;
 }
 #section-171 .body-section-171-cards h3 {
-  padding: calc(35px + 24px) 0 0;
+  padding: 0;
   overflow-wrap: normal;
 }
-#section-171 .body-section-171-cards h3 b { margin: 0; }
+#section-171 .body-section-171-cards h3 > b { display: none; }
 #section-171 .body-section-171-cards article > i {
   align-self: flex-start;
   margin: 0;
