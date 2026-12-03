@@ -556,13 +556,22 @@
 }
 
 /* Express testing panels share the same button scale and balanced service layout. */
-#section-87 .body-section-87-tags { background: #D9EFF2; }
+#section-87 .body-section-87-tags {
+  align-content: space-between !important;
+  gap: var(--bs-gutter-y) var(--bs-gutter-x);
+  padding: 1.5rem;
+  background: #D9EFF2;
+}
 @layer shared-action-buttons {
   #section-87 .body-section-87-actions .hospmed-btn { height: 60px !important; min-height: 60px !important; }
 }
 #section-87 .body-section-87-actions > .bootstrap-cell { flex: 0 0 auto; width: auto; max-width: 100%; }
 #section-87 .body-section-87-actions .hospmed-btn__label { white-space: nowrap; }
-#section-87 .body-section-87-tags > .bootstrap-cell { flex-grow: 1; }
+#section-87 .body-section-87-tags > .bootstrap-cell {
+  flex-grow: 1;
+  margin-top: 0;
+  padding-inline: 0;
+}
 #section-87 .body-section-87-tags button.template-action {
   min-height: 60px;
   justify-content: center;
