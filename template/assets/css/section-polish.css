@@ -762,11 +762,11 @@
 @layer text-rhythm {
   #section-100 .body-section-100-gallery h3 {
     font-size: 30px !important;
-    line-height: 1.2 !important;
+    line-height: 1.18 !important;
   }
   #section-100 .body-section-100-gallery p {
     font-size: 16px !important;
-    line-height: 1.5 !important;
+    line-height: 1.4 !important;
   }
   @media (max-width: 575.98px) {
     #section-100 .body-section-100-gallery h3 { font-size: 22px !important; }
