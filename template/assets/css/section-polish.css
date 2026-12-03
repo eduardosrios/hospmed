@@ -306,7 +306,10 @@
 }
 /* Department labels stay close while icons retain the Bootstrap g-4 gap. */
 #section-173 { height: auto; }
-#section-173 .bootstrap-row-2734 .column-inner > :is(a, button.template-action) { gap: 24px; }
+#section-173 .bootstrap-row-2734 .column-inner > :is(a, button.template-action) {
+  gap: 24px;
+  box-shadow: 0 3px 12px rgba(18, 34, 58, .07);
+}
 #section-173 .bootstrap-row-2734 span { gap: 4px; }
 @media (max-width: 767.98px) {
   #section-173 .bootstrap-row-2734 > .bootstrap-cell { width: 100%; }
