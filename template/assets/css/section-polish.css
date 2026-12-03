@@ -781,6 +781,68 @@
   }
 }
 
+/* Large figures and short dividers keep the service metrics in one visual band. */
+#section-111 .body-section-111-stats article {
+  position: relative;
+  justify-content: flex-start;
+  gap: var(--bs-gutter-x, 1.5rem);
+  padding: 0;
+  border-right: 0;
+}
+#section-111 .body-section-111-stats strong {
+  flex-shrink: 0;
+  font-weight: 400;
+  letter-spacing: -0.05em;
+}
+@layer text-rhythm {
+  #section-111 .body-section-111-stats strong {
+    font-size: min(7.75vw, 80px) !important;
+    line-height: 1 !important;
+  }
+  #section-111 .body-section-111-stats span {
+    font-size: 16px !important;
+    line-height: 1.5 !important;
+  }
+  @media (min-width: 768px) and (max-width: 991.98px) {
+    #section-111 .body-section-111-stats strong {
+      font-size: 48px !important;
+    }
+  }
+  @media (min-width: 1200px) {
+    #section-111 .body-section-111-stats strong {
+      font-size: min(7.75vw, 112px) !important;
+    }
+  }
+  @media (max-width: 767.98px) {
+    #section-111 .body-section-111-stats strong {
+      font-size: clamp(50px, 14vw, 68px) !important;
+    }
+  }
+}
+@media (min-width: 768px) {
+  #section-111 .body-section-111-stats > .bootstrap-cell:not(:last-child) article::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline-end: calc(var(--bs-gutter-x, 1.5rem) / -2);
+    height: clamp(32px, 3.2vw, 46px);
+    border-inline-end: 1px dashed #ccc;
+    transform: translateY(-50%);
+    pointer-events: none;
+  }
+}
+@media (min-width: 1200px) {
+  #section-111 .body-section-111-stats { padding-block: 94px 74px; }
+  #section-111 .body-section-111-stats > .bootstrap-cell { width: 35%; }
+  #section-111 .body-section-111-stats > .bootstrap-cell:last-child { width: 30%; }
+  #section-111 .body-section-111-stats > .bootstrap-cell:not(:first-child) article {
+    padding-inline-start: clamp(24px, 2.4vw, 38px);
+  }
+}
+@media (max-width: 767.98px) {
+  #section-111 .body-section-111-stats strong { min-inline-size: 2.23em; }
+}
+
 /* Hospital search keeps its fields and arrow on the same full-height row. */
 #section-187 { height: auto; }
 #section-187 form {
