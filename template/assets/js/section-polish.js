@@ -61,16 +61,17 @@
       var careImages = Array.from(careStatement.querySelectorAll('img'));
       if (careImages.length === 3) {
         var careLines = [
-          '<em>Hospmed Hospital</em> connects care teams ',
-          'to <em>support</em> patients, build <em>patient trust</em> ',
-          'and deliver <em>coordinated</em> specialist care. '
+          ['<em>Hospmed Hospital</em> ', ' connects care teams'],
+          ['to <em>support</em> ', ' patients, build <em>patient trust</em>'],
+          ['and deliver <em>coordinated</em> ', ' specialist care.']
         ];
         var careFragment = document.createDocumentFragment();
-        careLines.forEach(function (text, index) {
+        careLines.forEach(function (parts, index) {
           var line = document.createElement('span');
           line.className = 'body-section-203-line';
-          line.innerHTML = text;
+          line.innerHTML = parts[0];
           line.appendChild(careImages[index]);
+          line.insertAdjacentHTML('beforeend', parts[1]);
           careFragment.appendChild(line);
           careFragment.appendChild(document.createTextNode(' '));
         });
