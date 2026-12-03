@@ -156,6 +156,52 @@
     transform: none !important;
   }
 }
+/* Service cards share the template's square action tile and 24px content insets. */
+#section-90 {
+  display: flow-root;
+  padding-block: 24px;
+}
+#section-90 .section-container { padding-inline: 24px; }
+#section-90 .section-content > .column-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+#section-90 header {
+  display: grid;
+  gap: 24px;
+}
+#section-90 header :is(span, h2) { margin: 0; }
+#section-90 .body-section-90-grid :is(.body-section-90-card, .body-section-90-more) {
+  height: 192px !important;
+}
+#section-90 .body-section-90-card:is(:hover, :focus-visible) { transform: none; }
+#section-90 .body-section-90-card strong { inset: 24px 24px auto; }
+#section-90 .body-section-90-more { padding: 24px; }
+#section-90 .body-section-90-more strong {
+  display: block;
+  padding-right: 41px;
+}
+#section-90 .body-section-90-more > i {
+  top: 24px;
+  right: 24px;
+}
+#section-90 .body-section-90-grid b {
+  right: 24px;
+  bottom: 24px;
+  width: 32px;
+  height: 32px;
+  border-radius: 0;
+}
+@layer section-control-placement {
+  #section-90.has-reference-controls[data-reference-controls] > .reference-controls {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    margin: 24px 24px 0 auto !important;
+    transform: none !important;
+  }
+}
 #section-87 .body-section-87-tags { background: #D9EFF2; }
 /* Native p-4 around the inner g-4 row keeps the submit button clear of the border. */
 #section-186 form { height: auto; }
