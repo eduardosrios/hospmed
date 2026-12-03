@@ -307,6 +307,30 @@
     transform: none !important;
   }
 }
+/* Department labels stay close while icons retain the Bootstrap g-4 gap. */
+#section-173 { height: auto; }
+#section-173 .bootstrap-row-2734 .column-inner > :is(a, button.template-action) { gap: 24px; }
+#section-173 .bootstrap-row-2734 span { gap: 4px; }
+@media (max-width: 767.98px) {
+  #section-173 .bootstrap-row-2734 > .bootstrap-cell { width: 100%; }
+}
+@media (max-width: 1199.98px) {
+  #section-173 header { flex-wrap: wrap !important; }
+  #section-173 header > .bootstrap-cell:first-child { width: 100%; }
+}
+@media (min-width: 768px) and (max-width: 991.98px) {
+  #section-173 .bootstrap-row-2734 > .bootstrap-cell { width: 50%; }
+}
+@layer section-control-placement {
+  #section-173.has-reference-controls[data-reference-controls] > .reference-controls {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    margin: 24px 24px 0 auto !important;
+    transform: none !important;
+  }
+}
+
 #section-87 .body-section-87-tags { background: #D9EFF2; }
 /* Native p-4 around the inner g-4 row keeps the submit button clear of the border. */
 #section-186 form { height: auto; }
