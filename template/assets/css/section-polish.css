@@ -473,6 +473,11 @@
 }
 #section-96 .body-section-96-grid i:not([class*="fa-arrow-"]) { position: absolute; }
 
+#section-96 {
+  --text-h2: clamp(28px, 3vw, 40px);
+  --text-h3: clamp(20px, 1.6vw, 24px);
+}
+
 #section-158 { background: #168FC4; color: #fff; }
 #section-158 h2,
 #section-158 .body-section-158-list strong,
