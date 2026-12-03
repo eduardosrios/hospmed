@@ -843,41 +843,44 @@
   #section-111 .body-section-111-stats strong { min-inline-size: 2.23em; }
 }
 
-/* Hospital search keeps its fields and arrow on the same full-height row. */
+/* Hospital search uses square corners and Bootstrap gutters on every field. */
 #section-187 { height: auto; }
 #section-187 form {
   height: auto;
   min-height: 0;
   padding: 0 !important;
-  border-radius: 20px;
 }
+#section-187 :is(form, form *) { border-radius: 0; }
 
-#section-187 .bootstrap-panel-row { align-items: stretch; }
+#section-187 .bootstrap-panel-row {
+  --hospital-search-arrow-size: 32px;
+  align-items: stretch;
+}
 #section-187 .bootstrap-cell > .column-inner { height: 100%; }
 #section-187 form .bootstrap-row-1449 > .bootstrap-cell > .column-inner > label {
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 4px;
+  gap: var(--bs-gutter-y);
   width: 100%;
   height: 100%;
-  padding: 12px 24px;
+  padding: var(--bs-gutter-y) var(--bs-gutter-x);
   border: 0;
 }
 
 #section-187 .hospital-search-label {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--bs-gutter-x);
 }
 #section-187 .hospital-search-label i { margin: 0; font-size: 20px; }
 #section-187 label:not(.bootstrap-col-1456)::after {
   content: "";
   position: absolute;
-  top: 8px;
-  bottom: 8px;
-  right: -12px;
+  top: var(--bs-gutter-y);
+  bottom: var(--bs-gutter-y);
+  right: calc(var(--bs-gutter-x) / -2);
   width: 1px;
   background: #5432d9;
   pointer-events: none;
@@ -901,10 +904,14 @@
   display: grid;
   place-items: center;
   height: 100%;
-  min-height: 84px;
-  padding: 0;
+  min-height: calc(var(--hospital-search-arrow-size) + 2 * var(--bs-gutter-y));
+  padding: var(--bs-gutter-y) var(--bs-gutter-x);
 }
-#section-187 button[type="submit"] i { font-size: 32px; line-height: 1; }
+#section-187 button[type="submit"] i {
+  width: var(--hospital-search-arrow-size);
+  font-size: var(--hospital-search-arrow-size);
+  line-height: 1;
+}
 
 @layer text-rhythm {
   #section-187 :is(label, .hospital-search-label, input),
@@ -912,23 +919,42 @@
     font-size: 20px !important;
     line-height: 1.4 !important;
   }
-  @media (max-width: 991.98px) {
+  @media (max-width: 1199.98px) {
     #section-187 :is(label, .hospital-search-label, input),
     #section-187 input::placeholder { font-size: 16px !important; }
   }
+}
+
+@media (min-width: 992px) {
+  #section-187 .bootstrap-panel-row > .bootstrap-cell:not(:last-child) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  #section-187 .bootstrap-panel-row > .bootstrap-cell:last-child {
+    flex: 0 0 auto;
+    width: calc(var(--hospital-search-arrow-size) + 3 * var(--bs-gutter-x));
+  }
+}
+
+@media (min-width: 1200px) {
+  #section-187 .bootstrap-panel-row > .bootstrap-cell:not(:last-child) { flex-grow: 4; }
+  #section-187 .bootstrap-panel-row > .bootstrap-cell:nth-child(2) { flex-grow: 3; }
 }
 
 @media (max-width: 991.98px) {
   #section-187 .bootstrap-panel-row > .bootstrap-cell { width: 100%; }
   #section-187 label:not(.bootstrap-col-1456)::after {
     top: auto;
-    bottom: -12px;
-    left: 24px;
-    right: 24px;
+    bottom: calc(var(--bs-gutter-y) / -2);
+    left: var(--bs-gutter-x);
+    right: var(--bs-gutter-x);
     width: auto;
     height: 1px;
   }
-  #section-187 button[type="submit"] { min-height: 60px; }
+}
+
+@media (max-width: 359.98px) {
+  #section-187 .section-container { padding-inline: 0; }
 }
 
 @layer section-control-placement {
