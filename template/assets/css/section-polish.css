@@ -202,6 +202,59 @@
     transform: none !important;
   }
 }
+/* Department cards keep a compact title scale and one native gutter between details. */
+#section-171 {
+  --text-h2: clamp(28px, 3vw, 36px);
+  --text-h3: 20px;
+  display: flow-root;
+  min-height: 0;
+  padding: 24px 0;
+}
+#section-171 .section-container { padding-inline: 24px; }
+#section-171 .section-content > .column-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+#section-171 .bootstrap-col-2636 {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+#section-171 :is(h2, h3, p) { margin: 0; }
+#section-171 .body-section-171-cards {
+  margin-top: calc(-1 * var(--bs-gutter-y));
+}
+#section-171 .body-section-171-cards article {
+  gap: 24px;
+  min-height: 0;
+  height: 100%;
+  padding: 24px;
+}
+#section-171 .body-section-171-cards h3 {
+  padding: calc(35px + 24px) 0 0;
+  overflow-wrap: normal;
+}
+#section-171 .body-section-171-cards h3 b { margin: 0; }
+#section-171 .body-section-171-cards article > i {
+  align-self: flex-start;
+  margin: 0;
+}
+#section-171 .body-section-171-cards a { margin: 0; }
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  #section-171 header > .bootstrap-cell { width: 50%; }
+  #section-171 header > .bootstrap-cell:last-child { width: 100%; }
+}
+@layer section-control-placement {
+  #section-171.has-reference-controls[data-reference-controls] > .reference-controls {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    margin: 24px 24px 0 auto !important;
+    transform: none !important;
+  }
+}
 #section-87 .body-section-87-tags { background: #D9EFF2; }
 /* Native p-4 around the inner g-4 row keeps the submit button clear of the border. */
 #section-186 form { height: auto; }
