@@ -1,4 +1,124 @@
 /* Component details inside the final Bootstrap columns. */
+/* F1 footer sections and actions grow with their content. */
+#site-footer {
+  padding-bottom: 24px;
+  background-color: #03466d;
+}
+#site-footer > .section-container > .row { --bs-gutter-y: 0; }
+#site-footer .footer-section-signup { height: auto; }
+#site-footer .footer-section-signup > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 24px;
+  width: 100%;
+  padding: clamp(32px, 4.5vw, 64px) 0;
+}
+#site-footer .footer-section-signup :is(h2, p) { margin: 0; }
+#site-footer .footer-section-signup .hospmed-btn {
+  position: static;
+  grid-area: 1 / 2 / span 2;
+  margin: 0;
+}
+#site-footer .footer-section-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 24px;
+  min-height: 0;
+  padding: clamp(40px, 4.5vw, 72px) 0 24px;
+}
+#site-footer :is(.footer-section-shell, .footer-section-bottom) { display: contents; }
+#site-footer :is(.footer-section-brand, .footer-section-links, .footer-section-social) { grid-column: 1 / -1; }
+#site-footer .footer-section-brand { align-items: center; }
+#site-footer .footer-section-brand span {
+  display: inline;
+  width: auto;
+  height: auto;
+  background: transparent;
+  color: inherit;
+  font-style: normal;
+  text-transform: lowercase;
+}
+#site-footer .footer-section-brand b { margin-left: 0; }
+#site-footer .footer-section-links { margin-top: 0; }
+#site-footer .footer-section-links > .bootstrap-cell { width: 25%; }
+#site-footer .footer-section-links nav { gap: 14px; }
+#site-footer .footer-section-links h2 {
+  margin: 0 0 6px;
+  letter-spacing: 0.04em;
+  overflow-wrap: normal;
+}
+#site-footer .footer-section-social {
+  position: static;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+#site-footer .footer-section-social i { font-size: 20px; }
+#site-footer .footer-section-bottom p {
+  position: static;
+  grid-column: 1;
+  margin: 0;
+  padding: 0;
+}
+#site-footer .footer-section-bottom p a { white-space: nowrap; }
+#site-footer :is(.footer-section-support, .footer-section-support-panel) {
+  position: static;
+  grid-column: 2;
+  justify-self: end;
+  width: 260px;
+  max-width: 100%;
+}
+@layer text-rhythm {
+  #site-footer .footer-section-signup h2 {
+    font-size: clamp(32px, 4vw, 48px) !important;
+    line-height: 1.15 !important;
+  }
+  #site-footer .footer-section-brand :is(span, b) {
+    font-size: 32px !important;
+    line-height: 1 !important;
+  }
+  #site-footer .footer-section-links h2 {
+    font-size: 18px !important;
+    line-height: 1.35 !important;
+  }
+  #site-footer .footer-section-links a { line-height: 1.5 !important; }
+}
+@media (max-width: 991.98px) {
+  #site-footer .footer-section-main { grid-template-columns: minmax(0, 1fr); }
+  #site-footer .footer-section-links > .bootstrap-cell { width: 50%; }
+  #site-footer :is(.footer-section-support, .footer-section-support-panel) {
+    grid-column: 1;
+    justify-self: start;
+  }
+}
+@media (max-width: 767.98px) {
+  #site-footer .footer-section-signup > div { grid-template-columns: minmax(0, 1fr); }
+  #site-footer .footer-section-signup .hospmed-btn {
+    grid-area: auto;
+    margin-top: 12px;
+  }
+  #site-footer .footer-section-bottom p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  #site-footer .footer-section-bottom p > span { display: none; }
+}
+@media (max-width: 575.98px) {
+  #site-footer :is(.footer-section-main, .footer-section-signup > div) { padding-inline: 12px; }
+  #site-footer .footer-section-links > .bootstrap-cell { width: 100%; }
+}
+@layer section-control-placement {
+  #site-footer.has-reference-controls[data-reference-controls] > .reference-controls {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    margin: 0 24px 0 auto !important;
+    transform: none !important;
+  }
+}
+
 /* A consistent medical mark replaces the mixed partner wordmarks. */
 :is(#section-154, #section-76, #section-102, #section-118) .partner-logo {
   display: flex;
