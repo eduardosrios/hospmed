@@ -1,3 +1,7 @@
+#section-27 .body-section-27-steps h3 {
+  --text-h3: 20px;
+}
+
 /* Preserve the step badges while using a shared image. */
 #section-27 .body-section-27-step-icon {
   display: grid;
@@ -16,7 +20,21 @@
   object-fit: contain;
 }
 
+@layer section-control-placement {
+  @media (max-width: 991.98px) {
+    #section-27.has-reference-controls[data-reference-controls] > .reference-controls {
+      inset: auto 16px 24px auto !important;
+      display: flex !important;
+      transform: none !important;
+    }
+  }
+}
+
 @media (max-width: 767.98px) {
+  #section-27 .body-section-27-steps h3 {
+    --text-h3: 17px;
+  }
+
   #section-27 .body-section-27-step-icon {
     width: 68px;
     height: 68px;
