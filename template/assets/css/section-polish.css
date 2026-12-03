@@ -338,7 +338,11 @@
 }
 #section-87 .body-section-87-actions > .bootstrap-cell { flex: 0 0 auto; width: auto; max-width: 100%; }
 #section-87 .body-section-87-actions .hospmed-btn__label { white-space: nowrap; }
-#section-87 .body-section-87-tags button.template-action { min-height: 60px; }
+#section-87 .body-section-87-tags > .bootstrap-cell { flex-grow: 1; }
+#section-87 .body-section-87-tags button.template-action {
+  min-height: 60px;
+  justify-content: center;
+}
 @media (min-width: 992px) {
   #section-87 .body-section-87-tags { --bs-gutter-x: 12px; --bs-gutter-y: 12px; }
   #section-87 .body-section-87-tags button.template-action { padding-inline: 20px; }
