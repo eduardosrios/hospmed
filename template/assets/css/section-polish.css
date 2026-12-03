@@ -1175,7 +1175,11 @@
   }
 }
 
-/* FAQ spacing follows the Bootstrap g-4 row gutters. */
+/* FAQ panels share dividers and use Bootstrap gutters inside each panel. */
+#section-193 .body-section-193-accordion > .bootstrap-cell + .bootstrap-cell {
+  margin-top: 0;
+}
+
 #section-193 .body-section-193-accordion article {
   display: grid;
   row-gap: var(--bs-gutter-y);
