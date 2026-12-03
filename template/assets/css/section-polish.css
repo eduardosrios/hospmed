@@ -86,6 +86,39 @@
     }
   }
 }
+/* Appointment callouts use one spacing unit at every content boundary. */
+:is(#section-80, #section-84, #section-108) {
+  display: flow-root;
+  min-height: 0;
+  padding: 0;
+}
+:is(#section-80, #section-84, #section-108) .appointment-callout-row {
+  margin-top: calc(-1 * var(--bs-gutter-y)) !important;
+}
+:is(#section-80, #section-84) [class$="-message"] > span {
+  display: grid;
+  gap: 24px;
+}
+:is(#section-80, #section-84, #section-108) :is(h2, p) { margin: 0; }
+:is(#section-80, #section-84, #section-108) .appointment-callout-action > .column-inner {
+  padding: 0;
+  justify-content: flex-end;
+}
+@media (max-width: 575.98px) {
+  :is(#section-80, #section-84) .appointment-callout-row [class$="-message"] {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+@layer section-control-placement {
+  :is(#section-80, #section-84, #section-108).has-reference-controls[data-reference-controls] > .reference-controls {
+    position: relative !important;
+    inset: auto !important;
+    display: flex !important;
+    margin: 0 24px 24px auto !important;
+    transform: none !important;
+  }
+}
 #section-87 .body-section-87-tags { background: #D9EFF2; }
 /* Native p-4 around the inner g-4 row keeps the submit button clear of the border. */
 #section-186 form { height: auto; }

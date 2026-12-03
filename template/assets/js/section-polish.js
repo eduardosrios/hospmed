@@ -63,11 +63,24 @@
       }
     }
 
-    var appointmentBanner = document.querySelector('#section-80');
-    if (appointmentBanner) {
-      appointmentBanner.classList.add('container');
-      appointmentBanner.querySelector('.section-container').classList.add('p-lg-4');
-    }
+    // Use native gutters and intrinsic action widths in appointment callouts.
+    [80, 84, 108].forEach(function (number) {
+      var banner = document.querySelector('#section-' + number);
+      if (!banner) return;
+      if (number === 80) banner.classList.add('container');
+      var container = banner.querySelector('.section-container');
+      container.classList.remove('p-lg-4');
+      container.classList.add('p-4');
+      var row = banner.querySelector('.bootstrap-row');
+      row.classList.add('appointment-callout-row');
+      Array.from(row.children).forEach(function (column, index) {
+        Array.from(column.classList).forEach(function (name) {
+          if (/^col-/.test(name) || name === 'pe-lg-5') column.classList.remove(name);
+        });
+        column.classList.add('col-12', index === 0 ? 'col-lg' : 'col-lg-auto');
+        if (index === 1) column.classList.add('appointment-callout-action');
+      });
+    });
 
     // Paint panels inside the full-width column; keep native gutters on inner rows.
     function containPanel(selector, spacing) {
