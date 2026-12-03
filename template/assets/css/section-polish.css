@@ -170,7 +170,7 @@
 }
 #section-90 header :is(span, h2) { margin: 0; }
 #section-90 .body-section-90-grid :is(.body-section-90-card, .body-section-90-more) {
-  height: 192px !important;
+  height: 216px !important;
 }
 #section-90 .body-section-90-card:is(:hover, :focus-visible) { transform: none; }
 #section-90 .body-section-90-card strong { inset: 24px 24px auto; }
@@ -186,8 +186,8 @@
 #section-90 .body-section-90-grid b {
   right: 24px;
   bottom: 24px;
-  width: 32px;
-  height: 32px;
+  width: 56px;
+  height: 56px;
   border-radius: 0;
 }
 @layer section-control-placement {
