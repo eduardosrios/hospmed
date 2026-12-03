@@ -395,6 +395,75 @@
   #section-180 .bootstrap-col-2836 { --portrait-angle: -60deg; }
   #section-180 .bootstrap-col-2837 { --portrait-angle: 60deg; }
 }
+@media (max-width: 991.98px) {
+  #section-180 .body-section-180-people {
+    height: auto;
+    flex-wrap: nowrap;
+    padding: 24px 0;
+    overflow: clip;
+  }
+  #section-180 .body-section-180-people > .bootstrap-cell {
+    flex: 0 0 20%;
+    width: 20%;
+    padding-inline: 0;
+  }
+  #section-180 .body-section-180-people .bootstrap-cell img {
+    display: block;
+    width: 86%;
+    height: auto;
+    aspect-ratio: 5 / 6;
+    margin: 0 auto;
+  }
+  #section-180 .body-section-180-people :is(.bootstrap-col-2831, .bootstrap-col-2835) {
+    margin-top: clamp(28px, 5vw, 48px);
+  }
+  #section-180 .body-section-180-people :is(.bootstrap-col-2832, .bootstrap-col-2834) {
+    margin-top: clamp(12px, 2vw, 20px);
+  }
+}
+/* Repeat the portraits' blue edge in the four care metrics. */
+#section-180 .body-section-180-stats {
+  max-width: 1056px;
+  margin: clamp(16px, 3vw, 40px) auto 0;
+  padding: 0 0 clamp(36px, 5vw, 64px);
+}
+#section-180 .body-section-180-stats .column-inner { height: 100%; }
+#section-180 .body-section-180-stats .column-inner > span {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  height: 100%;
+  min-height: 124px;
+  padding: clamp(12px, 2vw, 24px);
+  border: 1px solid #e3e9ea;
+  border-left: 4px solid #168fc4;
+  background-color: #fff;
+  color: #526476;
+  text-align: left;
+}
+#section-180 .body-section-180-stats b {
+  color: #12223a;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+@layer text-rhythm {
+  #section-180 .body-section-180-stats b {
+    font-size: clamp(32px, 4vw, 48px) !important;
+    line-height: 1.05 !important;
+  }
+  #section-180 .body-section-180-stats span { line-height: 1.4 !important; }
+}
+@layer section-control-placement {
+  @media (max-width: 991.98px) {
+    #section-180.has-reference-controls[data-reference-controls] > .reference-controls {
+      position: relative !important;
+      inset: auto !important;
+      display: flex !important;
+      margin: 0 24px 24px auto !important;
+      transform: none !important;
+    }
+  }
+}
 /* Circular journey cards with alternating blue semicircle borders. */
 #section-164 .body-section-164-journey {
   isolation: isolate;
