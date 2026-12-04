@@ -228,9 +228,8 @@
 
 (function () {
   'use strict';
-  function initializeDepartments() {
-    var section = document.getElementById('section-153');
-    var viewport = section && section.querySelector('.body-section-153-viewport');
+  function initializeDepartments(section) {
+    var viewport = section.querySelector('.body-section-153-viewport');
     var track = viewport && viewport.querySelector('.body-section-153-track');
     if (!track || track.classList.contains('is-carousel-ready')) return;
     var originals = Array.from(track.children);
@@ -393,9 +392,13 @@
     new ResizeObserver(resize).observe(viewport);
     resize();
   }
-  if (window.jQuery) window.jQuery(initializeDepartments);
-  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeDepartments, { once: true });
-  else initializeDepartments();
+  function initializeDepartmentCarousels() {
+    document.querySelectorAll('#section-153, #section-153b').forEach(initializeDepartments);
+  }
+
+  if (window.jQuery) window.jQuery(initializeDepartmentCarousels);
+  else if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeDepartmentCarousels, { once: true });
+  else initializeDepartmentCarousels();
 })();
 
 (function () {

@@ -1682,7 +1682,7 @@
   border-radius: 50%;
 }
 
-#section-153 .department-card-icon {
+:is(#section-153, #section-153b) .department-card-icon {
   width: 32px;
   height: 32px;
   flex-shrink: 0;
@@ -1691,53 +1691,53 @@
   opacity: 1;
 }
 
-#section-153 .body-section-153-viewport {
+:is(#section-153, #section-153b) .body-section-153-viewport {
   width: 100vw;
   max-width: none;
   margin-inline: calc(50% - 50vw);
 }
-#section-153 .body-section-153-track.is-carousel-ready {
+:is(#section-153, #section-153b) .body-section-153-track.is-carousel-ready {
   width: max-content;
   max-width: none;
   margin-inline: 0;
   flex-wrap: nowrap;
   transition: transform .6s ease-in-out;
 }
-#section-153 .is-carousel-ready > .bootstrap-cell {
+:is(#section-153, #section-153b) .is-carousel-ready > .bootstrap-cell {
   flex: 0 0 var(--department-slot-width);
   width: var(--department-slot-width);
   max-width: none;
 }
-#section-153 .is-carousel-ready > .bootstrap-cell > .column-inner {
+:is(#section-153, #section-153b) .is-carousel-ready > .bootstrap-cell > .column-inner {
   width: var(--department-card-width);
 }
-#section-153 .is-carousel-ready a { background: transparent; }
-#section-153 .is-carousel-ready a > img { opacity: 1; }
-#section-153 .is-carousel-ready a::before,
-#section-153 .is-carousel-ready a::after {
+:is(#section-153, #section-153b) .is-carousel-ready a { background: transparent; }
+:is(#section-153, #section-153b) .is-carousel-ready a > img { opacity: 1; }
+:is(#section-153, #section-153b) .is-carousel-ready a::before,
+:is(#section-153, #section-153b) .is-carousel-ready a::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
 }
-#section-153 .is-carousel-ready a::before {
+:is(#section-153, #section-153b) .is-carousel-ready a::before {
   background: #168FC4;
   opacity: 0;
   transition: opacity .3s ease;
 }
-#section-153 .is-carousel-ready a::after {
+:is(#section-153, #section-153b) .is-carousel-ready a::after {
   background: linear-gradient(to top, rgba(3, 16, 40, .82), rgba(3, 16, 40, .18) 60%, transparent);
 }
-#section-153 .is-carousel-ready .department-card-content { z-index: 2; }
-#section-153 .department-card-content {
+:is(#section-153, #section-153b) .is-carousel-ready .department-card-content { z-index: 2; }
+:is(#section-153, #section-153b) .department-card-content {
   gap: 0 !important;
 }
-#section-153 .department-card-content > strong {
+:is(#section-153, #section-153b) .department-card-content > strong {
   margin: var(--bs-gutter-y, 1.5rem) 0 .5rem;
 }
-#section-153 .department-card-content > small { margin: 0; }
-#section-153 .is-carousel-ready .department-card-description {
+:is(#section-153, #section-153b) .department-card-content > small { margin: 0; }
+:is(#section-153, #section-153b) .is-carousel-ready .department-card-description {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 1;
@@ -1746,15 +1746,28 @@
   line-height: 1.8;
   transition: max-height .3s ease;
 }
-#section-153 .is-carousel-ready a:is(:hover, :focus-visible)::before { opacity: .45; }
-#section-153 .is-carousel-ready a:is(:hover, :focus-visible) .department-card-description {
+:is(#section-153, #section-153b) .is-carousel-ready a:is(:hover, :focus-visible)::before { opacity: .45; }
+:is(#section-153, #section-153b) .is-carousel-ready a:is(:hover, :focus-visible) .department-card-description {
   -webkit-line-clamp: 3;
   max-height: 5.4em;
 }
-#section-153 .is-carousel-ready a.is-description-collapsing .department-card-description {
+:is(#section-153, #section-153b) .is-carousel-ready a.is-description-collapsing .department-card-description {
   -webkit-line-clamp: 3;
 }
-#section-153 .body-section-153-track.is-resetting { transition: none; }
+:is(#section-153, #section-153b) .body-section-153-track.is-resetting { transition: none; }
+
+#section-153b .body-section-153-track { --bs-gutter-x: 0; }
+#section-153b .body-section-153-track a {
+  --chamfer: clamp(12px, 3vw, 40px);
+  --chamfer-far-edge: calc(100% - var(--chamfer));
+  border-radius: 0;
+  clip-path: polygon(
+    var(--chamfer) 0, var(--chamfer-far-edge) 0,
+    100% var(--chamfer), 100% var(--chamfer-far-edge),
+    var(--chamfer-far-edge) 100%, var(--chamfer) 100%,
+    0 var(--chamfer-far-edge), 0 var(--chamfer)
+  );
+}
 
 #section-134 nav a {
   box-sizing: border-box;

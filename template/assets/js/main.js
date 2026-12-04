@@ -1,22 +1,28 @@
 (function ($) {
   'use strict';
 
-  // Build the department variant before carousel and section controls initialize.
-  (function addDepartmentVariant() {
-    var original = document.getElementById('section-62c');
-    if (!original || document.getElementById('section-62e')) return;
+  // Build department variants before carousel and section controls initialize.
+  function addDepartmentVariant(sourceId, variantId) {
+    var original = document.getElementById(sourceId);
+    if (!original || document.getElementById(variantId)) return;
 
     var variant = original.cloneNode(true);
-    variant.classList.replace('body-section-62c', 'body-section-62e');
+    var sourceIdPattern = new RegExp('\\b' + sourceId + '\\b', 'g');
     var elements = [variant].concat(Array.from(variant.querySelectorAll('[id], [aria-labelledby], [aria-controls]')));
     elements.forEach(function (element) {
       ['id', 'aria-labelledby', 'aria-controls'].forEach(function (attribute) {
         var value = element.getAttribute(attribute);
-        if (value) element.setAttribute(attribute, value.replace(/\bsection-62c\b/g, 'section-62e'));
+        if (value) element.setAttribute(attribute, value.replace(sourceIdPattern, variantId));
       });
     });
     original.after(variant);
-  })();
+    return variant;
+  }
+
+  var departmentPanelVariant = addDepartmentVariant('section-62c', 'section-62e');
+  if (departmentPanelVariant) departmentPanelVariant.classList.replace('body-section-62c', 'body-section-62e');
+  var departmentCarouselVariant = addDepartmentVariant('section-153', 'section-153b');
+  if (departmentCarouselVariant) departmentCarouselVariant.setAttribute('data-reference-section', 'section-153');
 
   $(function () {
     $('#section-155 .body-section-155-feedback > span').remove();
