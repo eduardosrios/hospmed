@@ -1,6 +1,15 @@
 (function ($) {
   'use strict';
   $(function () {
+    document.querySelectorAll('#section-206 article > i').forEach(function (icon) {
+      var image = document.createElement('img');
+      image.src = 'assets/images/flaticon-844341.png';
+      image.alt = '';
+      image.width = 32;
+      image.height = 32;
+      icon.replaceWith(image);
+    });
+
     var primaryArrowLinks = [
       '#section-31 header a[href="#medical-team"]:not(.hospmed-btn)',
       '#section-126b .body-section-126-copy > a[href="#services"]:not(.hospmed-btn)'

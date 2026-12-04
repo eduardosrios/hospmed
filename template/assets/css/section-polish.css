@@ -1756,6 +1756,32 @@
 }
 :is(#section-153, #section-153b) .body-section-153-track.is-resetting { transition: none; }
 
+#section-206 article > img {
+  object-fit: contain;
+  margin-inline: 3px 15px;
+  vertical-align: -6px;
+}
+
+#section-206 article > a {
+  position: relative;
+  display: inline-block;
+  padding-inline-start: 22px;
+  color: #111;
+  text-decoration: underline dotted 1px;
+  text-underline-offset: 5px;
+}
+
+#section-206 article > a::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  width: 5px;
+  height: 5px;
+  transform: translateY(-50%);
+  background: currentColor;
+}
+
 #section-153b .body-section-153-track { --bs-gutter-x: 0; }
 #section-153b .body-section-153-track a {
   --chamfer: clamp(12px, 3vw, 40px);
