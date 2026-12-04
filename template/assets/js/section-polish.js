@@ -10,6 +10,20 @@
       icon.replaceWith(image);
     });
 
+    var appointmentsAction = document.querySelector('#section-208 .body-section-208-info [data-button-href="#appointment"]');
+    var timetableAction = document.querySelector('#section-208 .body-section-208-info [data-button-href="#medical-team"]');
+    if (appointmentsAction && timetableAction) {
+      var appointments = appointmentsAction.closest('article');
+      var timetable = timetableAction.closest('article');
+
+      if (timetable.compareDocumentPosition(appointments) & Node.DOCUMENT_POSITION_FOLLOWING) {
+        var appointmentColumn = appointments.parentElement;
+        timetable.replaceWith(appointments);
+        appointmentColumn.append(timetable);
+      }
+      appointmentsAction.classList.remove('hospmed-btn--outline');
+    }
+
     var primaryArrowLinks = [
       '#section-31 header a[href="#medical-team"]:not(.hospmed-btn)',
       '#section-126b .body-section-126-copy > a[href="#services"]:not(.hospmed-btn)'
