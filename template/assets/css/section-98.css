@@ -45,9 +45,36 @@
   }
 }
 
-@media (min-width: 992px) and (max-width: 1399.98px) {
+@media (min-width: 992px) {
+  #section-98 .body-section-98-people {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, 184px);
+    justify-content: space-between;
+    gap: 24px;
+    margin-inline: 0;
+    max-height: none;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
   #section-98 .body-section-98-people > .bootstrap-cell {
-    flex-basis: 25%;
-    width: 25%;
+    width: 184px;
+    max-width: 184px;
+    margin: 0;
+    padding: 0;
+  }
+
+  #section-98 .specialty-orb {
+    width: 184px;
+    height: 184px;
+  }
+
+  @layer section-control-placement {
+    #section-98.has-reference-controls[data-reference-controls] > .reference-controls {
+      inset: 168px 16px auto auto !important;
+      grid-template-columns: repeat(5, 48px) !important;
+      transform: none !important;
+    }
   }
 }
