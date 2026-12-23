@@ -1,0 +1,53 @@
+#section-98 .specialty-orb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #1185c0;
+  color: #fff;
+  box-shadow: 12px 18px 28px rgb(0 0 0 / .16);
+}
+
+#section-98 .specialty-orb svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+  font-family: Manrope, sans-serif;
+}
+
+#section-98 .specialty-orb__arc {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--specialty-arc-stroke, 5px);
+}
+
+#section-98 .specialty-orb__initials {
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+#section-98 .specialty-orb__name,
+#section-98 .specialty-orb__name textPath {
+  font-weight: 600;
+  letter-spacing: 1.2px;
+}
+
+@layer text-rhythm {
+  #section-98 :is(.specialty-orb__initials, .specialty-orb__initials tspan) {
+    font-size: var(--specialty-initial-size, 70px) !important;
+    line-height: 1 !important;
+  }
+
+  #section-98 :is(.specialty-orb__name, .specialty-orb__name textPath) {
+    font-size: 16px !important;
+    line-height: 1 !important;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  #section-98 .body-section-98-people > .bootstrap-cell {
+    flex-basis: 25%;
+    width: 25%;
+  }
+}
