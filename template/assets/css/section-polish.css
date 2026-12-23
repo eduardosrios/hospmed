@@ -858,7 +858,7 @@
   --text-h3: clamp(20px, 1.6vw, 24px);
 }
 
-#section-158 { background: #168FC4; color: #fff; }
+#section-158 { background: #174178; color: #fff; }
 #section-158 h2,
 #section-158 .body-section-158-list strong,
 #section-158 .body-section-158-list span,
@@ -913,7 +913,7 @@
   height: 48px;
   border-radius: 40px;
   background: #fff;
-  color: #168FC4;
+  color: #174178;
   font-size: 16px;
   font-weight: 700;
 }
