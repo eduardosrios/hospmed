@@ -28,12 +28,18 @@ document.querySelectorAll('#section-126b, #section-126c').forEach(section => {
 
     if (active !== null) {
       centerX = card.left + card.width / 2;
-      if (active === 3 && section.id !== 'section-126c') {
+      if (section.id === 'section-126c' && (active === 0 || active === 3)) {
+        // Shift these hover positions 15 degrees around the photo's perimeter.
+        const angle = (active === 0 ? 210 : 30) * Math.PI / 180;
+        const radius = card.width * .4484;
+        centerX += Math.cos(angle) * radius;
+        centerY += Math.sin(angle) * radius;
+      } else if (active === 3) {
         // Half the existing asterisk mask remains outside the round photo.
         centerX += card.width * .43698;
       } else {
         const diagonal = card.width * .4484 / Math.SQRT2;
-        const direction = active === 1 || active === 3 ? 1 : -1;
+        const direction = active === 1 ? 1 : -1;
         centerX += direction * diagonal;
         centerY += direction * diagonal;
       }
