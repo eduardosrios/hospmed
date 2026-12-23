@@ -10,5 +10,14 @@
       min-height: var(--story-departments-button-height) !important;
       border-radius: 8px !important;
     }
+
+    #section-101 .section-101-departments-footer .hospmed-btn > .hospmed-btn__icon {
+      flex-basis: 40px !important;
+      width: 40px !important;
+      height: 40px !important;
+      min-width: 40px !important;
+      min-height: 40px !important;
+      border-radius: 8px !important;
+    }
   }
 }
