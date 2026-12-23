@@ -41,7 +41,12 @@
       });
       let radius = labelOuterRadius - (labelSweep ? 16 : 4);
       for (let pass = 0; pass < 4; pass++) {
-        labelPath.setAttribute('d', arcPath(radius, labelStart, labelEnd, labelSweep));
+        const direction = labelSweep ? 1 : -1;
+        const middle = labelStart + direction * 90;
+        const angle = Math.max(180, (label.getComputedTextLength() + 16) / radius * 180 / Math.PI);
+        const startPoint = point(radius, middle - direction * angle / 2);
+        const endPoint = point(radius, middle + direction * angle / 2);
+        labelPath.setAttribute('d', `M ${startPoint} A ${radius} ${radius} 0 ${angle > 180 ? 1 : 0} ${labelSweep} ${endPoint}`);
         let outerRadius = 0;
         for (let index = 0; index < label.getNumberOfChars(); index++) {
           const box = label.getExtentOfChar(index);

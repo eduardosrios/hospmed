@@ -17,9 +17,7 @@
 }
 
 #section-98 .specialty-orb__arc {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: var(--specialty-arc-stroke, 5px);
+  display: none;
 }
 
 #section-98 .specialty-orb__initials {
@@ -30,7 +28,14 @@
 #section-98 .specialty-orb__name,
 #section-98 .specialty-orb__name textPath {
   font-weight: 600;
-  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+#section-98 .hospmed-btn,
+#section-98 .hospmed-btn__label {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 @layer text-rhythm {
