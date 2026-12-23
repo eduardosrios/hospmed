@@ -18,7 +18,7 @@
     transform-origin: center;
     transition: rotate 520ms ease-in-out;
     fill: none;
-    stroke: #36D5F0;
+    stroke: #59C6E0;
     stroke-width: var(--hero-zero-badge-arc-width);
     stroke-linecap: square;
     pointer-events: none;
