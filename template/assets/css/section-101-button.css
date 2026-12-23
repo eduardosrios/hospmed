@@ -1,0 +1,14 @@
+/* Keep the centered specialties action at the desktop button size. */
+@media (min-width: 992px) {
+  #section-101 {
+    --story-departments-button-height: 60px !important;
+  }
+
+  @layer shared-action-buttons {
+    #section-101 .section-101-departments-footer .hospmed-btn {
+      height: var(--story-departments-button-height) !important;
+      min-height: var(--story-departments-button-height) !important;
+      border-radius: 8px !important;
+    }
+  }
+}
