@@ -1,0 +1,37 @@
+#section-126b .section-126b-asterisk {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  #section-126b .body-section-126-videos {
+    isolation: isolate;
+  }
+
+  #section-126b .body-section-126-videos > .bootstrap-cell {
+    z-index: 1;
+  }
+
+  #section-126b .section-126b-asterisk {
+    position: absolute;
+    z-index: 0;
+    display: block;
+    top: 0;
+    left: 0;
+    width: var(--video-circle-size);
+    aspect-ratio: 1;
+    margin: 0;
+    background: #fff;
+    mask: url("../images/hero-zero-mitsu-mask.png?v=8704365") center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  #section-126b .section-126b-asterisk.is-ready {
+    transition: transform 750ms ease-in-out;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #section-126b .section-126b-asterisk.is-ready {
+    transition: none;
+  }
+}
