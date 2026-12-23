@@ -1,7 +1,6 @@
 'use strict';
 
-(() => {
-  const section = document.getElementById('section-126b');
+document.querySelectorAll('#section-126b, #section-126c').forEach(section => {
   const videos = section && section.querySelector('.body-section-126-videos');
   if (!videos) return;
   const links = [...videos.querySelectorAll(':scope > .bootstrap-cell a')];
@@ -70,4 +69,4 @@
   window.addEventListener('resize', positionBadge, {passive: true});
   if (document.fonts) document.fonts.ready.then(positionBadge);
   if ('ResizeObserver' in window) new ResizeObserver(positionBadge).observe(videos);
-})();
+});

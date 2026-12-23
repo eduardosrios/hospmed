@@ -1,17 +1,17 @@
-#section-126b .section-126b-asterisk {
+:is(#section-126b, #section-126c) .section-126b-asterisk {
   display: none;
 }
 
 @media (min-width: 992px) {
-  #section-126b .body-section-126-videos {
+  :is(#section-126b, #section-126c) .body-section-126-videos {
     isolation: isolate;
   }
 
-  #section-126b .body-section-126-videos > .bootstrap-cell {
+  :is(#section-126b, #section-126c) .body-section-126-videos > .bootstrap-cell {
     z-index: 1;
   }
 
-  #section-126b .section-126b-asterisk {
+  :is(#section-126b, #section-126c) .section-126b-asterisk {
     position: absolute;
     z-index: 0;
     display: block;
@@ -25,13 +25,31 @@
     pointer-events: none;
   }
 
-  #section-126b .section-126b-asterisk.is-ready {
-    transition: transform 750ms ease-in-out;
+  :is(#section-126b, #section-126c) .section-126b-asterisk.is-ready {
+    transition: transform 750ms ease-in-out !important;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #section-126b .section-126b-asterisk.is-ready {
-    transition: none;
-  }
+
+#section-126c {
+  background: var(--hospmed-blue);
+  color: #fff;
+}
+
+#section-126c h2,
+#section-126c .body-section-126-copy p,
+#section-126c .body-section-126-videos span {
+  color: #fff;
+}
+
+#section-126c .video-circle-label {
+  fill: #fff;
+}
+
+#section-126c .body-section-126-videos .fa-youtube-shorts {
+  color: var(--hospmed-blue);
+}
+
+#section-126c .section-126b-asterisk {
+  background: #195b8d;
 }
