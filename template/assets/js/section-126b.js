@@ -28,12 +28,12 @@ document.querySelectorAll('#section-126b, #section-126c').forEach(section => {
 
     if (active !== null) {
       centerX = card.left + card.width / 2;
-      if (active === 3) {
+      if (active === 3 && section.id !== 'section-126c') {
         // Half the existing asterisk mask remains outside the round photo.
         centerX += card.width * .43698;
       } else {
         const diagonal = card.width * .4484 / Math.SQRT2;
-        const direction = active === 1 ? 1 : -1;
+        const direction = active === 1 || active === 3 ? 1 : -1;
         centerX += direction * diagonal;
         centerY += direction * diagonal;
       }
