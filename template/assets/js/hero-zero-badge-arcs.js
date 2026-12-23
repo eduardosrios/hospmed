@@ -14,10 +14,11 @@
     arc.setAttribute('focusable', 'false');
 
     const path = document.createElementNS(svgNamespace, 'path');
-    path.setAttribute('d', 'M 6.272 139.57 A 104 104 0 0 0 201.728 139.57');
+    path.setAttribute('d', 'M 0 104 A 104 104 0 0 0 208 104');
     path.setAttribute('vector-effect', 'non-scaling-stroke');
     arc.appendChild(path);
-    badge.appendChild(arc);
+    // Keep the overlapping count circle above the arc.
+    badge.prepend(arc);
 
     function moveArc(event) {
       if (!desktop.matches || event.pointerType === 'touch') return;
