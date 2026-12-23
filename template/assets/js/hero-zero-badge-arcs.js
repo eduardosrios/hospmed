@@ -14,7 +14,7 @@
     arc.setAttribute('focusable', 'false');
 
     const path = document.createElementNS(svgNamespace, 'path');
-    path.setAttribute('d', 'M 0 104 A 104 104 0 0 0 208 104');
+    path.setAttribute('d', 'M 0.396 94.936 A 104 104 0 1 0 207.604 94.936');
     path.setAttribute('vector-effect', 'non-scaling-stroke');
     arc.appendChild(path);
     // Keep the overlapping count circle above the arc.
