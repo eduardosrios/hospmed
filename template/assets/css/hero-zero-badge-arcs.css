@@ -3,6 +3,11 @@
 }
 
 @media (min-width: 992px) {
+  #hero-0 .hero-zero-forward-group:has(> :hover) > .hero-zero-forward:hover,
+  #hero-0 .hero-zero-forward-group:not(:has(> :hover)) > .hero-zero-forward:focus-visible {
+    z-index: 2;
+  }
+
   #hero-0 .hero-zero-forward > .hero-zero-badge-arc {
     --hero-zero-badge-arc-width: 12px;
     /* Slight overlap joins the two antialiased circular edges. */
