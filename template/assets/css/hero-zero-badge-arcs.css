@@ -1,0 +1,26 @@
+#hero-0 .hero-zero-forward > .hero-zero-badge-arc {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  #hero-0 .hero-zero-forward > .hero-zero-badge-arc {
+    --hero-zero-badge-arc-width: 8px;
+    /* Slight overlap joins the two antialiased circular edges. */
+    --hero-zero-badge-arc-outset: calc(2px + var(--hero-zero-badge-arc-width) / 2 - 1.5px);
+    position: absolute;
+    inset: calc(-1 * var(--hero-zero-badge-arc-outset)) auto auto calc(-1 * var(--hero-zero-badge-arc-outset));
+    display: block;
+    width: calc(100% + 2 * var(--hero-zero-badge-arc-outset));
+    height: auto;
+    overflow: visible;
+    rotate: 0deg;
+    transform: none;
+    transform-origin: center;
+    transition: rotate 520ms ease-in-out;
+    fill: none;
+    stroke: #36D5F0;
+    stroke-width: var(--hero-zero-badge-arc-width);
+    stroke-linecap: square;
+    pointer-events: none;
+  }
+}
