@@ -2330,3 +2330,21 @@
     }
   }
 }
+
+@media (min-width: 992px) {
+  #section-101 .section-101-departments-description .bootstrap-col-1580 {
+    position: relative;
+  }
+
+  #section-101 .section-101-departments-description .bootstrap-col-1580::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: calc(100% + 24px);
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: url("../images/e17-doctor-portrait.webp") center / cover no-repeat;
+    pointer-events: none;
+  }
+}
