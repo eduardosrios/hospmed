@@ -2321,3 +2321,12 @@
     height: 100%;
   }
 }
+
+@layer text-rhythm {
+  @media (min-width: 992px) {
+    #hero-0 .hero-zero-intro p,
+    #section-101 .section-101-departments-description p {
+      font-size: 18px !important;
+    }
+  }
+}
