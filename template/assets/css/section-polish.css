@@ -2357,3 +2357,15 @@
     margin: 0;
   }
 }
+
+@media (min-width: 992px) {
+  #section-208.quiz-invite-208 form {
+    gap: 20px;
+  }
+
+  #section-208.quiz-invite-208 .quiz-invite-208-email-icon {
+    flex-basis: 28px;
+    width: 28px;
+    height: 28px;
+  }
+}
