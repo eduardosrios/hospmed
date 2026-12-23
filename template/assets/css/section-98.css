@@ -29,7 +29,7 @@
 #section-98 .specialty-orb__name textPath {
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.25em;
 }
 
 #section-98 .hospmed-btn,
@@ -45,7 +45,7 @@
   }
 
   #section-98 :is(.specialty-orb__name, .specialty-orb__name textPath) {
-    font-size: 16px !important;
+    font-size: 15px !important;
     line-height: 1 !important;
   }
 }
