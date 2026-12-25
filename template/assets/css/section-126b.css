@@ -3,6 +3,15 @@
 }
 
 @media (min-width: 992px) {
+  #section-126c {
+    padding-bottom: 32px;
+  }
+
+  #section-126c .body-section-126-videos {
+    /* Compensate for the existing upward transform in the document flow. */
+    margin-bottom: -60px;
+  }
+
   :is(#section-126b, #section-126c) .body-section-126-videos {
     isolation: isolate;
   }
