@@ -72,6 +72,19 @@
 }
 
 @media (min-width: 992px) {
+  :is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel__button {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 24px;
+    grid-template-rows: minmax(0, 1fr) 80px;
+    align-items: center;
+    row-gap: 0;
+    padding-block: 0;
+  }
+
+  :is(#footer-care-accordion, #footer-f1c-accordion) :is(.footer-care-panel__title, .footer-care-panel__arrow) {
+    grid-row: 2;
+  }
+
   :is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel:not(:has([aria-expanded="true"])) {
     /* Include the transparent 12px border so the visible inner corners stay 8px. */
     border-top-left-radius: 20px 8px;
