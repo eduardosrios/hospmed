@@ -1,5 +1,11 @@
 /* Service control corners and accent details on the care media panel. */
 @media (min-width: 992px) {
+  #new-every-step .body-section-157__preview > span {
+    width: 40px;
+    height: 40px;
+    background: var(--hospmed-accent);
+  }
+
   #section-74cz .body-section-74__cta > i {
     width: 40px !important;
     height: 40px !important;
