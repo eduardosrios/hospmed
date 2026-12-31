@@ -963,7 +963,7 @@
 }
 #section-158 .body-section-158-portrait > .column-inner {
   height: 100%;
-  border-left: 12px solid #fff;
+  border-left: 12px solid var(--hospmed-accent);
 }
 #section-158 .body-section-158-portrait img {
   position: static;
