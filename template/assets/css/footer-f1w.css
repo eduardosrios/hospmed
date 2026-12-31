@@ -108,6 +108,37 @@
   flex-shrink: 0;
 }
 
+#footer-f1w .hospmed-footer__contact-icon {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  #footer-f1w .hospmed-footer__contact .container > .d-flex {
+    justify-content: flex-start !important;
+  }
+
+  #footer-f1w .hospmed-footer__contact :is(address, a) {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  #footer-f1w .hospmed-footer__contact a {
+    order: -1;
+  }
+
+  #footer-f1w .hospmed-footer__contact-icon {
+    display: grid;
+    place-items: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #fff;
+    color: #174178;
+  }
+}
+
 #footer-f1w .hospmed-footer__bottom {
   padding-block: 24px;
 }
