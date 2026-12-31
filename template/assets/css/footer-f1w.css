@@ -113,6 +113,11 @@
 }
 
 @media (min-width: 992px) {
+  #footer-f1c-accordion {
+    /* A closed panel centers its label at 40px; column headings center at 18px. */
+    translate: 0 -22px;
+  }
+
   #footer-f1w .hospmed-footer__contact .container > .d-flex {
     justify-content: flex-start !important;
   }
@@ -184,7 +189,7 @@
     }
 
     #footer-f1c-links.has-reference-controls > .reference-controls {
-      inset: 24px 16px auto auto !important;
+      inset: 2px 16px auto auto !important;
       grid-template-columns: repeat(3, 48px) !important;
       transform: none !important;
     }
