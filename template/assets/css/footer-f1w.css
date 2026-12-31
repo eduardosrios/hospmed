@@ -124,7 +124,7 @@
 
 @layer text-rhythm {
   @media (min-width: 992px) {
-    #footer-f1w #footer-f1c-links :is(nav p, nav a, .footer-care-panel__title) {
+    #footer-f1w #footer-f1c-links :is(nav p, .footer-care-panel__title) {
       font-size: 20px !important;
     }
   }
