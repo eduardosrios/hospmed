@@ -1,0 +1,177 @@
+/* Five-column footer and two full-width lower bands. */
+#footer-f1w {
+  position: relative;
+  background: #174178;
+  color: #fff;
+  font: 400 16px / 1.8 Manrope, sans-serif;
+  letter-spacing: .02em;
+}
+
+#footer-f1w :is(a, small, address) {
+  color: #fff;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+#footer-f1w a {
+  text-decoration: none;
+}
+
+#footer-f1w a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+
+#footer-f1w :is(a, button):focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+#footer-f1w :is(.hospmed-footer__links, .hospmed-footer__bottom) {
+  position: relative;
+}
+
+#footer-f1w .hospmed-footer__links {
+  padding-block: 90px;
+}
+
+#footer-f1w :is(.hospmed-footer__grid, .hospmed-footer__meta) {
+  --bs-gutter-y: 0;
+  margin-block: 0;
+}
+
+#footer-f1w .hospmed-footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  width: max-content;
+  max-width: 100%;
+}
+
+#footer-f1w .hospmed-footer__brand > i {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  font-size: 46px;
+}
+
+#footer-f1w .hospmed-footer__brand > span {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+#footer-f1w .hospmed-footer__copy {
+  max-width: 340px;
+  margin: 24px 0;
+  font: inherit;
+}
+
+#footer-f1w .hospmed-footer__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  min-height: 56px;
+  padding: 0 16px 0 24px;
+  border: 0;
+  border-radius: 0;
+  background: var(--hospmed-accent);
+  color: #fff;
+  font: 600 16px / 1.25 Manrope, sans-serif;
+  letter-spacing: normal;
+}
+
+#footer-f1w .hospmed-footer__action > span {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: #fff;
+  color: #174178;
+}
+
+#footer-f1w .hospmed-footer__action:hover {
+  background: #fff;
+  color: #174178;
+}
+
+#footer-f1w .hospmed-footer__links nav {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+#footer-f1w .hospmed-footer__links nav p {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: .02em;
+}
+
+#footer-f1w .hospmed-footer__contact {
+  padding-block: 24px;
+  border-block: 1px solid rgb(255 255 255 / .4);
+}
+
+#footer-f1w address {
+  margin: 0;
+  font-style: normal;
+}
+
+#footer-f1w .hospmed-footer__contact a {
+  flex-shrink: 0;
+}
+
+#footer-f1w .hospmed-footer__bottom {
+  padding-block: 24px;
+}
+
+#footer-f1w .hospmed-footer__social {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+}
+
+#footer-f1w .hospmed-footer__social i {
+  font-size: 18px;
+}
+
+@layer text-rhythm {
+  #footer-f1w .hospmed-footer__brand > span {
+    font-size: 32px !important;
+    line-height: 1.2 !important;
+    letter-spacing: .03em !important;
+  }
+
+  #footer-f1w .hospmed-footer__links nav p {
+    font-size: 17px !important;
+    line-height: 1.8 !important;
+    letter-spacing: .02em !important;
+  }
+
+  #footer-f1w .hospmed-footer__action {
+    line-height: 1.25 !important;
+  }
+}
+
+@layer section-control-placement {
+  @media (min-width: 992px) {
+    #footer-f1w.has-reference-controls > .reference-controls {
+      inset: 56px 16px auto auto !important;
+    }
+
+    #footer-f1w-bottom.has-reference-controls > .reference-controls {
+      inset: 50% 50% auto auto !important;
+      grid-template-columns: repeat(3, 48px) !important;
+      transform: translate(50%, -50%) !important;
+    }
+  }
+}
