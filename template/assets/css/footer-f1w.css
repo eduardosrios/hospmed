@@ -41,31 +41,6 @@
   margin-block: 0;
 }
 
-#footer-f1w .hospmed-footer__brand {
-  display: flex;
-  align-items: center;
-  gap: 21px;
-  width: max-content;
-  max-width: 100%;
-}
-
-#footer-f1w .hospmed-footer__brand > i {
-  display: grid;
-  place-items: center;
-  flex: 0 0 46px;
-  width: 46px;
-  height: 46px;
-  font-size: 46px;
-}
-
-#footer-f1w .hospmed-footer__brand > span {
-  font-size: 32px;
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: .03em;
-  text-transform: uppercase;
-}
-
 #footer-f1w .hospmed-footer__copy {
   max-width: 340px;
   margin: 24px 0;
@@ -148,12 +123,6 @@
 }
 
 @layer text-rhythm {
-  #footer-f1w .hospmed-footer__brand > span {
-    font-size: 32px !important;
-    line-height: 1.2 !important;
-    letter-spacing: .03em !important;
-  }
-
   #footer-f1w .hospmed-footer__links nav p {
     font-size: 17px !important;
     line-height: 1.8 !important;

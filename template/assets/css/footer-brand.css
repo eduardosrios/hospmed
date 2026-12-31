@@ -1,0 +1,30 @@
+/* Use the header wordmark proportions throughout the footer variations. */
+:is(.footer-section-brand, .footer-section-2-brand, #footer-f1w .hospmed-footer__brand) {
+  display: flex;
+  align-items: center;
+  gap: .4em;
+  width: max-content;
+  max-width: 100%;
+  color: #fff;
+  font: 500 clamp(20px, 1.55vw, 33px) / 1 var(--bs-font-sans-serif);
+  letter-spacing: .17em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+:is(.footer-section-brand, .footer-section-2-brand, #footer-f1w .hospmed-footer__brand) > i {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1.25em;
+  height: auto;
+  letter-spacing: 0;
+}
+
+@layer text-rhythm {
+  :is(.footer-section-brand, .footer-section-2-brand, #footer-f1w .hospmed-footer__brand),
+  :is(.footer-section-brand, .footer-section-2-brand, #footer-f1w .hospmed-footer__brand) > i {
+    font-size: clamp(20px, 1.55vw, 33px) !important;
+    line-height: 1 !important;
+  }
+}
