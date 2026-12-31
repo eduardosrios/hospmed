@@ -1,0 +1,6 @@
+/* Keep desktop navigation links evenly spaced in regular and sticky headers. */
+@media (min-width: 992px) {
+  #hero-0 .hero-zero-links {
+    column-gap: 36px;
+  }
+}
