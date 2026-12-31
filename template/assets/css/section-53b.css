@@ -6,6 +6,12 @@
 
 :is(#section-53, #section-53b) .body-section-53-image-footer { z-index: 1; }
 
+@media (min-width: 992px) {
+  #section-53b .body-section-53-dark {
+    background: var(--hospmed-ink);
+  }
+}
+
 
 /* Circular appointment action with a calendar icon. */
 #section-53b .body-section-53-book-circle {
