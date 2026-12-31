@@ -25,3 +25,29 @@
 @media (min-width: 576px) {
   .body-section-89-nav button:where(:not(.template-action)) { border-radius: 4px; }
 }
+
+/* Round each department color block and every carousel portrait on desktop. */
+@media (min-width: 992px) {
+  #section-62e .body-section-62-list {
+    border-radius: 8px;
+    background: transparent;
+  }
+
+  #section-62e .body-section-62-list h5 {
+    border-radius: 8px 8px 0 0;
+    background: #fff;
+  }
+
+  #section-62e .body-section-62-list [role="tab"]:nth-child(2),
+  #section-62e .body-section-62-list [role="tab"]:last-child {
+    border-radius: 0 0 8px 8px;
+  }
+
+  #section-62e .body-section-62-list [role="tab"]:nth-child(3) {
+    border-radius: 8px 8px 0 0;
+  }
+
+  #section-62e .department-vertical-slide .body-section-62-portrait {
+    border-radius: 8px;
+  }
+}
