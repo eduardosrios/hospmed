@@ -77,10 +77,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 28px;
-  min-height: 56px;
+  height: 60px;
+  min-height: 60px;
   padding: 0 16px 0 24px;
   border: 0;
-  border-radius: 0;
+  border-radius: 8px;
   background: var(--hospmed-accent);
   color: #fff;
   font: 600 16px / 1.25 Manrope, sans-serif;
@@ -90,8 +91,10 @@
 #footer-f1w .hospmed-footer__action > span {
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   background: #fff;
   color: #174178;
 }

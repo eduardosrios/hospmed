@@ -13,6 +13,7 @@
   flex: none;
   height: 80px;
   overflow: hidden;
+  border-radius: 8px;
   border-left: 12px solid transparent;
   background: #173f74;
   background-clip: padding-box;
