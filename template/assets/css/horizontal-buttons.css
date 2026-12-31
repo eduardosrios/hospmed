@@ -1,0 +1,28 @@
+/* Shared geometry for horizontal calls to action; component colors stay local. */
+@layer horizontal-button-standard {
+  @media (min-width: 992px) {
+    :is(.hospmed-btn:not(.team-circle-action), .hospmed-footer__action, .ag-button--icon-tile, .template-button--action) {
+      height: auto !important;
+      min-height: 60px !important;
+      border-radius: 8px !important;
+    }
+
+    :is(.hospmed-btn:not(.team-circle-action), .ag-button--icon-tile, .template-button--action) > :is(.hospmed-btn__icon, .ag-button__icon, .template-button__icon),
+    .hospmed-footer__action > span {
+      flex: 0 0 40px !important;
+      width: 40px !important;
+      min-width: 40px !important;
+      height: 40px !important;
+      min-height: 40px !important;
+      border-radius: 50% !important;
+    }
+
+    .hospmed-btn--icon-divider:not(.team-circle-action) {
+      padding-right: calc(16px - var(--hospmed-button-border-width)) !important;
+    }
+
+    .hospmed-btn--icon-divider:not(.team-circle-action) > .hospmed-btn__icon {
+      border-left-width: 0 !important;
+    }
+  }
+}
