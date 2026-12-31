@@ -1,0 +1,8 @@
+/* Rounded service controls and the care media panel. */
+@media (min-width: 992px) {
+  #new-relocation-services .body-section-142__card > i,
+  #craft-section-126 article,
+  #craft-section-126 .body-section-126__media a > i {
+    border-radius: 8px !important;
+  }
+}
