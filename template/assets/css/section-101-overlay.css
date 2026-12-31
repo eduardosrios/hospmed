@@ -17,7 +17,7 @@
     background: linear-gradient(to bottom, #D3EBEF, rgb(211 235 239 / 0));
     opacity: 0;
     pointer-events: none;
-    transition: opacity 300ms ease;
+    transition: opacity 800ms ease;
   }
 
   #hero-0:has([data-hero-badge-reveal]:is(:hover, :focus-within, .is-expanded, [data-hero-badge-reveal="open"])) + #section-101 .barbwoo-story-viewport::before {
