@@ -1,6 +1,6 @@
-/* F2 photo panels share one edge and reveal a square photograph when open. */
-#footer-care-accordion {
-  container-type: inline-size;
+/* Compact photo accordions in F2 and the F1c footer variation. */
+:is(#footer-care-accordion, #footer-f1c-accordion) {
+  --footer-panel-open-height: 220px;
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -8,42 +8,42 @@
   overflow: hidden;
 }
 
-#footer-care-accordion .footer-care-panel {
+:is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel {
   position: relative;
   flex: none;
-  height: 88px;
+  height: 80px;
   overflow: hidden;
   background: #173f74;
   transition: height 480ms cubic-bezier(.22, .61, .36, 1);
 }
 
-#footer-care-accordion .footer-care-panel:has([aria-expanded="true"]) {
-  height: 100cqw;
+:is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel:has([aria-expanded="true"]) {
+  height: var(--footer-panel-open-height);
 }
 
-#footer-care-accordion .footer-care-panel--support {
+:is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel--support {
   --panel-photo: url('../images/beauty-treatment-unsplash.jpg');
 }
 
-#footer-care-accordion .footer-care-panel--specialist {
+:is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel--specialist {
   --panel-photo: url('../images/woman-doctor-unsplash.jpg');
 }
 
-#footer-care-accordion .footer-care-panel--diagnostics {
+:is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel--diagnostics {
   --panel-photo: url('../images/blood-test-unsplash.jpg');
 }
 
-#footer-care-accordion .footer-care-panel__photo {
+:is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel__photo {
   position: absolute;
   inset: auto 0 0;
-  height: 100cqw;
+  height: var(--footer-panel-open-height);
   background-image: linear-gradient(0deg, rgba(7, 27, 46, .92), rgba(7, 27, 46, 0) 72%), var(--panel-photo);
   background-position: center;
   background-size: cover;
   pointer-events: none;
 }
 
-#footer-care-accordion .footer-care-panel__button {
+:is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel__button {
   position: relative;
   z-index: 1;
   display: flex;
@@ -53,7 +53,7 @@
   width: 100%;
   height: 100%;
   margin: 0;
-  padding: 20px 24px;
+  padding: 12px 24px;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -62,37 +62,29 @@
   cursor: pointer;
 }
 
-#footer-care-accordion .footer-care-panel__button:focus-visible {
+:is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel__button:focus-visible {
   outline: 3px solid var(--hospmed-accent);
   outline-offset: -3px;
 }
 
-#footer-care-accordion .footer-care-panel__button[aria-expanded="true"] {
-  padding: 30px;
-}
-
-#footer-care-accordion .footer-care-panel__arrow {
+:is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel__arrow {
   display: grid;
   place-items: center;
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  background: #fff;
-  color: #173f74;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 28px;
+  background: transparent;
+  color: #fff;
 }
 
-#footer-care-accordion .footer-care-panel__arrow i {
-  font-size: 19px;
-}
-
-#footer-care-accordion [aria-expanded="true"] .footer-care-panel__arrow {
-  flex-basis: 52px;
-  width: 52px;
-  height: 52px;
+:is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel__arrow svg {
+  display: block;
+  width: 24px;
+  height: 24px;
 }
 
 @layer text-rhythm {
-  #footer-care-accordion .footer-care-panel__title {
+  :is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel__title {
     font-family: "Manrope", sans-serif !important;
     font-size: 24px !important;
     font-weight: 500 !important;
@@ -100,12 +92,8 @@
     letter-spacing: -.025em !important;
     color: #fff !important;
   }
-
-  #footer-care-accordion [aria-expanded="true"] .footer-care-panel__title {
-    font-size: 30px !important;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  #footer-care-accordion .footer-care-panel { transition: none; }
+  :is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel { transition: none; }
 }

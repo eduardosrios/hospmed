@@ -173,5 +173,11 @@
       grid-template-columns: repeat(3, 48px) !important;
       transform: translate(50%, -50%) !important;
     }
+
+    #footer-f1c-links.has-reference-controls > .reference-controls {
+      inset: 24px 16px auto auto !important;
+      grid-template-columns: repeat(3, 48px) !important;
+      transform: none !important;
+    }
   }
 }
