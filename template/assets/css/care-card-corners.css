@@ -1,8 +1,30 @@
 /* Service control corners and accent details on the care media panel. */
 @layer care-accordion-corners {
+  #new-relocation-services .body-section-142__action-icon {
+    display: none !important;
+  }
+
   @media (min-width: 992px) {
     #faq-panel-137b :is(.faq-panel-137__item, .faq-panel-137__question) {
       border-radius: 8px !important;
+    }
+
+    #new-relocation-services .body-section-142__solution {
+      row-gap: 0 !important;
+    }
+
+    #new-relocation-services .body-section-142__solution .template-button {
+      --button-padding: 10px 12px 10px 20px;
+      --button-gap: 16px;
+      margin-top: auto !important;
+      margin-bottom: -10px !important;
+      flex-shrink: 0;
+    }
+
+    #new-relocation-services .body-section-142__action-icon {
+      display: grid !important;
+      align-self: center !important;
+      background: #fff !important;
     }
   }
 }
