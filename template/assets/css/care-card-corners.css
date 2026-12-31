@@ -1,4 +1,12 @@
 /* Service control corners and accent details on the care media panel. */
+@layer care-accordion-corners {
+  @media (min-width: 992px) {
+    #faq-panel-137b :is(.faq-panel-137__item, .faq-panel-137__question) {
+      border-radius: 8px !important;
+    }
+  }
+}
+
 @media (min-width: 992px) {
   #new-every-step .body-section-157__preview > span {
     width: 40px;
