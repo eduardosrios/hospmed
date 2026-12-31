@@ -1,6 +1,12 @@
 /* Shared geometry for horizontal calls to action; component colors stay local. */
 @layer horizontal-button-standard {
   @media (min-width: 992px) {
+    .hospmed-btn.team-circle-action,
+    .hospmed-btn.team-circle-action > .hospmed-btn__label {
+      font-size: 18px !important;
+      font-weight: 500 !important;
+    }
+
     :is(.hospmed-btn:not(.team-circle-action), .hospmed-footer__action, .ag-button--icon-tile, .template-button--action) {
       height: auto !important;
       min-height: 60px !important;
