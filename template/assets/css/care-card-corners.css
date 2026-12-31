@@ -5,7 +5,12 @@
     height: 40px !important;
   }
 
-  #new-relocation-services .body-section-142__card > i,
+  #new-relocation-services .body-section-142__card > i {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 50% !important;
+  }
+
   #craft-section-126 article {
     border-radius: 8px !important;
   }
