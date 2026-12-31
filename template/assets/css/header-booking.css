@@ -1,0 +1,21 @@
+/* Header booking uses the shared outlined action and circular calendar icon. */
+@media (min-width: 992px) {
+  #hero-0 .hero-zero-booking {
+    --hospmed-button-background: var(--hospmed-blue);
+    --hospmed-button-text: var(--hospmed-blue);
+    --hospmed-button-icon-background: var(--hospmed-blue);
+    --hospmed-button-icon-color: #fff;
+    border-color: var(--hospmed-blue);
+    color: var(--hospmed-blue);
+  }
+}
+
+@layer horizontal-button-standard {
+  @media (min-width: 992px) {
+    #hero-0 .hero-zero-booking,
+    #hero-0 .hero-zero-booking > .hospmed-btn__label {
+      font-weight: 500 !important;
+      text-transform: none !important;
+    }
+  }
+}
