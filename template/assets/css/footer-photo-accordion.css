@@ -13,12 +13,14 @@
   flex: none;
   height: 80px;
   overflow: hidden;
+  border-left: 0 solid var(--hospmed-accent);
   background: #173f74;
-  transition: height 480ms cubic-bezier(.22, .61, .36, 1);
+  transition: height 300ms ease, border-left-width 300ms ease;
 }
 
 :is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel:has([aria-expanded="true"]) {
   height: var(--footer-panel-open-height);
+  border-left-width: 12px;
 }
 
 :is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel--support {
@@ -92,8 +94,4 @@
     letter-spacing: -.025em !important;
     color: #fff !important;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel { transition: none; }
 }
