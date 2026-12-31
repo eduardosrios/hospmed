@@ -1,5 +1,10 @@
 /* Service control corners and accent details on the care media panel. */
 @media (min-width: 992px) {
+  #section-74cz .body-section-74__cta > i {
+    width: 40px !important;
+    height: 40px !important;
+  }
+
   #new-relocation-services .body-section-142__card > i,
   #craft-section-126 article {
     border-radius: 8px !important;
