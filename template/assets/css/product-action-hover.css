@@ -1,0 +1,6 @@
+@media (min-width: 992px) {
+  :is(#square-products-247, #square-products-247b, #square-products-247c, #discount-products-248b, #featured-catalog-244)
+    :is(.barbwoo-square-product__add, .barbwoo-square-product__quote):hover {
+    background: var(--hospmed-accent);
+  }
+}
