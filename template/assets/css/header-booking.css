@@ -1,17 +1,17 @@
-/* Header actions share the standard button geometry and circular icon wrappers. */
+/* Header actions share the standard button geometry with standalone icons. */
 @media (min-width: 992px) {
   #hero-0 .hero-zero-booking {
     --hospmed-button-background: var(--hospmed-blue);
     --hospmed-button-text: var(--hospmed-blue);
-    --hospmed-button-icon-background: var(--hospmed-blue);
-    --hospmed-button-icon-color: #fff;
+    --hospmed-button-icon-background: transparent;
+    --hospmed-button-icon-color: var(--hospmed-blue);
     border-color: var(--hospmed-blue);
     color: var(--hospmed-blue);
   }
 
   #hero-0 .hero-zero-shop-action {
     --hospmed-button-background: #59C6E0;
-    --hospmed-button-icon-background: #fff;
+    --hospmed-button-icon-background: transparent;
     --hospmed-button-icon-color: var(--hospmed-blue);
     background: #59C6E0;
     color: var(--hospmed-blue);
