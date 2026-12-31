@@ -72,6 +72,12 @@
 }
 
 @media (min-width: 992px) {
+  :is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel:not(:has([aria-expanded="true"])) {
+    /* Include the transparent 12px border so the visible inner corners stay 8px. */
+    border-top-left-radius: 20px 8px;
+    border-bottom-left-radius: 20px 8px;
+  }
+
   :is(.footer-section-2-shell, #footer-f1c-links .hospmed-footer__grid) {
     --footer-accordion-column: max(33.333333%, calc(23.25rem + var(--bs-gutter-x)));
   }
