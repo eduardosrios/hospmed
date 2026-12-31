@@ -1,5 +1,10 @@
 /* Keep desktop navigation links evenly spaced in regular and sticky headers. */
 @media (min-width: 992px) {
+  #hero-0 .hero-zero-header a:hover {
+    opacity: .7;
+    text-decoration: none;
+  }
+
   #hero-0 .hero-zero-menu-row {
     display: flex;
     align-items: center;
