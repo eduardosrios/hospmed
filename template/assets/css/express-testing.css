@@ -1,0 +1,8 @@
+/* Let the testing introduction align directly with its Bootstrap column. */
+@media (min-width: 992px) {
+  #section-87.body-section-87.reference-revised .body-section-87-copy {
+    padding: 0;
+    min-height: 0;
+    background-color: transparent;
+  }
+}
