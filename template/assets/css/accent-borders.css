@@ -1,0 +1,10 @@
+/* Accent borders on the featured clinician and patient stories panel. */
+@media (min-width: 992px) {
+  #section-3 .body-section-03-main-card > .column-inner > img {
+    border-left-color: var(--hospmed-accent);
+  }
+
+  #editorial-testimonial-195 .editorial-testimonial-195__stage {
+    border-top: 10px solid var(--hospmed-accent);
+  }
+}
