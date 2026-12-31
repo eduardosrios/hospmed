@@ -1,4 +1,4 @@
-/* Header actions share the standard button geometry with standalone icons. */
+/* Header actions share the standard button geometry. */
 @media (min-width: 992px) {
   #hero-0 .hero-zero-tools > .hero-zero-search {
     max-inline-size: 320px;
@@ -22,7 +22,7 @@
   #hero-0 .hero-zero-shop-action {
     --hospmed-button-background: #59C6E0;
     --hospmed-button-text: #fff;
-    --hospmed-button-icon-background: transparent;
+    --hospmed-button-icon-background: #fff;
     --hospmed-button-icon-color: var(--hospmed-blue);
     background: #59C6E0;
     color: #fff;
