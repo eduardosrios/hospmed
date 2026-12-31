@@ -21,10 +21,11 @@
 
   #hero-0 .hero-zero-shop-action {
     --hospmed-button-background: #59C6E0;
+    --hospmed-button-text: #fff;
     --hospmed-button-icon-background: transparent;
     --hospmed-button-icon-color: var(--hospmed-blue);
     background: #59C6E0;
-    color: var(--hospmed-blue);
+    color: #fff;
     border-color: #59C6E0;
   }
 }
