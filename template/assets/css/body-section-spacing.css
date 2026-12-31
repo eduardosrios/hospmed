@@ -1,0 +1,44 @@
+/* Desktop body sections use one vertical spacing owner, including imported sections. */
+@layer body-section-spacing {
+  @media (min-width: 992px) {
+    main > .body-section:not(#section-101, #section-62e, #hero-0, .hero-section),
+    main > #section-208,
+    :is(#tech-statement-80b, #faq-panel-137b, #drone-tabs-128,
+        #editorial-testimonial-195, #social-gallery, #square-products-247b,
+        #discount-products-248b, #featured-catalog-244),
+    #section-74cz .body-section-74__panel {
+      padding-block: 90px !important;
+    }
+
+    /* These inner wrappers previously supplied the section's outer spacing. */
+    #section-119 .bootstrap-row-209,
+    #section-111 .body-section-111-stats,
+    .section-3-intro .section-3-intro-header,
+    #new-every-step .body-section-157__panel,
+    #featured-catalog-244 > .container,
+    #craft-section-126 > .barbwoo-heading-container,
+    #craft-section-126 > .section-container > .section-row > .section-column > .section-content,
+    #section-74cz > .section-container > .section-row > .section-column > .section-content,
+    #clients > .section-container > .section-row > .section-column > .section-content,
+    #new-relocation-services > .section-container > .section-row > .section-column > .section-content {
+      padding-block: 0 !important;
+    }
+
+    #section-119 {
+      height: auto !important;
+      min-height: 0 !important;
+    }
+
+    .section-3-intro .section-3-intro-header {
+      min-height: 0 !important;
+    }
+
+    #section-87 .bootstrap-row-2802 {
+      margin-top: calc(-1 * var(--bs-gutter-y)) !important;
+    }
+
+    #tech-statement-80b h2 {
+      margin-top: 0 !important;
+    }
+  }
+}
