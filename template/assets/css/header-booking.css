@@ -1,5 +1,15 @@
 /* Header actions share the standard button geometry with standalone icons. */
 @media (min-width: 992px) {
+  #hero-0 .hero-zero-tools > .hero-zero-search {
+    max-inline-size: 320px;
+    margin-inline-start: auto;
+    border-radius: 8px;
+  }
+
+  #hero-0 .hero-zero-search input {
+    border-radius: 8px;
+  }
+
   #hero-0 .hero-zero-booking {
     --hospmed-button-background: var(--hospmed-blue);
     --hospmed-button-text: var(--hospmed-blue);
