@@ -1,3 +1,38 @@
 #section-101 article::after {
   opacity: 0.15;
 }
+
+/* Keep the specialty cards behind the expanded hero badges. */
+@media (min-width: 992px) {
+  #section-101 .barbwoo-story-viewport {
+    position: relative;
+    isolation: isolate;
+  }
+
+  #section-101 .barbwoo-story-viewport::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(50% - 50vw);
+    z-index: 2;
+    background: linear-gradient(to bottom, rgb(210 235 239 / .95), rgb(210 235 239 / 0));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 300ms ease 560ms;
+  }
+
+  #hero-0:has([data-hero-badge-reveal]:is(:hover, :focus-within, .is-expanded, [data-hero-badge-reveal="open"])) + #section-101 .barbwoo-story-viewport::before {
+    opacity: 1;
+    transition-delay: 0s;
+  }
+}
+
+@media (min-width: 992px) and (prefers-reduced-motion: reduce) {
+  #section-101 .barbwoo-story-viewport::before {
+    transition-duration: 0s;
+    transition-delay: 280ms;
+  }
+
+  #hero-0:has([data-hero-badge-reveal]:is(:hover, :focus-within, .is-expanded, [data-hero-badge-reveal="open"])) + #section-101 .barbwoo-story-viewport::before {
+    transition-delay: 0s;
+  }
+}
