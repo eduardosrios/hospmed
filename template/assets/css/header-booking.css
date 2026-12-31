@@ -20,13 +20,13 @@
   }
 
   #hero-0 .hero-zero-shop-action {
-    --hospmed-button-background: #59C6E0;
+    --hospmed-button-background: var(--hospmed-accent);
     --hospmed-button-text: #fff;
     --hospmed-button-icon-background: #fff;
     --hospmed-button-icon-color: var(--hospmed-blue);
-    background: #59C6E0;
+    background: var(--hospmed-accent);
     color: #fff;
-    border-color: #59C6E0;
+    border-color: var(--hospmed-accent);
   }
 }
 

@@ -23,7 +23,7 @@
     transform-origin: center;
     transition: rotate 520ms ease-in-out;
     fill: none;
-    stroke: #59C6E0;
+    stroke: var(--hospmed-accent);
     stroke-width: var(--hero-zero-badge-arc-width);
     stroke-linecap: butt;
     pointer-events: none;

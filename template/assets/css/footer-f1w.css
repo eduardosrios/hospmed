@@ -1,7 +1,7 @@
 /* Five-column footer and two full-width lower bands. */
 #footer-f1w {
   position: relative;
-  background: #174178;
+  background: var(--hospmed-blue);
   color: #fff;
   font: 400 16px / 1.8 Manrope, sans-serif;
   letter-spacing: .02em;
@@ -140,7 +140,7 @@
     height: 40px;
     border-radius: 50%;
     background: #fff;
-    color: #174178;
+    color: var(--hospmed-blue);
   }
 }
 
