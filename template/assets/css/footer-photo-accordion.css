@@ -13,14 +13,15 @@
   flex: none;
   height: 80px;
   overflow: hidden;
-  border-left: 0 solid var(--hospmed-accent);
+  border-left: 12px solid transparent;
   background: #173f74;
-  transition: height 300ms ease, border-left-width 300ms ease;
+  background-clip: padding-box;
+  transition: height 300ms ease, border-left-color 300ms ease;
 }
 
 :is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel:has([aria-expanded="true"]) {
   height: var(--footer-panel-open-height);
-  border-left-width: 12px;
+  border-left-color: var(--hospmed-accent);
 }
 
 :is(#footer-care-accordion, #footer-f1c-accordion) .footer-care-panel--support {
